@@ -992,6 +992,84 @@ def fig_jacobian_local():
     save(fig, "fig05c_jacobian_local")
 
 
+def fig_hessian():
+    """Hessian: 2차 미분 = 기울기의 기울기, 대각선 밖 칸, 고유값 부호, Newton의 포물선 점프."""
+    fig, axes = plt.subplots(2, 2, figsize=(12, 10.5))
+
+    # ① 1변수: 기울기의 기울기와 부호
+    ax = axes[0, 0]
+    x = np.linspace(-3.3, 3.3, 200)
+    ax.plot(x, x**2, color=BLUE, lw=2, label="$f = x^2$: 2차 미분 +2 (그릇, 바닥이 있다)")
+    ax.plot(x, -0.5 * x**2 + 9, color=RED, lw=2, label="$f = -x^2/2 + 9$: 2차 미분 -1 (꼭대기)")
+    ax.plot(x, 1.2 * x + 3, color=GRAY, lw=2, ls="--", label="f = 1.2x + 3: 2차 미분 0 (곧은 직선)")
+    for x0 in (1, 2, 3):
+        d = np.array([-0.6, 0.6])
+        ax.plot(x0 + d, x0**2 + 2 * x0 * d, color="black", lw=1.5)
+        ax.plot(x0, x0**2, "o", color="black", ms=4)
+        ax.text(x0 + 0.1, x0**2 - 1.3, f"기울기 {2 * x0}", fontsize=9)
+    ax.text(-1.9, 10.0, "x = 1, 2, 3에서 기울기 2, 4, 6\n→ 기울기가 매번 2씩 는다\n→ 2차 미분(휘어진 정도) = 2", fontsize=9.5, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.set(xlim=(-3.4, 3.6), ylim=(-1, 15), xlabel="x", ylabel="f(x)", title="① 2차 미분 = 기울기의 기울기")
+    ax.legend(fontsize=8.5, loc="upper left")
+
+    g = np.linspace(-2.2, 2.2, 200)
+    X, Y = np.meshgrid(g, g)
+
+    # ② 대각선 밖 칸이 있는 그릇: f = x² + xy + y²
+    ax = axes[0, 1]
+    Z = X**2 + X * Y + Y**2
+    ax.contour(X, Y, Z, levels=[0.25, 1, 2, 3.5, 5.5, 8], colors=BLUE, linewidths=1)
+    v1 = np.array([1, 1]) / np.sqrt(2)
+    v2 = np.array([1, -1]) / np.sqrt(2)
+    ax.annotate("", 1.4 * v1, (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
+    ax.annotate("", 1.4 * v2, (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2))
+    ax.text(1.05, 1.15, "고유값 3\n(가파르게 휨)", color=RED, fontsize=9)
+    ax.text(1.05, -1.25, "고유값 1\n(완만하게 휨)", color=GREEN, fontsize=9)
+    ax.text(-2.1, 1.55, "H = [[2, 1], [1, 2]]\n대각선 밖 1 = x로 한 걸음 가면\ny 방향 기울기가 1 는다\n→ 골짜기가 비스듬히 놓인다", fontsize=9, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.set(xlim=(-2.2, 2.2), ylim=(-2.2, 2.2), xlabel="x", ylabel="y",
+           title="② $f = x^2 + xy + y^2$: 고유값이 모두 양수 → 그릇 (최솟값)")
+    ax.set_aspect("equal")
+
+    # ③ 안장점: 고유값 부호가 섞임
+    ax = axes[1, 0]
+    Z = X**2 - Y**2
+    cs = ax.contour(X, Y, Z, levels=np.arange(-4, 4.5, 0.75), cmap="coolwarm", linewidths=1)
+    ax.annotate("", (1.4, 0), (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
+    ax.annotate("", (0, 1.4), (0, 0), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2))
+    ax.text(1.0, 0.15, "x 방향 +2\n(그릇: 올라감)", color=RED, fontsize=9, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.text(0.12, 1.5, "y 방향 -2 (꼭대기: 내려감)", color=BLUE, fontsize=9, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.plot(0, 0, "o", color="black")
+    ax.text(-2.1, -2.0, "H = [[2, 0], [0, -2]]\n기울기는 0이지만 최솟값이 아니다", fontsize=9, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.set(xlim=(-2.2, 2.2), ylim=(-2.2, 2.2), xlabel="x", ylabel="y",
+           title="③ $f = x^2 - y^2$: 고유값 +2, -2 (부호가 섞임) → 안장점")
+    ax.set_aspect("equal")
+
+    # ④ Newton: 포물선을 맞춰 그 바닥으로 점프
+    ax = axes[1, 1]
+    f = lambda t: t**4 / 4 + t**2 / 2
+    df = lambda t: t**3 + t
+    d2f = lambda t: 3 * t**2 + 1
+    t = np.linspace(-0.6, 2.4, 300)
+    ax.plot(t, f(t), color="black", lw=2.2, label="진짜 함수 $f = x^4/4 + x^2/2$")
+    xs = [2.0]
+    for _ in range(3):
+        xs.append(xs[-1] - df(xs[-1]) / d2f(xs[-1]))
+    for k, col in zip(range(2), (ORANGE, GREEN)):
+        x0 = xs[k]
+        q = f(x0) + df(x0) * (t - x0) + 0.5 * d2f(x0) * (t - x0) ** 2
+        ax.plot(t, q, color=col, lw=1.6, ls="--",
+                label=f"x = {x0:.2f}에서 맞춘 포물선 (기울기 {df(x0):.2f}, 휘어짐 {d2f(x0):.2f})")
+        ax.plot(x0, f(x0), "o", color=col, ms=7)
+        xb = xs[k + 1]
+        qb = f(x0) + df(x0) * (xb - x0) + 0.5 * d2f(x0) * (xb - x0) ** 2
+        ax.plot(xb, qb, "v", color=col, ms=8)
+        ax.annotate("", (xb, f(xb)), (xb, qb), arrowprops=dict(arrowstyle="->", color=col, lw=1.2, ls=":"))
+    ax.text(-0.55, 2.4, "x = 2 - 10 ÷ 13 = 1.23\nx = 1.23 - 3.10 ÷ 5.54 = 0.67\n→ 0.26 → 0.03 → 바닥 0", fontsize=9.5, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.set(xlim=(-0.6, 2.4), ylim=(-0.8, 7), xlabel="x", ylabel="f(x)",
+           title="④ Newton: 포물선을 맞추고 그 바닥(▼)으로 점프한다")
+    ax.legend(fontsize=8, loc="upper left")
+    save(fig, "fig04e_hessian")
+
+
 def fig_riemann_sum():
     """적분 = 잘게 나눈 직사각형 넓이의 합. 높이를 왼쪽 끝, 오른쪽 끝, 가운데 중 어디로 잡아도 같은 값(9)에 다가간다."""
     x = np.linspace(0, 3, 300)
@@ -1476,6 +1554,7 @@ if __name__ == "__main__":
     fig_gradient_contour()
     fig_gradient_directions()
     fig_gradient_field()
+    fig_hessian()
     fig_riemann_sum()
     fig_linear_transform()
     fig_basis_columns()
