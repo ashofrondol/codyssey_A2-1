@@ -209,6 +209,90 @@ def fig_trig():
     save(fig, "fig00g_trig")
 
 
+def fig_trig_why():
+    """삼각함수 값과 회전 행렬은 어디서 나오나: 특수 삼각형, 라디안, 기저 회전."""
+    fig, axes = plt.subplots(2, 2, figsize=(11.5, 10))
+
+    # ① 정삼각형을 반으로 접기 -> 30도, 60도
+    ax = axes[0, 0]
+    h = np.sqrt(3) / 2
+    ax.fill([0, 1, 0.5], [0, 0, h], color=GRAY, alpha=0.12)
+    ax.plot([0, 1, 0.5, 0], [0, 0, h, 0], color=GRAY, lw=1.2, ls=":")
+    ax.plot([0, 0.5, 0.5, 0], [0, 0, h, 0], color="black", lw=2)
+    ax.plot([0.5, 0.5], [0, h], color=ORANGE, lw=4)
+    ax.plot([0, 0.5], [0, 0], color=BLUE, lw=4)
+    ax.plot([0.46, 0.46, 0.5], [0, 0.04, 0.04], color="black", lw=1)
+    ax.text(0.15, h / 2 + 0.06, "빗변 1", fontsize=10, rotation=60, ha="center")
+    ax.text(0.25, -0.08, "밑변 0.5", color=BLUE, ha="center", fontsize=10)
+    ax.text(0.53, 0.28, "높이\n= √(1 - 0.25)\n= √0.75\n≈ 0.866", color=ORANGE, fontsize=10)
+    ax.text(0.09, 0.03, "60도", fontsize=9)
+    ax.text(0.42, h - 0.2, "30도", fontsize=9)
+    ax.text(0.72, 0.62, "변이 모두 1인\n정삼각형의 절반", color=GRAY, fontsize=9)
+    ax.set(xlim=(-0.1, 1.15), ylim=(-0.15, 1.0), xticks=[], yticks=[],
+           title="① 정삼각형을 반으로 접으면\ncos 60도 = sin 30도 = 0.5, sin 60도 = cos 30도 = 0.866")
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    # ② 직각이등변삼각형 -> 45도
+    ax = axes[0, 1]
+    a = 1 / np.sqrt(2)
+    ax.fill([0, a, a], [0, 0, a], color=GRAY, alpha=0.12)
+    ax.plot([0, a, a, 0], [0, 0, a, 0], color="black", lw=2)
+    ax.plot([0, a], [0, 0], color=BLUE, lw=4)
+    ax.plot([a, a], [0, a], color=ORANGE, lw=4)
+    ax.plot([a - 0.04, a - 0.04, a], [0, 0.04, 0.04], color="black", lw=1)
+    ax.text(0.27, 0.4, "빗변 1", fontsize=10, rotation=45, ha="center")
+    ax.text(a / 2, -0.08, "a", color=BLUE, ha="center", fontsize=11)
+    ax.text(a + 0.03, a / 2, "a", color=ORANGE, fontsize=11)
+    ax.text(0.12, 0.03, "45도", fontsize=9)
+    ax.text(0.02, 0.78, "두 변이 같다\n$a^2 + a^2 = 1^2$\n$2a^2 = 1$  →  a = √(1/2) ≈ 0.707",
+            fontsize=10)
+    ax.set(xlim=(-0.1, 1.15), ylim=(-0.15, 1.0), xticks=[], yticks=[],
+           title="② 직각이등변삼각형이면\ncos 45도 = sin 45도 = 0.707")
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    # ③ 라디안 = 반지름 1인 원의 호의 길이
+    ax = axes[1, 0]
+    t = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(t), np.sin(t), color=GRAY, ls=":", lw=1.2)
+    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.axvline(0, color=GRAY, lw=0.8)
+    ts = np.linspace(0, np.pi, 100)
+    ax.plot(np.cos(ts), np.sin(ts), color=RED, lw=3)
+    t1 = np.linspace(0, 1, 50)
+    ax.plot(np.cos(t1), np.sin(t1), color=GREEN, lw=5)
+    ax.plot([0, 1], [0, 0], color=GREEN, lw=2)
+    ax.plot([0, np.cos(1)], [0, np.sin(1)], color=GREEN, lw=2)
+    ax.text(0.5, -0.12, "반지름 1", color=GREEN, ha="center", fontsize=9)
+    ax.text(1.0, 0.55, "호의 길이 1\n= 1 라디안 (≈ 57.3도)", color=GREEN, fontsize=9)
+    ax.text(-1.25, 0.8, "반 바퀴의 호 길이\n= 둘레 2π의 절반 = π ≈ 3.14\n→ 180도 = π 라디안", color=RED, fontsize=9)
+    ax.set(xlim=(-1.4, 1.9), ylim=(-1.25, 1.25), xticks=[-1, 0, 1], yticks=[-1, 0, 1],
+           title="③ 라디안: 각도를 \"원 위를 걸은 거리\"로 잰다")
+    ax.set_aspect("equal")
+
+    # ④ 회전 행렬 = 돌린 î, ĵ
+    ax = axes[1, 1]
+    th = np.deg2rad(30)
+    c, s_ = np.cos(th), np.sin(th)
+    ax.plot(np.cos(t), np.sin(t), color=GRAY, ls=":", lw=1.2)
+    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.axvline(0, color=GRAY, lw=0.8)
+    for (x, y), col, ls in [((1, 0), BLUE, ":"), ((0, 1), ORANGE, ":"), ((c, s_), BLUE, "-"), ((-s_, c), ORANGE, "-")]:
+        ax.annotate("", (x, y), (0, 0), arrowprops=dict(arrowstyle="-|>", color=col, lw=2.2 if ls == "-" else 1.2,
+                                                         ls=ls, alpha=1 if ls == "-" else 0.6))
+    ax.text(1.03, -0.12, "$\\hat{i}$ = (1, 0)", color=BLUE, fontsize=9, alpha=0.8)
+    ax.text(0.05, 1.08, "$\\hat{j}$ = (0, 1)", color=ORANGE, fontsize=9, alpha=0.8)
+    ax.text(c + 0.04, s_ + 0.02, f"돌린 $\\hat{{i}}$ = (cos θ, sin θ)\n= ({c:.3f}, {s_:.1f})", color=BLUE, fontsize=9)
+    ax.text(-s_ - 1.0, c + 0.12, f"돌린 $\\hat{{j}}$ = (-sin θ, cos θ)\n= (-{s_:.1f}, {c:.3f})", color=ORANGE, fontsize=9)
+    ax.text(-1.4, -1.55, "R(θ)의 첫째 열 = 돌린 $\\hat{i}$, 둘째 열 = 돌린 $\\hat{j}$\n"
+            "R(30도) = [[0.866, -0.5], [0.5, 0.866]]", fontsize=9.5)
+    ax.set(xlim=(-1.45, 1.75), ylim=(-1.7, 1.35), xticks=[-1, 0, 1], yticks=[-1, 0, 1],
+           title="④ 회전 행렬: 두 기저벡터를 θ = 30도 돌린 결과가 열이 된다")
+    ax.set_aspect("equal")
+    save(fig, "fig00i_trig_why")
+
+
 def fig_e_number():
     """e가 나오는 곳: ① 복리 (1 + 1/n)^n의 극한 ② e^x는 높이와 기울기가 같다."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4))
@@ -1380,6 +1464,7 @@ if __name__ == "__main__":
     fig_vector_basics()
     fig_three_views()
     fig_trig()
+    fig_trig_why()
     fig_dot_product()
     fig_e_number()
     fig_mse()
