@@ -1324,6 +1324,57 @@ def fig_gradient_field():
     axes[1].text(0.1, -0.35, "바닥 (0, 0)", fontsize=9)
     save(fig, "fig04d_gradient_field")
 
+
+
+def fig_bias():
+    """편향 b: 회귀선을 원점에서 떼고, 분류 경계를 평행이동하고, sigmoid를 좌우로 옮긴다."""
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+
+    ax = axes[0]
+    x = np.arange(1, 6.0)
+    y = 2 * x + 1
+    w0 = (x * y).sum() / (x * x).sum()
+    xx = np.linspace(0, 5.6, 50)
+    ax.plot(x, y, "o", color="black", ms=6, label="데이터 (y = 2x + 1 위의 점)")
+    ax.plot(xx, 2 * xx + 1, color=BLUE, lw=2, label="편향 있음: y = 2x + 1 (MSE 0)")
+    ax.plot(xx, w0 * xx, color=RED, lw=2, ls="--", label=f"편향 없음: y = {w0:.2f}x (MSE {((y - w0 * x) ** 2).mean():.2f})")
+    ax.plot(0, 0, "s", color=RED, ms=6)
+    ax.plot(0, 1, "o", color=BLUE, ms=6)
+    ax.annotate("편향 없으면\n원점을 꼭 지난다", (0, 0), (0.6, -2.2), fontsize=9, color=RED,
+                arrowprops=dict(arrowstyle="->", color=RED))
+    ax.annotate("b = 1: y절편", (0, 1), (0.4, 4.5), fontsize=9, color=BLUE,
+                arrowprops=dict(arrowstyle="->", color=BLUE))
+    ax.set(xlim=(-0.3, 5.8), ylim=(-3, 13), xlabel="x", ylabel="y", title="회귀: 편향은 직선을 원점에서 떼어 낸다")
+    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.axvline(0, color=GRAY, lw=0.8)
+    ax.legend(fontsize=8, loc="upper left")
+
+    ax = axes[1]
+    r = np.random.default_rng(2)
+    A = r.normal([0.8, 0.8], 0.35, (30, 2))
+    B = r.normal([2.4, 2.4], 0.35, (30, 2))
+    ax.scatter(*A.T, color=BLUE, s=14, label="클래스 0")
+    ax.scatter(*B.T, color=RED, s=14, label="클래스 1")
+    t = np.linspace(-0.5, 3.5, 2)
+    for b, col, ls in [(0, GRAY, ":"), (-1.5, ORANGE, "--"), (-3.2, "black", "-")]:
+        ax.plot(t, -t - b, color=col, ls=ls, lw=1.8, label=f"b = {b:g}")
+    ax.annotate("", (1.6 + 0.5, 1.6 + 0.5), (1.6, 1.6), arrowprops=dict(arrowstyle="-|>", color="black", lw=2))
+    ax.text(2.12, 1.92, "w", fontsize=11, fontweight="bold")
+    ax.set(xlim=(-0.5, 3.5), ylim=(-0.5, 3.5), xlabel=r"$x_1$", ylabel=r"$x_2$",
+           title="분류: 경계 " + r"$x_1 + x_2 + b = 0$" + ", w = (1, 1) 고정\nw는 경계의 방향, b는 경계의 위치 (b = 0이면 못 나눈다)")
+    ax.set_aspect("equal")
+    ax.legend(fontsize=8.5, loc="lower right")
+
+    ax = axes[2]
+    z = np.linspace(-6, 6, 300)
+    for b, col in [(-2, BLUE), (0, GRAY), (2, RED)]:
+        ax.plot(z, 1 / (1 + np.exp(-(z + b))), color=col, lw=2, label=f"σ(x + ({b:g})), 0.5가 되는 x = {-b:g}")
+        ax.axvline(-b, color=col, lw=0.8, ls=":")
+    ax.axhline(0.5, color=GRAY, lw=0.8, ls="--")
+    ax.set(xlabel="입력 x (w = 1)", ylabel="출력", title="활성화: b는 \"켜지는 지점\"(문턱값)을 옮긴다\n0.5가 되는 곳 = -b ÷ w")
+    ax.legend(fontsize=8, loc="upper left")
+    save(fig, "fig11c_bias")
+
 if __name__ == "__main__":
     fig_terrain()
     fig_vector_basics()
@@ -1357,6 +1408,7 @@ if __name__ == "__main__":
     fig_landscape_problems()
     fig_network()
     fig_activations()
+    fig_bias()
     fig_sigmoid_bce()
     fig_normal_mse()
     fig_change_of_variables()
