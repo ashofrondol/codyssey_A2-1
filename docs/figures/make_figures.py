@@ -782,9 +782,465 @@ def fig_classification_losses():
     save(fig, "fig16_classification_losses")
 
 
+def fig_basis_columns():
+    """기저 벡터로 점을 만드는 레시피와, 행렬이 기저를 옮기면 같은 레시피로 점이 옮겨지는 모습."""
+    A = np.array([[2, 1], [1, 3]])
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+    a = axes[0]
+    _grid_axes(a, (-0.5, 5))
+    for k in range(3):
+        _arrow(a, k, 0, 1, 0, BLUE, lw=1.8)
+    _arrow(a, 3, 0, 0, 4, GREEN, lw=1.0)
+    for k in range(4):
+        _arrow(a, 3, k, 0, 1, GREEN, lw=1.8)
+    _arrow(a, 0, 0, 3, 4, RED, lw=2.4)
+    a.text(1.5, -0.4, r"$\hat{\imath}$ 3개", color=BLUE, ha="center", fontsize=10)
+    a.text(3.15, 2.0, r"$\hat{\jmath}$ 4개", color=GREEN, fontsize=10)
+    a.text(0.6, 2.4, r"(3, 4) = 3$\hat{\imath}$ + 4$\hat{\jmath}$", color=RED, fontsize=11, rotation=53)
+    a.set_title(r"기저 벡터 $\hat{\imath}$, $\hat{\jmath}$: (3, 4)는 $\hat{\imath}$ 3개 + $\hat{\jmath}$ 4개라는 레시피")
+
+    a = axes[1]
+    a.set(xlim=(-0.5, 16), ylim=(-0.5, 16))
+    a.set_aspect("equal")
+    a.grid(color="#eeeeee", lw=0.6)
+    for t in range(0, 6):
+        for line in (np.array([[t, t], [0, 5]]), np.array([[0, 5], [t, t]])):
+            l2 = A @ line
+            a.plot(l2[0], l2[1], color=GRAY, lw=0.6, alpha=0.6)
+    c1, c2 = A[:, 0], A[:, 1]
+    for k in range(3):
+        _arrow(a, *(k * c1), *c1, BLUE, lw=1.8)
+    for k in range(4):
+        _arrow(a, *(3 * c1 + k * c2), *c2, GREEN, lw=1.8)
+    _arrow(a, 0, 0, 10, 15, RED, lw=2.4)
+    a.text(3.2, 1.0, "첫째 열 (2, 1) × 3", color=BLUE, fontsize=10)
+    a.text(8.6, 6.0, "둘째 열 (1, 3) × 4", color=GREEN, fontsize=10)
+    a.text(10.3, 15.2, "A(3, 4) = (10, 15)", color=RED, fontsize=11)
+    a.set_title("A = [[2, 1], [1, 3]]: " + r"$\hat{\imath}$ → 첫째 열, $\hat{\jmath}$ → 둘째 열" + "\n레시피(3개, 4개)는 그대로, 재료만 바뀐다")
+    save(fig, "fig05a_basis_columns")
+
+
+def fig_det_parallelogram():
+    """단위 정사각형이 평행사변형이 되고, 그 넓이가 ad - bc인 이유(직사각형에서 조각 빼기)."""
+    a_, b_, c_, d_ = 3, 1, 1, 2
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
+    ax = axes[0]
+    _grid_axes(ax, (-0.5, 4.5))
+    sq = np.array([[0, 1, 1, 0], [0, 0, 1, 1]])
+    ax.fill(sq[0], sq[1], color=GRAY, alpha=0.25)
+    P = np.array([[0, a_, a_ + b_, b_], [0, c_, c_ + d_, d_]])
+    ax.fill(P[0], P[1], color=BLUE, alpha=0.3)
+    ax.plot(np.r_[P[0], 0], np.r_[P[1], 0], color=BLUE, lw=1.5)
+    _arrow(ax, 0, 0, a_, c_, RED)
+    _arrow(ax, 0, 0, b_, d_, GREEN)
+    ax.text(a_ + 0.1, c_ - 0.35, "첫째 열 (a, c) = (3, 1)", color=RED, fontsize=10)
+    ax.text(b_ - 0.95, d_ + 0.2, "둘째 열 (b, d) = (1, 2)", color=GREEN, fontsize=10)
+    ax.text(0.15, 0.35, "넓이 1", fontsize=9, color=GRAY)
+    ax.set_title("넓이 1인 정사각형 → 두 열이 만드는 평행사변형")
+
+    ax = axes[1]
+    W, H = a_ + b_, c_ + d_
+    ax.set(xlim=(-0.3, W + 0.3), ylim=(-0.3, H + 0.3))
+    ax.set_aspect("equal")
+    ax.plot([0, W, W, 0, 0], [0, 0, H, H, 0], color="#444", lw=1.2)
+    pieces = [
+        ([0, a_, a_], [0, 0, c_], ORANGE), ([W, b_, b_], [H, H, d_], ORANGE),
+        ([0, b_, 0], [0, d_, d_], PURPLE_), ([W, a_, W], [H, c_, c_], PURPLE_),
+        ([a_, W, W, a_], [0, 0, c_, c_], GRAY), ([0, b_, b_, 0], [d_, d_, H, H], GRAY),
+    ]
+    for xs, ys, col in pieces:
+        ax.fill(xs, ys, color=col, alpha=0.35, lw=0)
+    ax.fill(P[0], P[1], color=BLUE, alpha=0.35)
+    ax.plot(np.r_[P[0], 0], np.r_[P[1], 0], color=BLUE, lw=1.5)
+    ax.text(1.9, 0.25, "ac/2", color=ORANGE, fontsize=10)
+    ax.text(2.0, 2.78, "ac/2", color=ORANGE, fontsize=10)
+    ax.text(0.15, 1.3, "bd/2", color=PURPLE_, fontsize=10)
+    ax.text(3.45, 1.5, "bd/2", color=PURPLE_, fontsize=10)
+    ax.text(3.2, 0.4, "bc", color="#555", fontsize=10)
+    ax.text(0.3, 2.4, "bc", color="#555", fontsize=10)
+    ax.set_xticks(range(0, W + 1))
+    ax.set_yticks(range(0, H + 1))
+    ax.set_title("(a+b)(c+d) - 2·ac/2 - 2·bd/2 - 2·bc = ad - bc\n4 × 3 - 3 - 2 - 2 = 5 = 3·2 - 1·1")
+    save(fig, "fig05b_det_parallelogram")
+
+
+def fig_jacobian_local():
+    """휘어진 변환도 한 점 근처를 확대하면 행렬(야코비안)로 옮긴 것처럼 보인다."""
+    F = lambda x, y: (x ** 2, x + y)
+    x0, y0, s = 2.0, 1.0, 0.25
+    J = np.array([[2 * x0, 0], [1, 1]])
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
+    ax = axes[0]
+    for t in np.linspace(1, 3, 9):
+        ax.plot([t, t], [0, 2], color=GRAY, lw=0.6)
+    for t in np.linspace(0, 2, 9):
+        ax.plot([1, 3], [t, t], color=GRAY, lw=0.6)
+    ax.fill([x0, x0 + s, x0 + s, x0], [y0, y0, y0 + s, y0 + s], color=BLUE, alpha=0.5)
+    ax.plot(x0, y0, "o", color=RED)
+    ax.text(x0 - 0.05, y0 - 0.2, "(2, 1)", color=RED, fontsize=10, ha="right")
+    ax.text(x0 + s + 0.05, y0 + 0.08, "작은 정사각형\n넓이 0.0625", color=BLUE, fontsize=9)
+    ax.set(xlim=(0.9, 3.1), ylim=(-0.1, 2.1), xlabel="x", ylabel="y", title="입력 공간 (x, y)")
+    ax.set_aspect("equal")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    ax = axes[1]
+    tt = np.linspace(0, 1, 60)
+    for t in np.linspace(1, 3, 9):
+        u, v = F(np.full_like(tt, t), tt * 2)
+        ax.plot(u, v, color=GRAY, lw=0.6)
+    for t in np.linspace(0, 2, 9):
+        u, v = F(1 + tt * 2, np.full_like(tt, t))
+        ax.plot(u, v, color=GRAY, lw=0.6)
+    bx = np.r_[x0 + s * tt, np.full(60, x0 + s), x0 + s - s * tt, np.full(60, x0)]
+    by = np.r_[np.full(60, y0), y0 + s * tt, np.full(60, y0 + s), y0 + s - s * tt]
+    u, v = F(bx, by)
+    ax.fill(u, v, color=BLUE, alpha=0.5, label="실제로 옮겨진 조각")
+    u0, v0 = F(x0, y0)
+    corners = np.array([[0, s, s, 0, 0], [0, 0, s, s, 0]])
+    pj = J @ corners
+    ax.plot(u0 + pj[0], v0 + pj[1], color=RED, lw=1.6, ls="--", label="야코비안 J로 옮긴 평행사변형")
+    ax.plot(u0, v0, "o", color=RED)
+    ax.text(u0 + 0.1, v0 - 0.35, "(4, 3)", color=RED, fontsize=10)
+    ax.set(xlabel="u = x²", ylabel="v = x + y",
+           title="F(x, y) = (x², x + y)로 옮긴 공간\nJ = [[4, 0], [1, 1]], det J = 4 → 조각 넓이 약 4배")
+    ax.set_aspect("equal")
+    ax.legend(fontsize=8, loc="upper left")
+    save(fig, "fig05c_jacobian_local")
+
+
+def fig_riemann_sum():
+    """적분 = 잘게 나눈 직사각형 넓이의 합이 다가가는 값."""
+    x = np.linspace(0, 3, 300)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+    for ax, n in zip(axes, [3, 6, 30]):
+        w = 3 / n
+        xs = np.arange(1, n + 1) * w
+        ax.bar(xs - w, xs ** 2, width=w, align="edge", color=BLUE, alpha=0.35, edgecolor=BLUE, lw=0.6)
+        ax.plot(x, x ** 2, color=RED, lw=2)
+        total = (w * xs ** 2).sum()
+        ax.set(xlim=(0, 3.1), ylim=(0, 9.5), xlabel="x", ylabel="f(x) = x²",
+               title=f"직사각형 {n}개: 넓이 합 = {total:.3f}")
+    fig.suptitle("적분: 폭을 좁혀 직사각형을 늘리면 넓이 합이 9에 다가간다 " + r"($\int_0^3 x^2\,dx = 9$)", y=1.03)
+    save(fig, "fig04b_riemann_sum")
+
+
+def fig_change_of_variables():
+    """변수를 바꾸면(늘이면) 밀도는 그만큼 낮아져 넓이 1이 유지된다."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.9))
+    ax = axes[0]
+    ax.fill_between([0, 1], 0, 1, color=BLUE, alpha=0.35, label="X: 0~1 균등, 밀도 1")
+    ax.fill_between([0, 2], 0, 0.5, color=ORANGE, alpha=0.35, label="Y = 2X: 0~2, 밀도 0.5")
+    ax.plot([0, 1, 1], [1, 1, 0], color=BLUE, lw=2)
+    ax.plot([0, 2, 2], [0.5, 0.5, 0], color=ORANGE, lw=2)
+    ax.text(0.5, 0.75, "넓이 1 × 1 = 1", ha="center", color=BLUE)
+    ax.text(1.5, 0.22, "넓이 2 × 0.5 = 1", ha="center", color=ORANGE)
+    ax.set(xlim=(-0.1, 2.3), ylim=(0, 1.25), xlabel="값", ylabel="확률 밀도",
+           title="2배로 늘이면 밀도는 1/2: p_Y(y) = p_X(x) ÷ |dy/dx|")
+    ax.legend(fontsize=9, loc="upper right")
+
+    ax = axes[1]
+    x = np.linspace(-6, 6, 400)
+    for sig, col in [(1, BLUE), (2, ORANGE)]:
+        pdf = np.exp(-x ** 2 / (2 * sig ** 2)) / np.sqrt(2 * np.pi * sig ** 2)
+        ax.plot(x, pdf, color=col, lw=2, label=f"N(0, {sig}²): 꼭대기 {pdf.max():.3f}")
+        ax.fill_between(x, pdf, color=col, alpha=0.15)
+    ax.set(xlabel="x", ylabel="확률 밀도", title="x = σz: 폭이 σ배면 높이는 1/σ배 (넓이는 둘 다 1)")
+    ax.legend(fontsize=9)
+    save(fig, "fig13b_change_of_variables")
+
+
+
+
+def _plain(ax, lim=2.6):
+    ax.set(xlim=(-lim, lim), ylim=(-lim, lim))
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.axvline(0, color=GRAY, lw=0.8)
+
+
+def _draw_grid(ax, M, n=5, color=GRAY, lw=0.7, alpha=0.7, f=None):
+    t = np.linspace(-n, n, 2 * n + 1)
+    s = np.linspace(-n, n, 200)
+    for v in t:
+        for xs, ys in ((np.full_like(s, v), s), (s, np.full_like(s, v))):
+            pts = np.vstack([xs, ys])
+            if f is not None:
+                pts = f(pts)
+            else:
+                pts = M @ pts
+            ax.plot(pts[0], pts[1], color=color, lw=lw, alpha=alpha)
+
+
+F_SHAPE = np.array([[0, 0, 1, 1, 0.35, 0.35, 0.8, 0.8, 0.35, 0.35, 0],
+                    [0, 1.5, 1.5, 1.15, 1.15, 0.85, 0.85, 0.55, 0.55, 0, 0]])
+
+
+def fig_three_views():
+    """벡터를 보는 세 관점: 물리학(화살표), 컴퓨터공학(숫자 목록), 수학(더하고 늘일 수 있는 것)."""
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.4))
+    ax = axes[0]
+    ax.set(xlim=(-0.5, 6), ylim=(-0.5, 5))
+    ax.set_aspect("equal")
+    ax.grid(color="#eeeeee")
+    for x0, y0 in [(0, 0), (2.5, 0.6), (1.0, 2.2)]:
+        _arrow(ax, x0, y0, 3, 2, RED, lw=2.2)
+    ax.text(0.2, 4.3, "같은 크기, 같은 방향이면\n어디에 그려도 같은 벡터", fontsize=10)
+    ax.text(3.6, 0.2, "힘 · 속도 · 이동", color=RED, fontsize=10)
+    ax.set_title("물리학: 크기와 방향을 가진 화살표")
+
+    ax = axes[1]
+    ax.axis("off")
+    ax.set(xlim=(0, 10), ylim=(0, 10))
+    rows = [("키", "170"), ("몸무게", "65"), ("나이", "25")]
+    ax.text(0.3, 8.8, "고객 한 명의 데이터", fontsize=11)
+    for k, (name, val) in enumerate(rows):
+        y = 7.4 - k * 1.3
+        ax.add_patch(plt.Rectangle((0.3, y - 0.5), 2.4, 1.0, fill=False, ec=GRAY))
+        ax.add_patch(plt.Rectangle((2.7, y - 0.5), 1.6, 1.0, fill=False, ec=GRAY))
+        ax.text(1.5, y, name, ha="center", va="center", fontsize=11)
+        ax.text(3.5, y, val, ha="center", va="center", fontsize=11)
+    ax.annotate("", xy=(6.0, 6.1), xytext=(4.6, 6.1), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2))
+    ax.text(6.2, 6.1, "[170, 65, 25]", fontsize=13, color=BLUE, va="center", family="monospace")
+    ax.text(0.3, 2.6, "순서가 정해진 숫자 목록 = 배열\nNumPy: np.array([170, 65, 25])\n이미지 28×28 → 숫자 784개짜리 벡터", fontsize=10)
+    ax.set_title("컴퓨터공학: 순서가 있는 숫자 목록")
+
+    ax = axes[2]
+    x = np.linspace(0, 2 * np.pi, 200)
+    f, g = np.sin(x), 0.3 * x
+    ax.plot(x, f, color=BLUE, lw=1.8, label="f(x) = sin x")
+    ax.plot(x, g, color=GREEN, lw=1.8, label="g(x) = 0.3x")
+    ax.plot(x, f + g, color=RED, lw=2.4, label="f + g")
+    ax.plot(x, 2 * f, color=ORANGE, lw=1.4, ls="--", label="2 × f")
+    ax.legend(fontsize=9, loc="upper left")
+    ax.set(xlabel="x", title="수학: 더하고 늘일 수 있는 모든 것\n(함수도 벡터처럼 더하고 늘일 수 있다)")
+    save(fig, "fig00h_three_views")
+
+
+def fig_linearity_rules():
+    """선형 변환의 세 조건: 직선은 직선, 평행·등간격 유지, 원점 고정."""
+    A = np.array([[1.2, 0.6], [0.2, 0.9]])
+    bend = lambda p: np.vstack([p[0] + 0.35 * np.sin(p[1]), p[1] + 0.35 * np.sin(p[0])])
+    shift = lambda p: A @ p + np.array([[0.9], [0.6]])
+    cases = [("변환 전", None, None, True), ("선형: 원점 고정, 격자는 곧고 평행하고 등간격", A, None, True),
+             ("선형 아님: 격자가 휜다", None, bend, False), ("선형 아님: 원점이 움직인다 (평행이동)", None, shift, False)]
+    fig, axes = plt.subplots(1, 4, figsize=(15, 4))
+    for ax, (title, M, fn, ok) in zip(axes, cases):
+        _plain(ax, 3.2)
+        if M is None and fn is None:
+            _draw_grid(ax, np.eye(2), n=3)
+            img = np.eye(2)
+            o = np.zeros(2)
+        else:
+            _draw_grid(ax, M, n=3, f=fn)
+            if fn is None:
+                img, o = M, np.zeros(2)
+            else:
+                o = fn(np.zeros((2, 1)))[:, 0]
+                img = np.column_stack([fn(np.array([[1.0], [0.0]]))[:, 0] - o, fn(np.array([[0.0], [1.0]]))[:, 0] - o])
+        ax.annotate("", o + img[:, 0], o, arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
+        ax.annotate("", o + img[:, 1], o, arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2))
+        ax.plot(*o, "o", color="black", ms=5)
+        ax.set_title(("○ " if ok else "X ") + title, fontsize=10, color=("black" if ok else RED))
+    save(fig, "fig05d_linearity_rules")
+
+
+def fig_span_rank():
+    """span: 두 화살표를 섞어 닿는 곳. 같은 직선 위면 직선뿐. det 0 행렬은 평면을 선으로 누른다."""
+    rng_ = np.random.default_rng(3)
+    a, b = rng_.uniform(-2.2, 2.2, 400), rng_.uniform(-2.2, 2.2, 400)
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    ax = axes[0]
+    _plain(ax, 3)
+    v, w = np.array([1, 0.4]), np.array([0.3, 1])
+    pts = np.outer(a, v) + np.outer(b, w)
+    ax.scatter(pts[:, 0], pts[:, 1], s=6, color=BLUE, alpha=0.4)
+    ax.annotate("", v, (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.2))
+    ax.annotate("", w, (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
+    ax.set_title("방향이 다른 두 화살표: a·v + b·w로\n평면 전체에 닿는다 (span = 평면, rank 2)", fontsize=10)
+
+    ax = axes[1]
+    _plain(ax, 3)
+    v, w = np.array([1, 0.5]), np.array([-1.6, -0.8])
+    pts = np.outer(a, v) + np.outer(b, w) * 0.5
+    ax.scatter(pts[:, 0], pts[:, 1], s=6, color=BLUE, alpha=0.4)
+    ax.annotate("", v, (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.2))
+    ax.annotate("", w, (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
+    ax.set_title("같은 직선 위의 두 화살표: 아무리 섞어도\n그 직선 위에만 닿는다 (span = 직선, rank 1)", fontsize=10)
+
+    ax = axes[2]
+    _plain(ax, 3)
+    M = np.array([[1, 2], [0.5, 1]])
+    _draw_grid(ax, np.eye(2), n=3, alpha=0.25)
+    t = np.linspace(-3, 3, 50)
+    ax.plot(t, 0.5 * t, color=BLUE, lw=3, label="변환 후 모든 점이 모이는 직선 (열공간)")
+    ax.plot(t, -0.5 * t, color=ORANGE, lw=2, ls="--", label="(0, 0)으로 사라지는 점들 (영공간)")
+    ax.annotate("", M[:, 0], (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.2))
+    ax.annotate("", M[:, 1], (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
+    ax.legend(fontsize=8, loc="lower right")
+    ax.set_title("A = [[1, 2], [0.5, 1]], det = 0:\n평면이 직선 하나로 눌린다", fontsize=10)
+    save(fig, "fig05e_span_rank")
+
+
+def fig_composition():
+    """행렬 곱 = 변환을 이어 붙이기. 순서를 바꾸면 결과가 다르다."""
+    R = np.array([[0, -1], [1, 0]])
+    S = np.array([[1, 1], [0, 1]])
+    cases = [("원래 모양", np.eye(2)), ("회전 R 다음 전단 S\n= S R", S @ R), ("전단 S 다음 회전 R\n= R S", R @ S)]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2))
+    for ax, (title, M) in zip(axes, cases):
+        _plain(ax, 2.8)
+        _draw_grid(ax, M, n=3, alpha=0.35)
+        shp = M @ F_SHAPE
+        ax.fill(shp[0], shp[1], color=BLUE, alpha=0.45)
+        ax.plot(shp[0], shp[1], color=BLUE, lw=1.4)
+        ax.annotate("", M[:, 0], (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
+        ax.annotate("", M[:, 1], (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2))
+        mt = "" if title == "원래 모양" else f"\n행렬 [[{M[0, 0]:g}, {M[0, 1]:g}], [{M[1, 0]:g}, {M[1, 1]:g}]]"
+        ax.set_title(title + mt, fontsize=10)
+    fig.suptitle("행렬 곱은 변환을 이어 붙인 것: 오른쪽 행렬이 먼저 적용되고, 순서를 바꾸면 결과가 다르다", y=1.04)
+    save(fig, "fig05f_composition")
+
+
+def fig_inverse():
+    """역행렬 = 변환을 되돌리기. det = 0이면 되돌릴 수 없다."""
+    A = np.array([[1.5, 0.5], [0.3, 1.0]])
+    Ai = np.linalg.inv(A)
+    Z = np.array([[1, 2], [0.5, 1]])
+    fig, axes = plt.subplots(1, 4, figsize=(15, 4))
+    items = [("원래 모양", np.eye(2)), ("A로 변환", A), (r"$A^{-1}$로 되돌림: $A^{-1}A = I$", Ai @ A), ("det = 0인 행렬: 납작해져\n되돌릴 수 없다", Z)]
+    for ax, (title, M) in zip(axes, items):
+        _plain(ax, 2.8)
+        _draw_grid(ax, M, n=3, alpha=0.35)
+        shp = M @ F_SHAPE
+        ax.fill(shp[0], shp[1], color=BLUE if title != items[3][0] else RED, alpha=0.45)
+        ax.plot(shp[0], shp[1], color=BLUE if title != items[3][0] else RED, lw=1.6)
+        ax.set_title(title, fontsize=10)
+    save(fig, "fig05g_inverse")
+
+
+def fig_svd_geometry():
+    """SVD의 기하학: 돌리고(Vᵀ) → 축 방향으로 늘이고(Σ) → 돌린다(U). 원이 타원이 된다."""
+    A = np.array([[2.0, 1.0], [0.5, 1.5]])
+    U, s, Vt = np.linalg.svd(A)
+    if np.linalg.det(U) < 0:
+        U[:, 1] *= -1
+        Vt[1, :] *= -1
+    if np.linalg.det(Vt) < 0:
+        Vt[0, :] *= -1
+        U[:, 0] *= -1
+    t = np.linspace(0, 2 * np.pi, 200)
+    circ = np.vstack([np.cos(t), np.sin(t)])
+    v1, v2 = Vt[0], Vt[1]
+    stages = [(r"① 원과 두 방향 $v_1$, $v_2$", np.eye(2)), (r"② $V^T$: 회전" + "\n" + r"($v_1$, $v_2$를 x, y축으로)", Vt),
+              (r"③ $\Sigma$: 축 방향으로 늘이기" + "\n" + rf"($\sigma_1$ = {s[0]:.2f}, $\sigma_2$ = {s[1]:.2f})", np.diag(s) @ Vt),
+              (r"④ $U$: 다시 회전 = A × 원" + "\n" + r"(타원의 축 = $\sigma_1 u_1$, $\sigma_2 u_2$)", U @ np.diag(s) @ Vt)]
+    fig, axes = plt.subplots(1, 4, figsize=(15, 4.2))
+    for ax, (title, M) in zip(axes, stages):
+        _plain(ax, 3)
+        c = M @ circ
+        ax.fill(c[0], c[1], color=BLUE, alpha=0.18)
+        ax.plot(c[0], c[1], color=BLUE, lw=1.6)
+        ax.annotate("", M @ v1, (0, 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.2))
+        ax.annotate("", M @ v2, (0, 0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.2))
+        ax.set_title(title, fontsize=10)
+    fig.suptitle("SVD " + r"$A = U\Sigma V^T$" + ": 어떤 행렬이든 회전 → 늘이기 → 회전, 단위 원은 항상 타원이 된다", y=1.04)
+    save(fig, "fig08b_svd_geometry")
+
+
+
+def fig_curse_of_dimensionality():
+    """차원의 저주: 칸 수 폭발, 거리의 집중, 구의 부피가 사라짐."""
+    import math
+    r = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
+    ax = axes[0]
+    d = np.arange(1, 11)
+    ax.semilogy(d, 10.0 ** d, "o-", color=RED)
+    ax.set(xlabel="차원 수 d", ylabel="칸 수 (로그 축)", title="축마다 10칸으로 나누면 칸이 10^d개\n10차원이면 100억 칸")
+    ax.set_xticks(d)
+
+    ax = axes[1]
+    dims = [1, 2, 3, 5, 10, 30, 100, 300, 1000]
+    ratio = []
+    for k in dims:
+        X = r.random((2000, k))
+        q = r.random(k)
+        dist = np.linalg.norm(X - q, axis=1)
+        ratio.append(dist.max() / dist.min())
+    ax.loglog(dims, ratio, "o-", color=BLUE)
+    ax.axhline(1, color=GRAY, ls="--", lw=1)
+    ax.set(xlabel="차원 수 d (로그 축)", ylabel="가장 먼 거리 ÷ 가장 가까운 거리",
+           title="점 2,000개까지의 거리: 차원이 크면\n가장 가까운 점과 가장 먼 점이 비슷해진다")
+
+    ax = axes[2]
+    dd = np.arange(1, 21)
+    vol = [math.pi ** (k / 2) / math.gamma(k / 2 + 1) * 0.5 ** k for k in dd]
+    ax.bar(dd, vol, color=ORANGE, alpha=0.8)
+    ax.set(xlabel="차원 수 d", ylabel="정육면체 부피 중 안쪽 구의 비율",
+           title="정육면체에 꼭 맞는 구의 부피 비율\n2차원 79% → 10차원 0.25% → 20차원 거의 0")
+    ax.set_xticks(dd[::2])
+    save(fig, "fig17_curse_of_dimensionality")
+
+
+def fig_deep_features():
+    """직선으로 못 나누는 데이터: 사람이 만든 피처(r²) vs 신경망이 스스로 배운 피처."""
+    r = np.random.default_rng(1)
+    n = 200
+    ang = r.uniform(0, 2 * np.pi, 2 * n)
+    rad = np.r_[r.normal(0.8, 0.12, n), r.normal(2.0, 0.15, n)]
+    X = np.c_[rad * np.cos(ang), rad * np.sin(ang)]
+    y = np.r_[np.zeros(n), np.ones(n)]
+
+    # 작은 신경망 2 → 8(tanh) → 1(sigmoid), 경사하강법 (이 문서 3장, 4장의 계산 그대로)
+    W1 = r.normal(0, 1, (8, 2)); b1 = np.zeros(8)
+    W2 = r.normal(0, 1, 8); b2 = 0.0
+    lr = 0.5
+    for _ in range(3000):
+        H = np.tanh(X @ W1.T + b1)
+        p = 1 / (1 + np.exp(-(H @ W2 + b2)))
+        g = (p - y) / len(y)
+        gW2 = H.T @ g; gb2 = g.sum()
+        gH = np.outer(g, W2) * (1 - H ** 2)
+        gW1 = gH.T @ X; gb1 = gH.sum(0)
+        W2 -= lr * gW2; b2 -= lr * gb2; W1 -= lr * gW1; b1 -= lr * gb1
+    acc = ((p > 0.5) == y).mean()
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
+    cols = np.where(y == 0, BLUE, RED)
+    ax = axes[0]
+    ax.scatter(X[:, 0], X[:, 1], c=cols, s=10, alpha=0.7)
+    t = np.linspace(-2.6, 2.6, 2)
+    ax.plot(t, 0.3 * t + 0.2, color="black", lw=1.5, ls="--")
+    ax.set(xlim=(-2.6, 2.6), ylim=(-2.6, 2.6), title="원래 공간 (x, y): 어떤 직선으로도\n안쪽(파랑)과 바깥(빨강)을 못 나눈다")
+    ax.set_aspect("equal")
+
+    ax = axes[1]
+    r2 = X[:, 0] ** 2 + X[:, 1] ** 2
+    ax.scatter(X[:, 0], r2, c=cols, s=10, alpha=0.7)
+    ax.axhline(1.9, color="black", lw=1.5, ls="--")
+    ax.set(xlabel="x", ylabel="새 피처 r² = x² + y²",
+           title="사람이 만든 피처 r²를 더하면\n직선(가로선) 하나로 나뉜다")
+
+    ax = axes[2]
+    gx, gy = np.meshgrid(np.linspace(-2.6, 2.6, 200), np.linspace(-2.6, 2.6, 200))
+    G = np.c_[gx.ravel(), gy.ravel()]
+    pg = 1 / (1 + np.exp(-(np.tanh(G @ W1.T + b1) @ W2 + b2)))
+    ax.contourf(gx, gy, pg.reshape(gx.shape), levels=[0, 0.5, 1], colors=["#d6e6f7", "#f8d9d8"])
+    ax.contour(gx, gy, pg.reshape(gx.shape), levels=[0.5], colors="black", linewidths=1.5)
+    ax.scatter(X[:, 0], X[:, 1], c=cols, s=10, alpha=0.7)
+    ax.set(xlim=(-2.6, 2.6), ylim=(-2.6, 2.6),
+           title=f"신경망 2→8→1이 스스로 피처를 배워\n원 모양 경계를 만든다 (정확도 {acc:.0%})")
+    ax.set_aspect("equal")
+    save(fig, "fig18_deep_features")
+
 if __name__ == "__main__":
     fig_terrain()
     fig_vector_basics()
+    fig_three_views()
     fig_trig()
     fig_dot_product()
     fig_e_number()
@@ -795,16 +1251,28 @@ if __name__ == "__main__":
     fig_three_differences()
     fig_h_error()
     fig_gradient_contour()
+    fig_riemann_sum()
     fig_linear_transform()
+    fig_basis_columns()
+    fig_det_parallelogram()
+    fig_linearity_rules()
+    fig_span_rank()
+    fig_composition()
+    fig_inverse()
+    fig_jacobian_local()
     fig_eigenvectors()
     fig_eigen_uses()
     fig_svd_rank()
+    fig_svd_geometry()
     fig_lr_1d()
     fig_landscape_problems()
     fig_network()
     fig_activations()
     fig_sigmoid_bce()
     fig_normal_mse()
+    fig_change_of_variables()
     fig_softmax()
     fig_regression_losses()
     fig_classification_losses()
+    fig_curse_of_dimensionality()
+    fig_deep_features()
