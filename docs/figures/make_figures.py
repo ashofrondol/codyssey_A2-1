@@ -909,20 +909,31 @@ def fig_jacobian_local():
 
 
 def fig_riemann_sum():
-    """적분 = 잘게 나눈 직사각형 넓이의 합이 다가가는 값."""
+    """적분 = 잘게 나눈 직사각형 넓이의 합. 높이를 왼쪽 끝, 오른쪽 끝, 가운데 중 어디로 잡아도 같은 값(9)에 다가간다."""
     x = np.linspace(0, 3, 300)
-    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
-    for ax, n in zip(axes, [3, 6, 30]):
+    rules = [("왼쪽 끝", 0.0, GREEN, "곡선 아래에 받친다 (작게)"),
+             ("오른쪽 끝", 1.0, ORANGE, "곡선 위로 넘친다 (크게)"),
+             ("가운데", 0.5, BLUE, "넘침과 모자람이 상쇄")]
+    fig, axes = plt.subplots(2, 3, figsize=(14, 7.2), sharex=True, sharey=True)
+    for row, n in enumerate([6, 30]):
         w = 3 / n
-        xs = np.arange(1, n + 1) * w
-        ax.bar(xs - w, xs ** 2, width=w, align="edge", color=BLUE, alpha=0.35, edgecolor=BLUE, lw=0.6)
-        ax.plot(x, x ** 2, color=RED, lw=2)
-        total = (w * xs ** 2).sum()
-        ax.set(xlim=(0, 3.1), ylim=(0, 9.5), xlabel="x", ylabel="f(x) = x²",
-               title=f"직사각형 {n}개: 넓이 합 = {total:.3f}")
-    fig.suptitle("적분: 폭을 좁혀 직사각형을 늘리면 넓이 합이 9에 다가간다 " + r"($\int_0^3 x^2\,dx = 9$)", y=1.03)
+        left = np.arange(n) * w
+        for col, (name, frac, color, note) in enumerate(rules):
+            ax = axes[row, col]
+            h = (left + frac * w) ** 2
+            ax.bar(left, h, width=w, align="edge", color=color, alpha=0.35, edgecolor=color, lw=0.6)
+            ax.plot(x, x ** 2, color=RED, lw=2)
+            if n <= 6:
+                ax.plot(left + frac * w, h, "o", color=color, ms=4)
+            total = (w * h).sum()
+            ax.set(xlim=(0, 3.05), ylim=(0, 9.5))
+            ax.set_title(f"{name}, {n}개: 넓이 합 = {total:.3f}" + (f"\n{note}" if row == 0 else ""), fontsize=10)
+            if col == 0:
+                ax.set_ylabel("f(x) = x²")
+            if row == 1:
+                ax.set_xlabel("x")
+    fig.suptitle("적분: 높이를 어디서 재든 직사각형을 늘리면 넓이 합이 9에 다가간다 " + r"($\int_0^3 x^2\,dx = 9$)", y=1.0)
     save(fig, "fig04b_riemann_sum")
-
 
 def fig_change_of_variables():
     """변수를 바꾸면(늘이면) 밀도는 그만큼 낮아져 넓이 1이 유지된다."""
@@ -1237,6 +1248,82 @@ def fig_deep_features():
     ax.set_aspect("equal")
     save(fig, "fig18_deep_features")
 
+
+
+def fig_gradient_directions():
+    """(2, 1)에서 여러 방향으로 0.01씩 걸어 보면, gradient 방향에서 높이가 가장 많이 오른다."""
+    f = lambda x, y: x ** 2 + 3 * y ** 2
+    x0, y0, h = 2.0, 1.0, 0.01
+    g = np.array([2 * x0, 6 * y0])
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw={"width_ratios": [1, 1.25]})
+
+    ax = axes[0]
+    X, Y = np.meshgrid(np.linspace(0.6, 3.4, 200), np.linspace(-0.4, 2.4, 200))
+    cs = ax.contour(X, Y, f(X, Y), levels=[3, 5, 7, 9, 11, 13, 15], colors=GRAY, linewidths=0.8)
+    ax.clabel(cs, fontsize=8, fmt="%d")
+    angles = np.deg2rad(np.arange(0, 360, 22.5))
+    deltas = np.array([f(x0 + h * np.cos(t), y0 + h * np.sin(t)) - f(x0, y0) for t in angles])
+    cmap = plt.get_cmap("coolwarm")
+    for t, d in zip(angles, deltas):
+        c = cmap(0.5 + d / (2 * np.abs(deltas).max()))
+        ax.annotate("", (x0 + 0.55 * np.cos(t), y0 + 0.55 * np.sin(t)), (x0, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=c, lw=1.6))
+    u = g / np.linalg.norm(g)
+    ax.annotate("", (x0 + 1.0 * u[0], y0 + 1.0 * u[1]), (x0, y0),
+                arrowprops=dict(arrowstyle="-|>", color="black", lw=2.6))
+    ax.text(x0 + 1.0 * u[0] + 0.05, y0 + 1.0 * u[1], "∇f = (4, 6)\n가장 많이 오름", fontsize=10)
+    tang = np.array([u[1], -u[0]])
+    ax.plot([x0 - 0.9 * tang[0], x0 + 0.9 * tang[0]], [y0 - 0.9 * tang[1], y0 + 0.9 * tang[1]],
+            color=GREEN, lw=1.6, ls="--")
+    ax.text(x0 + 0.9 * tang[0] - 0.2, y0 + 0.9 * tang[1] - 0.22, "등고선 방향\n(높이 변화 0)", color=GREEN, fontsize=9)
+    ax.plot(x0, y0, "o", color="black")
+    ax.set(xlim=(0.6, 3.4), ylim=(-0.4, 2.4), xlabel="x (동쪽)", ylabel="y (북쪽)",
+           title="f(x, y) = x² + 3y², 점 (2, 1)에서 16방향으로 걸어 보기\n빨강 = 높이가 오름, 파랑 = 내려감")
+    ax.set_aspect("equal")
+
+    ax = axes[1]
+    tt = np.linspace(0, 360, 721)
+    real = [f(x0 + h * np.cos(np.deg2rad(t)), y0 + h * np.sin(np.deg2rad(t))) - f(x0, y0) for t in tt]
+    pred = h * (g[0] * np.cos(np.deg2rad(tt)) + g[1] * np.sin(np.deg2rad(tt)))
+    ax.plot(tt, real, color=RED, lw=2.4, label="실제 높이 변화")
+    ax.plot(tt, pred, color="black", lw=1.2, ls="--", label="내적 예측 0.01 × (4cos θ + 6sin θ)")
+    best = np.degrees(np.arctan2(g[1], g[0]))
+    for t, txt, col in [(best, f"{best:.1f}°: 최대 +0.072\n(∇f 방향)", RED), (best + 180, f"{best + 180:.1f}°: 최소 -0.072\n(-∇f, 가장 빨리 내려감)", BLUE),
+                        (best - 90 + 360, f"{best - 90 + 360:.1f}°: 0\n(등고선 방향)", GREEN), (best + 90, f"{best + 90:.1f}°: 0", GREEN)]:
+        ax.axvline(t, color=col, lw=1, ls=":")
+        ax.text(t + 4, (0.022 if col == RED else (-0.035 if col == BLUE else 0.006)), txt, color=col, fontsize=9, zorder=5,
+                bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
+    ax.axhline(0, color=GRAY, lw=0.8)
+    ax.set(xlim=(0, 360), xticks=range(0, 361, 45), xlabel="걷는 방향 θ (도, 0 = 동쪽, 90 = 북쪽)",
+           ylabel="0.01 걸었을 때 높이 변화", title="방향에 따른 높이 변화: 코사인 모양\n최대는 gradient 방향, 직각 방향은 0")
+    ax.legend(fontsize=9, loc="lower left")
+    save(fig, "fig04c_gradient_directions")
+
+
+def fig_gradient_field():
+    """지형 전체의 gradient 화살표와, -gradient를 따라 내려가는 길 (경사하강법)."""
+    f = lambda x, y: x ** 2 + 3 * y ** 2
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2))
+    X, Y = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-2, 2, 300))
+    for ax, sign, title in [(axes[0], 1, "∇f: 모든 지점의 오르막 화살표\n바깥으로 갈수록 길다 (더 가파르다)"),
+                            (axes[1], -1, "-∇f: 내리막 화살표와, 그것을 따라 내려가는 길\n= 경사하강법 (3장)")]:
+        ax.contour(X, Y, f(X, Y), levels=[0.5, 1.5, 3, 5, 7.5, 10.5, 14], colors=GRAY, linewidths=0.8)
+        qx, qy = np.meshgrid(np.linspace(-2.6, 2.6, 11), np.linspace(-1.6, 1.6, 9))
+        ax.quiver(qx, qy, sign * 2 * qx, sign * 6 * qy, color=RED if sign > 0 else BLUE,
+                  angles="xy", scale_units="xy", scale=12, width=0.004)
+        ax.set(xlim=(-3, 3), ylim=(-2, 2), xlabel="x", ylabel="y", title=title)
+        ax.set_aspect("equal")
+    p = np.array([2.6, 1.5])
+    path = [p.copy()]
+    for _ in range(40):
+        p = p - 0.06 * np.array([2 * p[0], 6 * p[1]])
+        path.append(p.copy())
+    path = np.array(path)
+    axes[1].plot(path[:, 0], path[:, 1], "o-", color="black", ms=3, lw=1.4)
+    axes[1].text(2.0, 1.75, "출발 (2.6, 1.5)", fontsize=9)
+    axes[1].text(0.1, -0.35, "바닥 (0, 0)", fontsize=9)
+    save(fig, "fig04d_gradient_field")
+
 if __name__ == "__main__":
     fig_terrain()
     fig_vector_basics()
@@ -1251,6 +1338,8 @@ if __name__ == "__main__":
     fig_three_differences()
     fig_h_error()
     fig_gradient_contour()
+    fig_gradient_directions()
+    fig_gradient_field()
     fig_riemann_sum()
     fig_linear_transform()
     fig_basis_columns()
