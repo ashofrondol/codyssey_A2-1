@@ -1561,6 +1561,12 @@ $`\displaystyle \hat{m}_t = \frac{m_t}{1-\beta_1^t}, \quad \hat{s}_t = \frac{s_t
 > [!NOTE]
 > 수백만 차원인 신경망에서는 "모든 방향으로 바닥"인 지역 최솟값보다, "어떤 방향으로는 바닥이고 어떤 방향으로는 꼭대기"인 **안장점이 훨씬 흔하다**고 알려져 있다(Dauphin et al., 2014). 그래서 실제로는 지역 최솟값보다 안장점과 평탄 구간이 학습을 느리게 만드는 주범으로 꼽힌다.
 
+**원 논문에서: Dauphin 외 (2014)**
+
+> "a deeper and more profound difficulty originates from the proliferation of saddle points, not local minima, especially in high dimensional problems of practical interest. Such saddle points are surrounded by high error plateaus that can dramatically slow down learning, and give the illusory impression of the existence of a local minimum." (Abstract)
+
+고차원 문제에서 더 근본적인 어려움은 지역 최솟값이 아니라 **너무 많은 안장점**이다. 안장점 주변은 손실이 높은 **평탄 구간**이라 학습을 크게 늦추고, 지역 최솟값에 갇힌 것처럼 **착각하게** 만든다. 위 그림에서 손실이 한참 멈춘 것처럼 보이다가 갑자기 떨어지는 구간이 바로 이 "착각"이다.
+
 **문제마다 나온 해결 아이디어**
 
 | 문제 | 해결 아이디어 | 대표 알고리즘 |
@@ -1869,7 +1875,7 @@ H^{-1} \nabla f = \left( \frac{10}{2},\ \frac{100}{20} \right) = (5,\ 5), \qquad
 뉴턴법은 이 계보와 따로, 17세기 뉴턴·랩슨의 방정식 풀이법에서 왔다. 아래 [여러 옵티마이저를 함께 쓰는 방법](#여러-옵티마이저를-함께-쓰는-방법)에서 볼 Levenberg–Marquardt(1944, 1963)는 GD와 뉴턴법을 섞은 방법이다.
 
 > [!NOTE]
-> RMSProp은 논문이 아니라 2012년 힌튼의 온라인 강의(Coursera, Lecture 6.5) 슬라이드로 처음 소개되었고, 보통 "Tieleman & Hinton (2012)"로 인용된다. 코시의 1847년은 강의 자료 등에서 흔히 인용되는 연도다.
+> RMSProp은 논문이 아니라 2012년 힌튼의 온라인 강의(Coursera, Lecture 6.5) 슬라이드로 처음 소개되었고, 보통 "Tieleman & Hinton (2012)"로 인용된다. 슬라이드 원본에는 "Lecture 6e"(6주차 다섯 번째 강의)로 적혀 있고, 이동 평균으로 나누는 아이디어는 "(Tijmen Tieleman, unpublished)"라고 밝혀 두었다. 코시의 1847년은 강의 자료 등에서 흔히 인용되는 연도다.
 
 #### 두 갈래의 계보
 
@@ -1925,6 +1931,54 @@ G \leftarrow G + g^2, \qquad \theta \leftarrow \theta - \eta \frac{g}{\sqrt{G} +
 ```
 
 이름 Adam(Adaptive **Moment** estimation)의 "모멘트"가 바로 이 $m$(1차 모멘트, 평균)과 $s$(2차 모멘트, 제곱의 평균)다.
+
+#### 원 논문에서: 계보의 각 단계를 만든 문장
+
+위 표와 식이 원문에서 어떻게 쓰였는지 옮겼다. 따옴표 안은 원문 그대로, 괄호 안은 위치다. PDF에서 수식 기호가 깨진 곳은 표준 표기로 옮겼다고 따로 적었다. 코시(1847), 로빈스·먼로(1951), 폴랴크(1964), 네스테로프(1983)는 원문을 구하지 못해 인용하지 않았다.
+
+**Momentum과 Nesterov: Sutskever 외 (2013), *On the importance of initialization and momentum in deep learning***
+
+> "The momentum method (Polyak, 1964), which we refer to as classical momentum (CM), is a technique for accelerating gradient descent that accumulates a velocity vector in directions of persistent reduction in the objective across iterations." (Section 2)
+
+Momentum은 여러 걸음에 걸쳐 **꾸준히 손실이 줄어드는 방향으로 속도를 쌓아** 경사하강법을 가속한다. 논문의 식은 v_{t+1} = μv_t − ε∇f(θ_t), θ_{t+1} = θ_t + v_{t+1}이다(PDF의 기호가 깨져 표준 표기로 옮김. μ = 관성 계수, ε = 학습률). 이 문서 [8장의 Momentum 표](#옵티마이저-식은-같고-이름과-기본값이-다르다)의 ② 교과서식이 이 식이다.
+
+> "While NAG is not typically thought of as a type of momentum, it indeed turns out to be closely related to classical momentum, differing only in the precise update of the velocity vector v" (Section 2)
+>
+> "But while CM computes the gradient update from the current position θt, NAG first performs a partial update to θt, computing θt + μvt, which is similar to θt+1, but missing the as yet unknown correction." (Section 2.1)
+
+Nesterov(NAG)도 Momentum의 한 종류이고, 다른 점은 **속도를 갱신하는 식 하나**뿐이다. NAG의 식은 v_{t+1} = μv_t − ε∇f(θ_t + μv_t)다(표준 표기로 옮김). Momentum은 지금 위치 θ_t에서 gradient를 구하고, NAG는 관성으로 갈 곳 θ_t + μv_t에서 구한다. 위 "Momentum → Nesterov" 식에서 gradient를 구하는 **위치만** 다르다고 한 것과 같다.
+
+**AdaGrad: Duchi, Hazan, Singer (2011), *Adaptive Subgradient Methods for Online Learning and Stochastic Optimization***
+
+> "In contrast, our algorithms dynamically incorporate knowledge of the geometry of the data observed in earlier iterations to perform more informative gradient-based learning." (Section 1, p. 2122)
+>
+> "Informally, our procedures give frequently occurring features very low learning rates and infrequent features high learning rates" (Section 1, p. 2122)
+
+지금까지 본 데이터의 모양(geometry)을 학습률에 반영한다. **자주 나오는 특성은 학습률을 아주 작게, 드물게 나오는 특성은 크게** 준다. 위에서 "자주 크게 움직인 방향은 G가 커서 보폭이 작아지고, 드물게 움직인 방향은 보폭이 크다"고 한 것이 이 문장이다.
+
+**RMSProp: Tieleman & Hinton (2012), Coursera *Neural Networks for Machine Learning* 강의 슬라이드**
+
+> "rmsprop: Divide the learning rate for a weight by a running average of the magnitudes of recent gradients for that weight." (Lecture 6 슬라이드 묶음 15쪽, "Four ways to speed up mini-batch learning")
+>
+> "MeanSquare(w, t) = 0.9 MeanSquare(w, t−1) + 0.1 (∂E/∂w (t))²" (Lecture 6e, 29쪽 "rmsprop: A mini-batch version of rprop". 추출본에서 식의 배치가 깨져 원래 모양으로 옮김)
+
+가중치마다 **최근 gradient 크기의 이동 평균**으로 학습률을 나눈다. 슬라이드의 0.9와 0.1이 위 RMSProp 식의 ρ = 0.9, 1 − ρ = 0.1이다.
+
+**Adam: Kingma & Ba (2015), *Adam: A Method for Stochastic Optimization***
+
+> "The method computes individual adaptive learning rates for different parameters from estimates of first and second moments of the gradients; the name Adam is derived from adaptive moment estimation. Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings" (Abstract)
+
+파라미터마다 따로 학습률을 정하는데, gradient의 **1차 모멘트(평균)와 2차 모멘트(제곱의 평균)** 추정값으로 정한다. 이름도 "adaptive moment estimation"에서 왔다. 희소한 gradient에 강한 AdaGrad와 변하는 상황에 강한 RMSProp의 장점을 합치려 했다. 위 계보 그림에서 두 갈래가 Adam에서 만나는 이유다.
+
+> "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1). The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates m̂t and v̂t." (Section 2)
+
+이동 평균을 0에서 시작하므로 **처음 몇 걸음은 값이 0 쪽으로 치우친다**. β가 1에 가까울수록 심하다. 이를 되돌린 것이 m̂, v̂(이 문서의 ŝ)의 치우침 보정이다.
+
+**AdamW: Loshchilov & Hutter (2019), *Decoupled Weight Decay Regularization***
+
+> "L2 regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is not the case for adaptive gradient algorithms, such as Adam." (Abstract)
+
+SGD에서는 L2 정규화와 weight decay가 같은 것이지만, Adam처럼 방향마다 보폭을 바꾸는 알고리즘에서는 **같지 않다**. 그래서 weight decay를 gradient 계산에서 떼어 내(decoupling) 따로 적용한 것이 AdamW다. 8장의 실험([weight decay: Adam의 옵션과 AdamW는 다르다](#옵티마이저-식은-같고-이름과-기본값이-다르다))에서 같은 0.1인데도 두 경로가 최대 0.82 벌어진 것이 이 차이다.
 
 #### 실험: 같은 학습률에서 계보를 따라가 보기
 
@@ -2532,6 +2586,8 @@ A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
 역방향 계산은 순전파 2번 정도의 비용이 든다. 그래서 가중치가 몇 개든 역전파는 **순전파 약 3번 분량**으로 모든 gradient를 한꺼번에 얻는다. 가중치 10만 개면 중심차분보다 수만 배 빠르다. 게다가 중심차분은 h 때문에 생기는 근사 오차가 있지만(1장), 역전파는 수식으로 계산하므로 **정확한 값**이다. 역전파가 없었다면 딥러닝은 계산 시간 때문에 불가능했다.
 
 **왜 "거꾸로" 가나**: 손실 L은 신경망의 **맨 끝**에서 계산된다. 출력 쪽 가중치가 L에 주는 영향은 바로 구할 수 있고, 그 앞쪽 가중치의 영향은 "앞쪽 → 뒤쪽 → L"의 영향을 곱해서(연쇄 법칙) 구한다. 뒤쪽에서 이미 계산한 값을 앞쪽에서 **재사용**하므로 같은 계산을 반복하지 않는다. 회사에서 프로젝트가 실패했을 때, 최종 보고서를 만든 팀의 책임부터 따지고, 그 팀에 자료를 넘긴 팀의 책임은 "넘긴 자료가 보고서에 얼마나 반영됐나"를 곱해서 따지는 것과 같다.
+
+**원 논문**: 역전파를 널리 알린 Rumelhart, Hinton, Williams(1986, *Nature*)는 찾은 공개본이 글자를 읽을 수 없는 스캔본뿐이라 문장을 직접 인용하지 않았다.
 
 **이 과제에서 확인한 것**: 역전파로 구한 gradient와 중심차분으로 구한 gradient의 상대 오차는 **2.0e-11**이었다(결과와 해석 참고). 둘이 같은 것을 구한다는 확인이자, 역전파 코드가 맞다는 검증이다. 1장의 [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)에서 다룬 reverse mode 자동 미분이 바로 이 역전파다.
 
@@ -3761,9 +3817,17 @@ Matplotlib에 들어 있는 공개 샘플 사진(`grace_hopper.jpg`)을 가운�
 - 위 가운데 그림의 r²는 사람이 만든 피처였다. 신경망의 은닉층 출력은 학습으로 만들어진 피처다.
 - 사진에서는 첫 층들이 밝기가 바뀌는 곳(엣지)을, 다음 층들이 엣지를 모은 모양(눈, 바퀴)을, 마지막 층들이 물체를 나타내는 피처를 배운다는 것이 관찰되었다. 쉬운 조각을 모아 복잡한 것을 만드는 **계층 구조**다.
 
+> "The projections from each layer show the hierarchical nature of the features in the network. Layer 2 responds to corners and other edge/color conjunctions. Layer 3 has more complex invariances, capturing similar textures (e.g. mesh patterns (Row 1, Col 1); text (R2,C4)). Layer 4 shows significant variation, but is more class-specific: dog faces (R1,C1); bird's legs (R4,C2). Layer 5 shows entire objects with significant pose variation, e.g. keyboards (R1,C11) and dogs (R4)." (Zeiler & Fergus 2014, Section 4)
+
+2층은 모서리와 엣지·색의 조합, 3층은 그물 무늬·글자 같은 질감, 4층은 개 얼굴·새 다리처럼 종류에 가까운 부분, 5층은 자세가 달라도 알아보는 물체 전체에 반응했다. 위 문단의 "엣지 → 모양 → 물체"가 이 관찰이다.
+
 **③ 깊이는 합성이다 (함수를 이어 붙이기)**
 - 층을 이어 붙이는 것은 함수 합성 f₃(f₂(f₁(x)))다. ReLU 층은 공간을 접을 때마다 직선 조각 수를 늘린다.
 - 같은 뉴런 수라도 깊은 ReLU 신경망은 얕은 신경망보다 직선 조각을 훨씬(층 수에 대해 기하급수적으로) 많이 만들 수 있다는 연구가 있다(Montúfar 외, 2014). 그래서 "넓게 한 층"보다 "좁게 여러 층"이 같은 비용으로 더 복잡한 경계를 표현한다.
+
+> "Thus we see that the number of linear regions of deep models grows exponentially in L and polynomially in n, which is much faster than that of shallow models with nL hidden units." (Montúfar 외 2014, Section 3.2)
+
+층마다 뉴런 n개씩 L층인 ReLU 신경망이 만드는 직선 조각(linear region) 수는 **L에 대해 기하급수적으로**, n에 대해서는 다항식으로 늘어난다. 같은 뉴런 nL개를 한 층에 모은 얕은 신경망보다 훨씬 빠르다.
 
 **④ 기울기 계산은 차원에 지지 않는다 (1장, 4장)**
 - 파라미터가 100만 개일 때 칸 나누기(격자 탐색)는 10^1,000,000칸이라 불가능하다. 1장의 중심차분도 파라미터마다 2번씩, 200만 번의 계산이 필요하다.
@@ -3877,6 +3941,10 @@ Adam만 아주 작은 차이가 나는 이유는 **같은 식을 다른 순서�
 - 직접 만든 식 = PyTorch: θ ← θ − lr × m̂ ÷ (√ŝ + ε), ε = 1e-8. 보정한 값(ŝ)의 제곱근에 ε을 더한다.
 - Keras(TensorFlow): θ ← θ − (lr × √(1 − β₂ᵗ) ÷ (1 − β₁ᵗ)) × m ÷ (√s + ε), ε = 1e-7. 보정을 학습률 쪽으로 옮기고, 보정 **전** 값(s)의 제곱근에 ε을 더한다. Adam 논문이 "더 빠른 계산 순서"로 소개한 방식이다.
 
+> "Note that the efficiency of algorithm 1 can, at the expense of clarity, be improved upon by changing the order of computation, e.g. by replacing the last three lines in the loop with the following lines: αt = α · √(1 − β2^t)/(1 − β1^t) and θt ← θt−1 − αt · mt/(√vt + ε̂)." (Adam 논문 Section 2. 추출본에서 식의 배치가 깨져 원래 모양으로 옮김)
+
+논문은 이 순서를 "알아보기는 어렵지만 더 효율적"이라고만 했다. ε에 모자(ε̂)를 씌운 것은 원래 식의 ε과 **다른 값**이라는 뜻이고, 그래서 아래처럼 gradient가 아주 작을 때 두 방식의 보폭이 달라진다.
+
 lr = 1로 첫 걸음을 비교하면 (Keras식은 식을 NumPy로 옮겨 계산했다):
 
 | gradient 크기 g | 직접 만든 식 (= PyTorch) 이동 거리 | Keras식 이동 거리 |
@@ -3985,6 +4053,10 @@ float32에서 h = 0.00001을 쓰면 오차가 0.008로, 과제 기준(1e-4)을 �
 | 1000×1000 행렬(거의 rank 30): 전체 SVD vs `svd_lowrank(q=30)` | 308.75 ms vs 9.11 ms (약 34배), 근사 오차 0.18% |
 
 `svd_lowrank`는 행렬에 무작위 벡터 몇 개를 곱해 "중요한 방향이 대략 어디쯤인지"를 먼저 찾고, 그 좁은 공간에서만 SVD를 한다. 앞쪽 k개만 필요할 때는 조금 덜 정확한 대신 훨씬 빠르다. scikit-learn의 `PCA`, `TruncatedSVD`도 큰 데이터에서는 이 방법을 쓴다.
+
+> "These methods use random sampling to identify a subspace that captures most of the action of a matrix. The input matrix is then compressed—either explicitly or implicitly—to this subspace, and the reduced matrix is manipulated deterministically to obtain the desired low-rank factorization." (Halko, Martinsson, Tropp 2011, Abstract)
+
+무작위 표본으로 행렬이 하는 일의 대부분을 담는 **좁은 공간**을 먼저 찾고, 행렬을 그 공간으로 줄인 뒤 줄어든 행렬로 정확한 분해를 한다. 위 실험에서 1000×1000 행렬을 약 34배 빨리 분해한 이유다.
 
 ### 수치 안정성: 라이브러리가 몰래 해 주는 일
 
@@ -4228,11 +4300,11 @@ z = 40이면 σ(40) = 0.99999999999999999...인데, float64는 이것을 1.0으�
 - Sebastian Ruder, [An overview of gradient descent optimization algorithms](https://arxiv.org/abs/1609.04747) (2016) — GD, SGD, Momentum, Adam 등 비교
 - Boris T. Polyak, "Some methods of speeding up the convergence of iteration methods" (1964) — Momentum (heavy ball)
 - Yurii Nesterov, "A method for solving the convex programming problem with convergence rate O(1/k²)" (1983)
-- John Duchi, Elad Hazan, Yoram Singer, "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization", *JMLR* (2011) — AdaGrad
-- Tijmen Tieleman, Geoffrey Hinton, [Lecture 6.5 — RMSProp: Divide the gradient by a running average of its recent magnitude](https://cir.nii.ac.jp/crid/1370017282431050757), Coursera: Neural Networks for Machine Learning (2012)
+- John Duchi, Elad Hazan, Yoram Singer, ["Adaptive Subgradient Methods for Online Learning and Stochastic Optimization"](https://www.jmlr.org/papers/volume12/duchi11a/duchi11a.pdf), *JMLR* 12, 2121–2159 (2011) — AdaGrad
+- Tijmen Tieleman, Geoffrey Hinton, [Lecture 6.5 — RMSProp: Divide the gradient by a running average of its recent magnitude](https://cir.nii.ac.jp/crid/1370017282431050757), Coursera: Neural Networks for Machine Learning (2012) ([슬라이드 PDF](https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf), 슬라이드에는 Lecture 6e)
 - Diederik P. Kingma, Jimmy Ba, [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) (arXiv 2014, ICLR 2015)
 - Ilya Loshchilov, Frank Hutter, [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101) (ICLR 2019) — AdamW
-- Ilya Sutskever et al., [On the importance of initialization and momentum in deep learning](https://proceedings.mlr.press/v28/sutskever13.html) (ICML 2013) — 교과서식 Momentum, Nesterov
+- Ilya Sutskever et al., [On the importance of initialization and momentum in deep learning](https://proceedings.mlr.press/v28/sutskever13.html) (ICML 2013, [PDF](https://proceedings.mlr.press/v28/sutskever13.pdf)) — 교과서식 Momentum, Nesterov
 - [PyTorch `torch.optim` 문서](https://pytorch.org/docs/stable/optim.html) — SGD, Adam, AdamW 등의 실제 업데이트 식과 기본값
 - [PyTorch Autograd mechanics](https://pytorch.org/docs/stable/notes/autograd.html), [JAX Automatic differentiation](https://docs.jax.dev/en/latest/automatic-differentiation.html) — 자동 미분
 - [LAPACK Users' Guide](https://www.netlib.org/lapack/lug/) — `np.linalg.eig`, `eigh`, `svd`, `det`이 부르는 라이브러리
