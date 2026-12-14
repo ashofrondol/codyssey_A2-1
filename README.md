@@ -322,6 +322,16 @@ codyssey_A2-1/
 uv sync
 ```
 
+**Ubuntu 24.04 LTS (OrbStack 등 리눅스)**: 시스템 패키지와 uv를 먼저 설치하고 `uv sync --locked`를 쓴다. `fonts-nanum`은 그림의 한글(NanumGothic), `libgl1`·`libglib2.0-0t64`는 OpenCV, `libgomp1`은 병렬 계산용이다. Jupyter는 `uv run jupyter lab --no-browser --ip 0.0.0.0`로 띄운다. 선택 비교에서 PyTorch를 받을 때는 `--index https://download.pytorch.org/whl/cpu`를 붙여야 GPU용 패키지를 받지 않는다.
+
+```bash
+sudo apt-get update && sudo apt-get install -y git curl ca-certificates fontconfig fonts-nanum libgl1 libglib2.0-0t64 libgomp1
+```
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh && source ~/.local/bin/env && uv sync --locked
+```
+
 uv가 없다면 pip으로도 설치할 수 있다.
 
 ```bash
