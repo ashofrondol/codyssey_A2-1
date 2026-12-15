@@ -62,9 +62,10 @@
     - [gradient를 세 관점으로 보기](#gradient를-세-관점으로-보기)
     - [변수가 100만 개여도 뜻은 같다](#변수가-100만-개여도-뜻은-같다)
   - [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)
+  - [기울기 계산 계보: 이 과제의 방법은 어디쯤인가](#기울기-계산-계보-이-과제의-방법은-어디쯤인가)
   - [과제에서 할 일 (`src/calculus.py`)](#과제에서-할-일-srccalculuspy)
   - [결과와 해석](#결과와-해석)
-  - [기울기 계산 계보: 이 과제의 방법은 어디쯤인가](#기울기-계산-계보-이-과제의-방법은-어디쯤인가)
+  - [기울기 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것](#기울기-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)
 - [2. 최적화: 경사하강법](#2-최적화-경사하강법)
   - [한눈에 보기](#한눈에-보기-1)
   - [무엇을 구하는가](#무엇을-구하는가-1)
@@ -119,18 +120,20 @@
   - [Cross-Entropy 최소화 = 베르누이/카테고리 분포 가정 하의 MLE](#cross-entropy-최소화--베르누이카테고리-분포-가정-하의-mle)
   - [Softmax: 점수를 확률로 바꾸기](#softmax-점수를-확률로-바꾸기)
   - [손실 함수 고르기: 어떤 상황에, 왜 이 함수를 쓰나](#손실-함수-고르기-어떤-상황에-왜-이-함수를-쓰나)
+  - [손실 함수 계보: 이 과제의 방법은 어디쯤인가](#손실-함수-계보-이-과제의-방법은-어디쯤인가)
   - [과제에서 할 일 (`notebooks/probability_loss.ipynb`)](#과제에서-할-일-notebooksprobability_lossipynb)
   - [결과와 해석](#결과와-해석-4)
-  - [손실 함수 계보: 이 과제의 방법은 어디쯤인가](#손실-함수-계보-이-과제의-방법은-어디쯤인가)
+  - [손실 함수 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것](#손실-함수-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)
 - [6. 선형대수 심화: 고유값과 SVD](#6-선형대수-심화-고유값과-svd)
   - [한눈에 보기](#한눈에-보기-5)
   - [고유값과 고유벡터: 변환해도 방향이 바뀌지 않는 화살표](#고유값과-고유벡터-변환해도-방향이-바뀌지-않는-화살표)
   - [고유값은 왜 구하나: 어디에 쓰이나](#고유값은-왜-구하나-어디에-쓰이나)
   - [Power Iteration: 가장 큰 고유값을 찾는 방법](#power-iteration-가장-큰-고유값을-찾는-방법)
   - [SVD: 행렬을 "중요한 순서대로" 쪼개기](#svd-행렬을-중요한-순서대로-쪼개기)
+  - [고유값·SVD 계산 계보: 이 과제의 방법은 어디쯤인가](#고유값svd-계산-계보-이-과제의-방법은-어디쯤인가)
   - [과제에서 할 일 (`src/linear_algebra.py`, 고유값과 SVD)](#과제에서-할-일-srclinear_algebrapy-고유값과-svd)
   - [결과와 해석](#결과와-해석-5)
-  - [고유값·SVD 계산 계보: 이 과제의 방법은 어디쯤인가](#고유값svd-계산-계보-이-과제의-방법은-어디쯤인가)
+  - [고유값·SVD 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것](#고유값svd-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)
   - [정리: 선형대수를 세 관점으로 보기](#정리-선형대수를-세-관점으로-보기)
   - [정리: 선형대수와 미적분은 AI에서 어떻게 연결되나](#정리-선형대수와-미적분은-ai에서-어떻게-연결되나)
 - [7. 다변수 문제와 머신러닝: 차원의 저주와 딥러닝](#7-다변수-문제와-머신러닝-차원의-저주와-딥러닝)
@@ -202,7 +205,7 @@ flowchart LR
 > 규칙 1: 체온이 38도 이상이고 기침을 하면 → 감기를 의심한다
 > 규칙 2: 감기를 의심하고 증상이 7일 이상이면 → 병원 진료를 권한다
 
-컴퓨터는 이 규칙들을 논리적으로 이어 붙여 결론을 낸다. 1970~80년대에 의사나 기술자의 지식을 규칙 수천 개로 옮긴 **전문가 시스템(expert system)** 이 대표적이다.
+컴퓨터는 이 규칙들을 논리적으로 이어 붙여 결론을 낸다. 1970\~80년대에 의사나 기술자의 지식을 규칙 수천 개로 옮긴 **전문가 시스템(expert system)** 이 대표적이다.
 
 **연결주의 (connectionism)**: 뇌의 신경세포(뉴런)들이 **연결**되어 있는 구조에서 착안했다. 아주 단순한 계산 단위(뉴런)를 많이 연결하고, 연결의 세기(**가중치**)를 사람이 정하는 대신 **데이터를 보며 스스로 조절**하게 한다. 지식은 규칙 문장이 아니라 **수많은 숫자(가중치)** 에 흩어져 저장된다. 오늘날의 신경망과 딥러닝이 여기에 속한다.
 
@@ -214,7 +217,7 @@ flowchart LR
 | 약한 것 | 규칙으로 다 적기 어려운 문제, 예외 처리 | 왜 그런 답을 냈는지 설명하기 어려움, 데이터가 많이 필요 |
 | 예 | 전문가 시스템, 논리 프로그래밍, 체스 탐색 프로그램 | 퍼셉트론, 신경망, 딥러닝, 대형 언어 모델 |
 
-**이 과제는 처음부터 끝까지 연결주의의 수학이다.** 위의 학습 과정 ①~④가 그대로 연결주의가 "학습한다"는 말의 뜻이다.
+**이 과제는 처음부터 끝까지 연결주의의 수학이다.** 위의 학습 과정 ①\~④가 그대로 연결주의가 "학습한다"는 말의 뜻이다.
 
 | 연결주의의 요소 | 이 과제에서 |
 |---|---|
@@ -230,7 +233,7 @@ flowchart LR
 | 1956 | 다트머스 회의에서 "인공지능(AI)"이라는 이름이 붙는다 |
 | 1958 | 로젠블랫(Rosenblatt)의 **퍼셉트론**: 데이터로 가중치를 학습하는 뉴런 하나짜리 모델 |
 | 1969 | 민스키(Minsky)와 페퍼트(Papert)의 책 *Perceptrons*: 뉴런 한 층짜리 퍼셉트론은 **XOR** 같은 간단한 문제도 풀 수 없음을 보였다. 이후 신경망 연구가 한동안 침체되는 데 영향을 주었다(얼마나 결정적이었는지는 지금도 의견이 갈린다) |
-| 1970~80년대 | 기호주의의 전문가 시스템이 전성기를 맞는다 |
+| 1970\~80년대 | 기호주의의 전문가 시스템이 전성기를 맞는다 |
 | 1986 | 루멜하트(Rumelhart), 힌튼(Hinton), 윌리엄스(Williams)가 **역전파**를 널리 알린다. 은닉층이 있는 신경망을 학습시킬 수 있게 되어 XOR도 풀린다. (같은 아이디어는 1974년 Werbos 등이 먼저 제안했다) |
 | 2010년대 이후 | 많은 데이터와 GPU 덕분에 깊은 신경망(딥러닝)이 이미지, 음성, 언어에서 큰 성과를 내며 연결주의가 주류가 된다 |
 | 현재 | 두 방식을 합치려는 **신경-기호 AI(neuro-symbolic AI)** 도 연구된다. 신경망은 보고 듣는 인식을, 기호 체계는 논리적 추론과 설명을 맡는 식이다 |
@@ -261,7 +264,7 @@ flowchart LR
 | [4. 역전파](#4-역전파-연쇄-법칙으로-기울기-구하기) | 퍼셉트론, 활성화 함수, 순전파, 연쇄 법칙, 야코비안, 역전파 유도 | 1장, 2장, 3장 | 야코비안 (처음에는 연쇄 법칙만 이해해도 역전파 유도를 따라갈 수 있다) | 3번 |
 | [5. 확률·통계](#5-확률통계-손실-함수는-어디서-왔는가) | 적분, 확률 분포, 우도와 MLE, 손실 함수가 나온 곳과 고르는 법 | 1장, 4장 | 변수 변환 | 5번 |
 | [6. 선형대수 심화](#6-선형대수-심화-고유값과-svd) | 고유값, Power Iteration, SVD, 선형대수·미적분 연결 정리 | 3장 | 장 전체. 처음에는 건너뛰고 7장을 먼저 읽어도 된다 | 1번 (고유값, SVD) |
-| [7. 다변수와 머신러닝](#7-다변수-문제와-머신러닝-차원의-저주와-딥러닝) | 다변수 문제, 차원의 저주, 딥러닝의 핵심 직관 | 1 ~ 5장 (차원 축소 부분은 6장) | - | - |
+| [7. 다변수와 머신러닝](#7-다변수-문제와-머신러닝-차원의-저주와-딥러닝) | 다변수 문제, 차원의 저주, 딥러닝의 핵심 직관 | 1 \~ 5장 (차원 축소 부분은 6장) | - | - |
 
 **가장 짧은 길** (처음 한 번 끝까지 읽기): 수학 준비 → 1장 → 2장 → 3장 → 4장(야코비안 제외) → 5장(변수 변환 제외) → 7장. 건너뛴 절과 6장은 두 번째로 읽을 때 본다.
 
@@ -547,7 +550,7 @@ uv run python src/compare_frameworks.py   # torch, jax 없이 NumPy 비교만
 
 **표에서 보이는 성질**
 
-- **항상 −1 ~ 1 사이**: cos와 sin은 반지름 1인 원 위의 좌표라서 원 밖으로 나갈 수 없다. 오른쪽 그래프처럼 각도를 바꾸면 −1과 1 사이를 물결처럼 오르내린다. 물결이 생기는 이유는 원 위를 일정한 빠르기로 한 바퀴 걸으면서 **높이만 기록**하면 0 → 1(맨 위) → 0 → −1(맨 아래) → 0으로 돌아오기 때문이다. 한 바퀴(360도)를 돌면 같은 자리로 오므로 물결도 360도마다 되풀이된다. cos는 가로 위치를 기록한 것이라 **같은 물결을 90도 앞당긴 모양**이다(cos θ = sin(θ + 90도)).
+- **항상 −1 \~ 1 사이**: cos와 sin은 반지름 1인 원 위의 좌표라서 원 밖으로 나갈 수 없다. 오른쪽 그래프처럼 각도를 바꾸면 −1과 1 사이를 물결처럼 오르내린다. 물결이 생기는 이유는 원 위를 일정한 빠르기로 한 바퀴 걸으면서 **높이만 기록**하면 0 → 1(맨 위) → 0 → −1(맨 아래) → 0으로 돌아오기 때문이다. 한 바퀴(360도)를 돌면 같은 자리로 오므로 물결도 360도마다 되풀이된다. cos는 가로 위치를 기록한 것이라 **같은 물결을 90도 앞당긴 모양**이다(cos θ = sin(θ + 90도)).
 - **cos² + sin² = 1**: 가로, 세로, 반지름 1이 직각삼각형을 이루므로 피타고라스 정리가 성립한다. 30도면 0.866² + 0.5² = 0.75 + 0.25 = 1이다.
 - **cos는 "얼마나 같은 방향인가"**: 0도(같은 방향)면 1, 90도(직각)면 0, 180도(반대 방향)면 −1이다. 이 성질이 바로 아래 6) 내적에서 쓰인다.
 
@@ -579,7 +582,7 @@ R(45°) = \begin{bmatrix} 0.707 & -0.707 \\ 0.707 & 0.707 \end{bmatrix}
 | 쓰는 곳 | 어떻게 쓰나 |
 |---|---|
 | 회전 행렬 (3장) | 위 식처럼 칸에 cos θ, sin θ가 들어간다. 점 (1, 0)을 θ만큼 돌리면 (cos θ, sin θ)로 간다. 45도면 cos, sin이 모두 0.707이라 R(45°)의 칸이 0.707, −0.707이다 |
-| 원 그리기 (3장) | `unit_circle()`은 각도를 0~360도로 바꾸며 (cos θ, sin θ) 점 100개를 찍어 원을 만든다. 이 원을 행렬로 변형해 넓이 변화를 본다 |
+| 원 그리기 (3장) | `unit_circle()`은 각도를 0\~360도로 바꾸며 (cos θ, sin θ) 점 100개를 찍어 원을 만든다. 이 원을 행렬로 변형해 넓이 변화를 본다 |
 | 내적 (수학 준비 6) | a · b = \|a\| × \|b\| × cos θ. 내적의 "그림자 길이"가 cos다 |
 | 코사인 유사도 | 두 벡터 사이 각도의 cos 값. 영화 취향 예시의 0.96은 두 취향 벡터 사이 각도가 약 15도라는 뜻이다 (cos 15.4도 ≈ 0.964) |
 | gradient ⟂ 등고선 확인 (1장) | 두 방향 사이 cos가 0이면 직각이다. 실제로 측정한 최대 \|cos\|가 7.1e-12였다 |
@@ -751,7 +754,7 @@ x = 1에서 높이가 2.72이면 기울기도 2.72다. 2의 거듭제곱 $2^x$ �
 
 | 쓰는 곳 | 식 | e가 필요한 이유 |
 |---|---|---|
-| sigmoid (4장) | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | 어떤 수든 0~1로 부드럽게 눌러 준다. 미분이 $\sigma(1 - \sigma)$ 로 깔끔해서 역전파 계산이 쉽다 |
+| sigmoid (4장) | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | 어떤 수든 0\~1로 부드럽게 눌러 준다. 미분이 $\sigma(1 - \sigma)$ 로 깔끔해서 역전파 계산이 쉽다 |
 | softmax (4장, 5장) | $`\frac{e^{z_i}}{\sum_j e^{z_j}}`$ | $e^z$ 는 **항상 양수**라서 음수 점수도 확률(0 이상)로 바꿀 수 있다. 점수 순서도 그대로 유지된다 |
 | 정규분포 (5장) | $e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ | 로그를 씌우면 e가 사라지고 **제곱**만 남는다. 이것이 MSE가 나오는 이유다 |
 | 자연로그 ln | e를 밑으로 하는 로그 | e와 짝이라 $\log(e^z) = z$ 로 서로 지워진다. 미분도 $\frac{1}{x}$ 로 깔끔하다 |
@@ -818,12 +821,12 @@ x = (2, 5, 8)이면 2 + 5 + 8 = 15다. 여기서 $x_i$ 의 작은 글자 i는 "i
 
 **코드로는 한 줄이다**: `np.mean((y - y_hat) ** 2)`
 
-**분류 문제에서는**: 값이 아니라 "맞다/아니다"를 맞히는 문제(4장의 XOR, 고양이/개 분류)에서는 예측이 확률(0~1)이다. 이때는 MSE 대신 **BCE / Cross-Entropy** 를 쓴다. 틀린 쪽으로 확신할수록 손실이 아주 커지는 손실 함수로, 4장 순전파에서 처음 나오고 5장에서 왜 그런 식인지 유도한다.
+**분류 문제에서는**: 값이 아니라 "맞다/아니다"를 맞히는 문제(4장의 XOR, 고양이/개 분류)에서는 예측이 확률(0\~1)이다. 이때는 MSE 대신 **BCE / Cross-Entropy** 를 쓴다. 틀린 쪽으로 확신할수록 손실이 아주 커지는 손실 함수로, 4장 순전파에서 처음 나오고 5장에서 왜 그런 식인지 유도한다.
 
 | 문제 종류 | 예시 | 예측 | 손실 함수 | 나오는 곳 |
 |---|---|---|---|---|
 | 회귀 (값 맞히기) | 집값, 온도 | 아무 숫자 | **MSE** | 2장 결과 ⑤ (선형 회귀), 5장 |
-| 분류 (종류 맞히기) | XOR, 스팸 메일 | 확률 0~1 | **BCE, Cross-Entropy** | 4장, 5장 |
+| 분류 (종류 맞히기) | XOR, 스팸 메일 | 확률 0\~1 | **BCE, Cross-Entropy** | 4장, 5장 |
 
 MSE 말고도 MAE, Huber 같은 회귀 손실이 있다. 언제 어떤 손실을 쓰는지, 분류에서 왜 MSE를 쓰지 않는지는 5장 [손실 함수 고르기](#손실-함수-고르기-어떤-상황에-왜-이-함수를-쓰나)에서 숫자와 그림으로 비교한다.
 
@@ -1093,6 +1096,21 @@ f(x) = x²는 위에서 본 것처럼 특별한 경우라서 중심차분이 h�
 - 왼쪽(h가 너무 작음): **반올림 오차**가 커진다.
 - 그래서 적당한 h가 있다. 중심차분에서는 대략 h = 1e-5 근처에서 오차가 가장 작다.
 
+**숫자로 보는 반올림 오차**: f(x) = x², x = 3에서 h = 1e-12로 중심차분을 계산해 보자. 수학으로는 h가 지워져서 정확히 6이 나와야 한다([결과와 해석](#결과와-해석) 참고). 그런데 컴퓨터로 계산하면 다음과 같다(`uv run python`으로 직접 계산한 값).
+
+| h | f(3 + h) | f(3 − h) | 두 값의 차이 | 중심차분 결과 | 6과의 오차 |
+|---|---|---|---|---|---|
+| 1e-5 | 9.0000600001 | 8.999940000099999 | 0.00012000000000078614 | 6.000000000039306 | 3.9e-11 |
+| 1e-12 | 9.000000000006 | 8.999999999994 | 1.2001066806988092e-11 | 6.000533403494046 | **5.3e-4** |
+
+h = 1e-12일 때 두 값은 둘 다 약 9이고, 차이는 소수점 아래 12번째 자리에서야 나타난다. 컴퓨터가 기억하는 자리는 약 16자리뿐이라, 빼고 나면 믿을 수 있는 자리가 4자리 정도만 남는다(16 − 12 = 4). 그래서 차이가 1.2e-11이 아니라 1.2001…e-11로 조금 틀리고, 이것을 아주 작은 수 2h로 나누면서 틀린 부분이 커져 오차가 5.3e-4가 되었다. h를 1e-5보다 1,000만 배 줄였는데 오차는 오히려 1,000만 배 넘게 커진 것이다. 이것이 위 그림 왼쪽이 다시 올라가는 이유다.
+
+**이 V자는 어디서 왔나** (원 논문에서: Baydin 외 2018, *JMLR* 18. 쪽 번호는 학술지 판 PDF에 인쇄된 쪽. 전체 서지는 [기울기 계산 계보](#기울기-계산-계보-이-과제의-방법은-어디쯤인가))
+
+> "Truncation error tends to zero as h → 0. However, as h is decreased, round-off error increases and becomes dominant (Figure 3)." (Section 2.1, p. 6)
+
+h를 줄이면 **절단 오차**는 0으로 가지만, 대신 **반올림 오차**가 커져서 결국 반올림 오차가 더 커진다는 뜻이다. 이 과제의 [h에 따른 오차 그림](#결과와-해석)이 같은 V자 모양이다. sin x, x = 1에서 오차가 가장 작은 h는 약 6.5e-6(오차 4.7e-12)이었다.
+
 <details>
 <summary><b>더 깊이 보기 (전공자용): 테일러 전개로 본 오차의 차수</b></summary>
 
@@ -1284,6 +1302,12 @@ gradient는 점마다 하나씩 있다. 모든 지점에 화살표를 그리면 
 
 해석적 미분으로 확인하면 $f(x) = (2x+1)^2 = 4x^2 + 4x + 1$ 이므로 기울기는 $8x + 4$ 이고, x = 1에서 12다. 결과가 같다. 신경망에서 이 과정을 하는 것이 4장의 **역전파**다. 즉 **역전파는 자동 미분의 한 종류**다.
 
+**이 말은 어디서 왔나** (원 논문에서: Baydin 외 2018, *JMLR* 18. 쪽 번호는 학술지 판 PDF에 인쇄된 쪽. 전체 서지는 [기울기 계산 계보](#기울기-계산-계보-이-과제의-방법은-어디쯤인가))
+
+> "AD in the reverse accumulation mode corresponds to a generalized backpropagation algorithm, in that it propagates derivatives backward from a given output." (Section 3.2, p. 12)
+
+reverse mode 자동 미분은 **역전파를 일반화한 것**이라는 뜻이다. 그래서 이 과제의 손 유도 역전파와 PyTorch `loss.backward()`가 9개 기울기에서 차이 0으로 같았다(8장).
+
 **3) 왜 딥러닝은 차분이 아니라 자동 미분을 쓰나: 계산량**
 
 중심차분은 **변수 하나의 기울기**를 구할 때마다 함수를 **2번** (x + h에서 한 번, x − h에서 한 번) 계산해야 한다. 2변수 함수의 gradient를 구할 때 x 방향, y 방향을 따로 계산한 것처럼, 변수가 늘어나면 그만큼 계산이 늘어난다.
@@ -1321,6 +1345,49 @@ flowchart LR
 **Forward mode와 reverse mode**: 자동 미분은 입력 쪽부터 기울기를 전달하는 forward mode(입력 1개당 1번 계산)와, 출력 쪽부터 거꾸로 전달하는 reverse mode(출력 1개당 1번 계산)가 있다. 딥러닝은 입력(파라미터)이 수백만 개이고 출력(손실)이 1개라서 reverse mode, 즉 역전파가 압도적으로 유리하다.
 
 </details>
+
+### 기울기 계산 계보: 이 과제의 방법은 어디쯤인가
+
+> **이 절에서 알 수 있는 것**: "컴퓨터로 기울기를 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 쓰는 중심차분(1장)과 손으로 유도한 역전파(4장)가 그 흐름에서 어디에 있는지. 그리고 그 뒤에 나온 자동 미분이 이 과제의 어떤 한계를 풀었는지.
+
+**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 아래 Baydin 외(2018)의 3.3절에서 확인했다.
+
+| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
+|---|---|---|---|
+| 기울기 계산법의 네 갈래 분류, 수치 미분의 두 오차 | `src/calculus.py` (`numerical_derivative`, `numerical_gradient`) | Baydin 외, *JMLR* 18 (2018) | 확인 |
+| 손으로 유도한 역전파 | `src/backprop.py` (`backward`) | Rumelhart, Hinton, Williams, *Nature* 323 (1986) | 못 함 (공개본이 글자를 읽을 수 없는 스캔본) |
+| forward mode 자동 미분 | (구현 안 함) | Wengert, *Communications of the ACM* (1964) | 못 함 |
+| reverse mode 자동 미분 | (구현 안 함, 8장에서 PyTorch·JAX로 비교) | Linnainmaa (1970, 1976), Speelpenning (1980) | 못 함 |
+
+![기울기 계산 계보](docs/figures/fig19_lineage_gradient.png)
+
+*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. "고전 수치해석" 칸의 두 상자는 특정 논문 하나에서 시작된 방법이 아니라서 연도를 적지 않았다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받았거나 검산에 쓰는 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
+
+**이 과제는 "자동 미분 이전"에 서 있다.** 이 과제가 쓰는 두 방법, 중심차분과 손으로 유도한 역전파는 둘 다 자동 미분이 퍼지기 전의 방식이다. 중심차분은 값 차이로 근사하고, 역전파는 사람이 연쇄 법칙으로 공식(4장의 ①\~⑥)을 직접 써서 코드로 옮긴다. 8장에서 비교한 PyTorch·JAX는 같은 연쇄 법칙을 **프로그램이 대신 써 주는** 쪽, 즉 계보의 맨 끝이다.
+
+#### 1. 갈래마다 무엇이 바뀌었나
+
+1. **수치 미분 (유한 차분)**: 함수 값을 두 번 계산해 차이를 h로 나눈다. 원리는 가장 단순하지만 값이 근사이고, 변수가 n개면 함수를 2n번 계산해야 한다. 이 과제의 `numerical_derivative`, `numerical_gradient`가 여기다.
+2. **손·기호 미분**: 사람이 공식을 구하면(해석적 미분) 오차 없이 빠르다. 이 일을 컴퓨터 대수 시스템에 맡긴 것이 기호 미분인데, 식이 커지면 결과 공식이 지나치게 길어진다. 이 과제의 역전파 ①\~⑥은 사람이 손으로 구한 공식이다.
+3. **자동 미분 forward mode (Wengert 1964)**: 공식을 통째로 구하지 않고, 계산을 한 단계씩 하면서 **그 단계의 기울기를 같이 들고 간다.** 입력 하나에 대한 기울기를 한 번에 얻으므로, 입력이 많으면 그만큼 반복해야 한다.
+4. **자동 미분 reverse mode (Linnainmaa 1970 → Speelpenning 1980)**: 계산을 기록해 두었다가 **출력 쪽부터 거꾸로** 기울기를 곱한다. 출력(손실)이 하나면 한 번 거꾸로 훑어서 모든 입력의 기울기가 나온다. 신경망에서 같은 생각을 쓴 것이 역전파이고, Rumelhart 외(1986)가 널리 알렸다.
+5. **자동 미분 프레임워크 (2010년대 후반 PyTorch, JAX)**: reverse mode를 일반 프로그램 전체에 적용한다. 사람은 순전파만 쓰고, 기울기 공식은 프로그램이 만든다.
+
+#### 2. 네 갈래라는 분류는 어디서 왔나
+
+**Atılım Güneş Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind, "Automatic Differentiation in Machine Learning: a Survey," *Journal of Machine Learning Research* 18(153), 1–43, 2018** ([arXiv:1502.05767](https://arxiv.org/abs/1502.05767). 쪽 번호는 학술지 판 PDF에 인쇄된 쪽)
+
+> "Methods for the computation of derivatives in computer programs can be classified into four categories: (1) manually working out derivatives and coding them; (2) numerical differentiation using finite difference approximations; (3) symbolic differentiation using expression manipulation in computer algebra systems such as Mathematica, Maxima, and Maple; and (4) automatic differentiation" (Section 1, p. 2)
+
+기울기를 구하는 방법은 ① 손으로 구해 코딩하기, ② 유한 차분(수치 미분), ③ 기호 미분, ④ 자동 미분의 네 갈래라는 뜻이다. 위 그림의 네 갈래가 이 분류다. 이 과제는 ②(1장)와 ①(4장)을 직접 했다.
+
+같은 논문의 다른 문장은 그 내용이 처음 나오는 자리에 두었다.
+
+- 절단 오차와 반올림 오차가 V자를 만든다는 문장: 위 [h는 작을수록 좋을까?](#h는-작을수록-좋을까)
+- "reverse mode 자동 미분 = 역전파의 일반화"라는 문장: 위 [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)의 2)
+- reverse mode를 누가 먼저 글로 썼고 누가 처음 자동으로 구현했는지: 4장 [역전파는 무엇이고, 왜 해야 하나](#역전파는-무엇이고-왜-해야-하나)
+
+이 계보가 이 과제의 어떤 한계를 풀었는지는 숫자가 필요해서, 결과를 본 뒤 [기울기 계산 계보로 다시 보기](#기울기-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)에서 정리한다.
 
 ### 과제에서 할 일 (`src/calculus.py`)
 
@@ -1366,63 +1433,16 @@ flowchart LR
 - 각 점에서 gradient와 등고선 접선 방향 (−y, x)의 내적으로 cos 값을 구했더니 최대 |cos| = **7.1e-12**로 사실상 0이다. 즉 gradient는 등고선과 **수직**이다.
 - `ax.set_aspect('equal')`로 x, y 눈금 비율을 같게 해야 그림에서도 수직으로 보인다.
 
-### 기울기 계산 계보: 이 과제의 방법은 어디쯤인가
+### 기울기 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
 
-> **이 절에서 알 수 있는 것**: "컴퓨터로 기울기를 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 쓰는 중심차분(1장)과 손으로 유도한 역전파(4장)가 그 흐름에서 어디에 있는지. 그리고 그 뒤에 나온 자동 미분이 이 과제의 어떤 한계를 풀었는지.
-
-**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 아래 Baydin 외(2018)의 3.3절에서 확인했다.
-
-| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
-|---|---|---|---|
-| 기울기 계산법의 네 갈래 분류, 수치 미분의 두 오차 | `src/calculus.py` (`numerical_derivative`, `numerical_gradient`) | Baydin 외, *JMLR* 18 (2018) | 확인 |
-| 손으로 유도한 역전파 | `src/backprop.py` (`backward`) | Rumelhart, Hinton, Williams, *Nature* 323 (1986) | 못 함 (공개본이 글자를 읽을 수 없는 스캔본) |
-| forward mode 자동 미분 | (구현 안 함) | Wengert, *Communications of the ACM* (1964) | 못 함 |
-| reverse mode 자동 미분 | (구현 안 함, 8장에서 PyTorch·JAX로 비교) | Linnainmaa (1970, 1976), Speelpenning (1980) | 못 함 |
-
-![기울기 계산 계보](docs/figures/fig19_lineage_gradient.png)
-
-*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. "고전 수치해석" 칸의 두 상자는 특정 논문 하나에서 시작된 방법이 아니라서 연도를 적지 않았다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받았거나 검산에 쓰는 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
-
-**이 과제는 "자동 미분 이전"에 서 있다.** 이 과제가 쓰는 두 방법, 중심차분과 손으로 유도한 역전파는 둘 다 자동 미분이 퍼지기 전의 방식이다. 중심차분은 값 차이로 근사하고, 역전파는 사람이 연쇄 법칙으로 공식(4장의 ①~⑥)을 직접 써서 코드로 옮긴다. 8장에서 비교한 PyTorch·JAX는 같은 연쇄 법칙을 **프로그램이 대신 써 주는** 쪽, 즉 계보의 맨 끝이다.
-
-#### 1. 갈래마다 무엇이 바뀌었나
-
-1. **수치 미분 (유한 차분)**: 함수 값을 두 번 계산해 차이를 h로 나눈다. 원리는 가장 단순하지만 값이 근사이고, 변수가 n개면 함수를 2n번 계산해야 한다. 이 과제의 `numerical_derivative`, `numerical_gradient`가 여기다.
-2. **손·기호 미분**: 사람이 공식을 구하면(해석적 미분) 오차 없이 빠르다. 이 일을 컴퓨터 대수 시스템에 맡긴 것이 기호 미분인데, 식이 커지면 결과 공식이 지나치게 길어진다. 이 과제의 역전파 ①~⑥은 사람이 손으로 구한 공식이다.
-3. **자동 미분 forward mode (Wengert 1964)**: 공식을 통째로 구하지 않고, 계산을 한 단계씩 하면서 **그 단계의 기울기를 같이 들고 간다.** 입력 하나에 대한 기울기를 한 번에 얻으므로, 입력이 많으면 그만큼 반복해야 한다.
-4. **자동 미분 reverse mode (Linnainmaa 1970 → Speelpenning 1980)**: 계산을 기록해 두었다가 **출력 쪽부터 거꾸로** 기울기를 곱한다. 출력(손실)이 하나면 한 번 거꾸로 훑어서 모든 입력의 기울기가 나온다. 신경망에서 같은 생각을 쓴 것이 역전파이고, Rumelhart 외(1986)가 널리 알렸다.
-5. **자동 미분 프레임워크 (2010년대 후반 PyTorch, JAX)**: reverse mode를 일반 프로그램 전체에 적용한다. 사람은 순전파만 쓰고, 기울기 공식은 프로그램이 만든다.
-
-#### 2. 원문에서 확인한 핵심 문장
-
-**Atılım Güneş Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind, "Automatic Differentiation in Machine Learning: a Survey," *Journal of Machine Learning Research* 18(153), 1–43, 2018** ([arXiv:1502.05767](https://arxiv.org/abs/1502.05767). 쪽 번호는 학술지 판 PDF에 인쇄된 쪽)
-
-> "Methods for the computation of derivatives in computer programs can be classified into four categories: (1) manually working out derivatives and coding them; (2) numerical differentiation using finite difference approximations; (3) symbolic differentiation using expression manipulation in computer algebra systems such as Mathematica, Maxima, and Maple; and (4) automatic differentiation" (Section 1, p. 2)
-
-기울기를 구하는 방법은 ① 손으로 구해 코딩하기, ② 유한 차분(수치 미분), ③ 기호 미분, ④ 자동 미분의 네 갈래라는 뜻이다. 위 그림의 네 갈래가 이 분류다. 이 과제는 ②(1장)와 ①(4장)을 직접 했다.
-
-> "Truncation error tends to zero as h → 0. However, as h is decreased, round-off error increases and becomes dominant (Figure 3)." (Section 2.1, p. 6)
-
-h를 줄이면 **절단 오차**는 0으로 가지만, 대신 **반올림 오차**가 커져서 결국 반올림 오차가 더 커진다는 뜻이다. 이 과제의 [h에 따른 오차 그림](#결과와-해석)이 같은 V자 모양이다. sin x, x = 1에서 오차가 가장 작은 h는 약 6.5e-6(오차 4.7e-12)이었다.
-
-> "Prior to Werbos, the work by Linnainmaa (1970, 1976) is often cited as the first published description of the reverse mode. Speelpenning (1980) subsequently introduced reverse mode AD as we know it, in the sense that he gave the first implementation that was actually automatic" (Section 3.3, p. 14)
-
-reverse mode를 처음 글로 쓴 사람은 흔히 Linnainmaa(1970, 1976)로 꼽고, 사람이 공식을 쓰지 않아도 되는 첫 **자동** 구현은 Speelpenning(1980)이라는 뜻이다. 같은 절은 역전파가 기계학습 안에서 여러 번 다시 발견되다가 Rumelhart 외(1986)로 유명해졌다고 적었다. 4장의 [역전파는 무엇이고, 왜 해야 하나](#역전파는-무엇이고-왜-해야-하나)에서 원문을 인용하지 못한 Rumelhart 외(1986)의 위치를 이 문장으로 대신 확인했다.
-
-> "AD in the reverse accumulation mode corresponds to a generalized backpropagation algorithm, in that it propagates derivatives backward from a given output." (Section 3.2, p. 12)
-
-reverse mode 자동 미분은 **역전파를 일반화한 것**이라는 뜻이다. 그래서 이 과제의 손 유도 역전파와 PyTorch `loss.backward()`가 9개 기울기에서 차이 0으로 같았다(8장).
-
-#### 3. 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
-
-공인 벤치마크 점수가 있는 주제가 아니라서, 이 과제와 8장 비교 실험의 숫자로 대신한다.
+위 [기울기 계산 계보](#기울기-계산-계보-이-과제의-방법은-어디쯤인가)에서 본 뒤 방법들이 이 과제의 어떤 한계를 풀었는지 숫자로 확인한다. 공인 벤치마크 점수가 있는 주제가 아니라서, 이 과제와 8장 비교 실험의 숫자로 대신한다.
 
 | 이 과제의 한계 | 숫자 (출처) | 이 한계를 푼 방법 |
 |---|---|---|
 | 수치 미분은 근사값이다 | 역전파와 중심차분의 차이 1.1e-11, autograd와는 0 ([8장](#기울기-수치-미분-손으로-유도한-역전파-자동-미분)) | 자동 미분: 공식을 따라 계산하므로 근사 오차가 없다 |
 | 수치 미분은 변수가 많으면 느리다 | 파라미터 10,000개: 중심차분 3.48 s, PyTorch autograd 221.1 µs (8장) | reverse mode: 파라미터 수와 상관없이 순전파 몇 번 분량 |
 | float32에서는 수치 미분이 더 나빠진다 | h = 1e-5에서 오차 8e-3, 과제 기준 1e-4를 넘음 (8장) | 자동 미분은 h가 없어서 이 문제가 없다 |
-| 손 유도 공식은 모델이 바뀔 때마다 다시 써야 한다 | 2-2-1 신경망 하나에 ①~⑥ 여섯 단계 (4장) | 자동 미분 프레임워크: 순전파만 쓰면 공식은 프로그램이 만든다 |
+| 손 유도 공식은 모델이 바뀔 때마다 다시 써야 한다 | 2-2-1 신경망 하나에 ①\~⑥ 여섯 단계 (4장) | 자동 미분 프레임워크: 순전파만 쓰면 공식은 프로그램이 만든다 |
 
 **정직한 한계**: 자동 미분도 공짜는 아니다. reverse mode는 거꾸로 훑기 위해 순전파의 중간 값을 모두 저장해야 해서 메모리를 많이 쓴다(Baydin 외 3.2절이 같은 점을 지적한다). 그리고 자동 미분은 "프로그램이 계산한 함수"의 기울기를 정확히 줄 뿐이라, 함수 자체가 수치적으로 불안정하면(예: 최댓값을 빼지 않은 softmax) 기울기도 망가진다. 그래서 지금도 새로 만든 연산은 **중심차분으로 검산**한다(`torch.autograd.gradcheck`). 이 과제의 중심차분이 계보의 맨 앞에 있으면서도 지금까지 쓰이는 이유다.
 
@@ -1617,6 +1637,12 @@ v_{t+1} = \beta \, v_t + \nabla f(\theta_t), \qquad \theta_{t+1} = \theta_t - \e
 
 - 지그재그 방향(y): gradient의 부호가 매번 바뀌므로, 누적하면 **서로 상쇄**되어 진동이 줄어든다.
 - 꾸준한 방향(x): gradient가 계속 같은 방향이므로, 누적되어 **점점 빨라진다.**
+
+**이 방법은 어디서 왔나** (원 논문에서: Sutskever 외 2013, *On the importance of initialization and momentum in deep learning*. Momentum을 처음 낸 폴랴크(1964)의 원문은 구하지 못해, 그 방법을 다시 정리한 이 논문의 문장을 옮겼다)
+
+> "The momentum method (Polyak, 1964), which we refer to as classical momentum (CM), is a technique for accelerating gradient descent that accumulates a velocity vector in directions of persistent reduction in the objective across iterations." (Section 2)
+
+Momentum은 여러 걸음에 걸쳐 **꾸준히 손실이 줄어드는 방향으로 속도를 쌓아** 경사하강법을 가속한다. 논문의 식은 v_{t+1} = μv_t − ε∇f(θ_t), θ_{t+1} = θ_t + v_{t+1}이다(PDF의 기호가 깨져 표준 표기로 옮김. μ = 관성 계수, ε = 학습률). 이 문서 [8장의 Momentum 표](#옵티마이저-식은-같고-이름과-기본값이-다르다)의 ② 교과서식이 이 식이다.
 
 <details>
 <summary><b>더 깊이 보기 (전공자용): 조건수, 표기 차이, Adam과 Newton</b> (쉬운 설명과 숫자 예시는 아래 "알고리즘별 수식 정리")</summary>
@@ -1879,6 +1905,14 @@ gradient는 y가 x보다 10배 크지만, 나눈 뒤에는 **두 방향이 똑�
 
 **약점: 관성이 없다**: RMSProp은 매 걸음 그 순간의 gradient 방향으로만 간다. 좁은 골짜기에서는 양쪽 벽 사이를 왔다 갔다 하는 흔들림을 줄이지 못한다. 또 바닥 근처에서도 한 걸음 크기가 대략 학습률 정도로 유지되어 최솟값 주변을 맴돈다. 실험에서 x² + 10y²의 최종 거리가 학습률에 정확히 비례했다(아래 결과와 해석의 ⑦). 이 두 약점을 Momentum으로 메운 것이 다음 Adam이다.
 
+**이 방법은 어디서 왔나** (원 자료에서: Tieleman & Hinton 2012, Coursera *Neural Networks for Machine Learning* 강의 슬라이드. 논문이 아니라 강의로 처음 나왔다)
+
+> "rmsprop: Divide the learning rate for a weight by a running average of the magnitudes of recent gradients for that weight." (Lecture 6 슬라이드 묶음 15쪽, "Four ways to speed up mini-batch learning")
+>
+> "MeanSquare(w, t) = 0.9 MeanSquare(w, t−1) + 0.1 (∂E/∂w (t))²" (Lecture 6e, 29쪽 "rmsprop: A mini-batch version of rprop". 추출본에서 식의 배치가 깨져 원래 모양으로 옮김)
+
+가중치마다 **최근 gradient 크기의 이동 평균**으로 학습률을 나눈다. 슬라이드의 0.9와 0.1이 위 RMSProp 식의 ρ = 0.9, 1 − ρ = 0.1이다.
+
 코드는 `src/optimizer.py`의 `RMSProp` 클래스다. 이 방법이 나온 배경은 아래 [옵티마이저의 역사](#옵티마이저의-역사-각-알고리즘은-무엇을-고치려고-나왔나)에 있다.
 
 #### 5) Adam (Adaptive Moment Estimation, 보너스)
@@ -1918,6 +1952,16 @@ s_t &= \beta_2 s_{t-1} + (1 - \beta_2)\, g_t^2 && \text{(gradient 제곱의 평�
 
 새 위치는 $(5 - 0.5,\ 5 - 0.5) = (4.5,\ 4.5)$ 이다. GD는 gradient가 10배 큰 y 방향으로 10배 크게 움직였지만, Adam은 **각 방향의 gradient를 그 방향의 평소 크기로 나누므로** 두 방향 모두 같은 0.5만큼 움직인다. 가파른 방향은 보폭을 줄이고 완만한 방향은 키우는 셈이라, 길쭉한 골짜기에서 원점을 향해 거의 곧게 내려간다. 이렇게 방향마다 보폭을 따로 조절하는 것을 **적응적 학습률(adaptive learning rate)** 이라 한다. RMSProp의 첫 걸음은 (3.16, 3.16) × η였는데, Adam은 치우침 보정 덕분에 첫 걸음부터 정확히 (1, 1) × η만큼 움직인다.
 
+**이 방법은 어디서 왔나** (원 논문에서: Kingma & Ba 2015, *Adam: A Method for Stochastic Optimization*)
+
+> "The method computes individual adaptive learning rates for different parameters from estimates of first and second moments of the gradients; the name Adam is derived from adaptive moment estimation. Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings" (Abstract)
+
+파라미터마다 따로 학습률을 정하는데, gradient의 **1차 모멘트(평균)와 2차 모멘트(제곱의 평균)** 추정값으로 정한다. 이름도 "adaptive moment estimation"에서 왔다. 희소한 gradient에 강한 AdaGrad와 변하는 상황에 강한 RMSProp의 장점을 합치려 했다. 아래 [두 갈래의 계보](#두-갈래의-계보) 그림에서 두 갈래가 Adam에서 만나는 이유다.
+
+> "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1). The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates m̂t and v̂t." (Section 2)
+
+이동 평균을 0에서 시작하므로 **처음 몇 걸음은 값이 0 쪽으로 치우친다**. β가 1에 가까울수록 심하다. 이를 되돌린 것이 m̂, v̂(이 문서의 ŝ)의 치우침 보정이다.
+
 #### 6) Newton Method (보너스)
 
 ```math
@@ -1939,6 +1983,14 @@ H^{-1} \nabla f = \left( \frac{10}{2},\ \frac{100}{20} \right) = (5,\ 5), \qquad
 ```
 
 **한 걸음 만에 최솟값**에 도착했다. gradient(기울기)를 휘어진 정도(2차 미분)로 나누면 "이 기울기가 0이 되려면 얼마나 가야 하는가"가 나오기 때문이다. 1변수로 보면 $x^2$ 에서 x = 5의 기울기는 10, 휘어진 정도는 2이므로 10 ÷ 2 = 5만큼 가면 바닥이다. 2차 함수에서는 항상 한 걸음에 끝나고, 일반 함수에서도 최솟값 근처에서는 매우 빠르다. 대신 파라미터가 n개면 Hessian이 n × n개라서 계산이 매우 비싸다.
+
+**Hessian 비용 문제를 푼 후손: L-BFGS** (원 논문에서: Liu & Nocedal 1989, *On the Limited Memory BFGS Method for Large Scale Optimization*) (*Mathematical Programming* 45, 503–528. 확인한 사본: 저자가 올린 기술 보고서판 [PDF](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf))
+
+> "We study the numerical performance of a limited memory quasi-Newton method for large scale optimization, which we call the L-BFGS method." (Abstract)
+
+> "They are suitable for large scale problems because the amount of storage required by the algorithms (and thus the cost of the iteration) can be controlled by the user." (Section 1)
+
+변수가 아주 많은 문제를 위한 "기억을 줄인(limited memory)" 준뉴턴법을 L-BFGS라고 부르고, **저장량(따라서 한 걸음의 비용)을 사용자가 정할 수 있어서** 큰 문제에 맞는다는 뜻이다. 이 과제의 Newton은 2×2 Hessian을 직접 구해 `np.linalg.solve`로 풀었는데, 변수가 100만 개면 Hessian 칸이 10¹²개라 불가능하다. L-BFGS는 Hessian을 만들지 않고 최근 gradient 몇 쌍만 저장해 그 문제를 피한다. 같은 논문 1절은 이런 "limited memory" 방법이 Perry(1977)와 Shanno(1978)에서 시작되었다고 적었다. BFGS 자체의 원 논문(Broyden, Fletcher, Goldfarb, Shanno, 1970)은 구하지 못했다.
 
 #### 한눈에 비교
 
@@ -1968,7 +2020,7 @@ H^{-1} \nabla f = \left( \frac{10}{2},\ \frac{100}{20} \right) = (5,\ 5), \qquad
 | 2011 | **AdaGrad** | 두치, 해잔, 싱어 (Duchi, Hazan, Singer) | 방향마다 보폭을 따로: 지금까지 gradient가 컸던 방향은 작게 | 누적합이 계속 커져 보폭이 0으로 줄어들고 학습이 멈춤 |
 | 2012 | **RMSProp** | 틸먼, 힌튼 (Tieleman, Hinton) | 누적합 대신 **최근 평균(이동 평균)** 을 써서 보폭이 0으로 줄지 않게 함 | 관성이 없어 좁은 골짜기에서 흔들림 |
 | 2014 | **Adam** | 킹마, 바 (Kingma, Ba) | RMSProp + Momentum + 치우침 보정 | 일부 문제에서 일반화 성능이 SGD보다 낮고, 수렴이 보장되지 않는 예가 있음 |
-| 2017~2019 | **AMSGrad, AdamW** | Reddi 외 / Loshchilov, Hutter | Adam의 수렴 문제 보완 / 가중치 감쇠(weight decay)를 Adam과 분리 | |
+| 2017\~2019 | **AMSGrad, AdamW** | Reddi 외 / Loshchilov, Hutter | Adam의 수렴 문제 보완 / 가중치 감쇠(weight decay)를 Adam과 분리 | |
 | 2019 이후 | Lookahead, RAdam, Muon 등 | | 조합, 초기 안정화, 행렬 구조 활용 | 지금도 연구 중 |
 
 뉴턴법은 이 계보와 따로, 17세기 뉴턴·랩슨의 방정식 풀이법에서 왔다. 아래 [여러 옵티마이저를 함께 쓰는 방법](#여러-옵티마이저를-함께-쓰는-방법)에서 볼 Levenberg–Marquardt(1944, 1963)는 GD와 뉴턴법을 섞은 방법이다. 뉴턴법 쪽에도 자기 계보가 있다. Hessian을 매번 구하지 않고 지나온 gradient로 휜 정도를 흉내 내는 **준뉴턴법**(BFGS 등)이 나왔고, Liu & Nocedal(1989)은 최근 몇 걸음의 정보만 저장하는 **L-BFGS**를 시험해 변수가 아주 많은 문제에도 쓸 수 있게 했다. 8장에서 짝지은 `torch.optim.LBFGS`가 이것이다.
@@ -2010,6 +2062,14 @@ flowchart LR
 
 Momentum은 "지금 위치"의 기울기를 보고, Nesterov는 "관성으로 어차피 갈 곳"의 기울기를 미리 본다. 바닥을 지나칠 것 같으면 그곳의 기울기가 이미 반대를 가리키므로 **미리 브레이크**를 건다. (코드는 같은 효과를 내면서 현재 위치의 gradient만 쓰는 형태로 구현했다. 먼저 $v \leftarrow \beta v + g$ 로 속도를 갱신하고, 그 **갱신된** v로 $\theta \leftarrow \theta - \eta(g + \beta v)$ 만큼 이동한다.)
 
+**이 방법은 어디서 왔나** (원 논문에서: Sutskever 외 2013. 네스테로프(1983)의 원문은 구하지 못해, 위 Momentum과 같은 논문의 정리를 옮겼다)
+
+> "While NAG is not typically thought of as a type of momentum, it indeed turns out to be closely related to classical momentum, differing only in the precise update of the velocity vector v" (Section 2)
+>
+> "But while CM computes the gradient update from the current position θt, NAG first performs a partial update to θt, computing θt + μvt, which is similar to θt+1, but missing the as yet unknown correction." (Section 2.1)
+
+Nesterov(NAG)도 Momentum의 한 종류이고, 다른 점은 **속도를 갱신하는 식 하나**뿐이다. NAG의 식은 v_{t+1} = μv_t − ε∇f(θ_t + μv_t)다(표준 표기로 옮김). Momentum은 지금 위치 θ_t에서 gradient를 구하고, NAG는 관성으로 갈 곳 θ_t + μv_t에서 구한다. 위 "Momentum → Nesterov" 식에서 gradient를 구하는 **위치만** 다르다고 한 것과 같다.
+
 **GD → AdaGrad**: 방향마다 지금까지 gradient 제곱의 **누적합** $G$ 로 나눈다.
 
 ```math
@@ -2017,6 +2077,14 @@ G \leftarrow G + g^2, \qquad \theta \leftarrow \theta - \eta \frac{g}{\sqrt{G} +
 ```
 
 자주 크게 움직인 방향은 G가 커서 보폭이 작아지고, 드물게 움직인 방향은 보폭이 크다. 그래서 드물게 나오는 특성(희소 데이터)에 강하다. 하지만 G는 **더하기만 하므로 계속 커지고**, 보폭 $\eta/\sqrt{G}$ 는 결국 0에 가까워진다.
+
+**이 방법은 어디서 왔나** (원 논문에서: Duchi, Hazan, Singer 2011, *Adaptive Subgradient Methods for Online Learning and Stochastic Optimization*)
+
+> "In contrast, our algorithms dynamically incorporate knowledge of the geometry of the data observed in earlier iterations to perform more informative gradient-based learning." (Section 1, p. 2122)
+>
+> "Informally, our procedures give frequently occurring features very low learning rates and infrequent features high learning rates" (Section 1, p. 2122)
+
+지금까지 본 데이터의 모양(geometry)을 학습률에 반영한다. **자주 나오는 특성은 학습률을 아주 작게, 드물게 나오는 특성은 크게** 준다. 위에서 "자주 크게 움직인 방향은 G가 커서 보폭이 작아지고, 드물게 움직인 방향은 보폭이 크다"고 한 것이 이 문장이다.
 
 **AdaGrad → RMSProp**: 누적합을 **이동 평균**으로 바꾼 것 하나뿐이다.
 
@@ -2036,61 +2104,19 @@ G \leftarrow G + g^2, \qquad \theta \leftarrow \theta - \eta \frac{g}{\sqrt{G} +
 
 이름 Adam(Adaptive **Moment** estimation)의 "모멘트"가 바로 이 $m$(1차 모멘트, 평균)과 $s$(2차 모멘트, 제곱의 평균)다.
 
-#### 원 논문에서: 계보의 각 단계를 만든 문장
+#### 원 논문에서: 각 단계의 발췌가 있는 곳
 
-위 표와 식이 원문에서 어떻게 쓰였는지 옮겼다. 따옴표 안은 원문 그대로, 괄호 안은 위치다. PDF에서 수식 기호가 깨진 곳은 표준 표기로 옮겼다고 따로 적었다. 코시(1847), 로빈스·먼로(1951), 폴랴크(1964), 네스테로프(1983)는 원문을 구하지 못해 인용하지 않았다.
+위 표와 식이 원문에서 어떻게 쓰였는지는, 각 알고리즘을 처음 설명하는 자리에 옮겨 두었다. 따옴표 안은 원문 그대로, 괄호 안은 위치다. PDF에서 수식 기호가 깨진 곳은 표준 표기로 옮겼다고 따로 적었다. 코시(1847), 로빈스·먼로(1951), 폴랴크(1964), 네스테로프(1983)는 원문을 구하지 못해 인용하지 않았다.
 
-**Momentum과 Nesterov: Sutskever 외 (2013), *On the importance of initialization and momentum in deep learning***
-
-> "The momentum method (Polyak, 1964), which we refer to as classical momentum (CM), is a technique for accelerating gradient descent that accumulates a velocity vector in directions of persistent reduction in the objective across iterations." (Section 2)
-
-Momentum은 여러 걸음에 걸쳐 **꾸준히 손실이 줄어드는 방향으로 속도를 쌓아** 경사하강법을 가속한다. 논문의 식은 v_{t+1} = μv_t − ε∇f(θ_t), θ_{t+1} = θ_t + v_{t+1}이다(PDF의 기호가 깨져 표준 표기로 옮김. μ = 관성 계수, ε = 학습률). 이 문서 [8장의 Momentum 표](#옵티마이저-식은-같고-이름과-기본값이-다르다)의 ② 교과서식이 이 식이다.
-
-> "While NAG is not typically thought of as a type of momentum, it indeed turns out to be closely related to classical momentum, differing only in the precise update of the velocity vector v" (Section 2)
->
-> "But while CM computes the gradient update from the current position θt, NAG first performs a partial update to θt, computing θt + μvt, which is similar to θt+1, but missing the as yet unknown correction." (Section 2.1)
-
-Nesterov(NAG)도 Momentum의 한 종류이고, 다른 점은 **속도를 갱신하는 식 하나**뿐이다. NAG의 식은 v_{t+1} = μv_t − ε∇f(θ_t + μv_t)다(표준 표기로 옮김). Momentum은 지금 위치 θ_t에서 gradient를 구하고, NAG는 관성으로 갈 곳 θ_t + μv_t에서 구한다. 위 "Momentum → Nesterov" 식에서 gradient를 구하는 **위치만** 다르다고 한 것과 같다.
-
-**AdaGrad: Duchi, Hazan, Singer (2011), *Adaptive Subgradient Methods for Online Learning and Stochastic Optimization***
-
-> "In contrast, our algorithms dynamically incorporate knowledge of the geometry of the data observed in earlier iterations to perform more informative gradient-based learning." (Section 1, p. 2122)
->
-> "Informally, our procedures give frequently occurring features very low learning rates and infrequent features high learning rates" (Section 1, p. 2122)
-
-지금까지 본 데이터의 모양(geometry)을 학습률에 반영한다. **자주 나오는 특성은 학습률을 아주 작게, 드물게 나오는 특성은 크게** 준다. 위에서 "자주 크게 움직인 방향은 G가 커서 보폭이 작아지고, 드물게 움직인 방향은 보폭이 크다"고 한 것이 이 문장이다.
-
-**RMSProp: Tieleman & Hinton (2012), Coursera *Neural Networks for Machine Learning* 강의 슬라이드**
-
-> "rmsprop: Divide the learning rate for a weight by a running average of the magnitudes of recent gradients for that weight." (Lecture 6 슬라이드 묶음 15쪽, "Four ways to speed up mini-batch learning")
->
-> "MeanSquare(w, t) = 0.9 MeanSquare(w, t−1) + 0.1 (∂E/∂w (t))²" (Lecture 6e, 29쪽 "rmsprop: A mini-batch version of rprop". 추출본에서 식의 배치가 깨져 원래 모양으로 옮김)
-
-가중치마다 **최근 gradient 크기의 이동 평균**으로 학습률을 나눈다. 슬라이드의 0.9와 0.1이 위 RMSProp 식의 ρ = 0.9, 1 − ρ = 0.1이다.
-
-**Adam: Kingma & Ba (2015), *Adam: A Method for Stochastic Optimization***
-
-> "The method computes individual adaptive learning rates for different parameters from estimates of first and second moments of the gradients; the name Adam is derived from adaptive moment estimation. Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings" (Abstract)
-
-파라미터마다 따로 학습률을 정하는데, gradient의 **1차 모멘트(평균)와 2차 모멘트(제곱의 평균)** 추정값으로 정한다. 이름도 "adaptive moment estimation"에서 왔다. 희소한 gradient에 강한 AdaGrad와 변하는 상황에 강한 RMSProp의 장점을 합치려 했다. 위 계보 그림에서 두 갈래가 Adam에서 만나는 이유다.
-
-> "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1). The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates m̂t and v̂t." (Section 2)
-
-이동 평균을 0에서 시작하므로 **처음 몇 걸음은 값이 0 쪽으로 치우친다**. β가 1에 가까울수록 심하다. 이를 되돌린 것이 m̂, v̂(이 문서의 ŝ)의 치우침 보정이다.
-
-**AdamW: Loshchilov & Hutter (2019), *Decoupled Weight Decay Regularization***
-
-> "L2 regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is not the case for adaptive gradient algorithms, such as Adam." (Abstract)
-
-SGD에서는 L2 정규화와 weight decay가 같은 것이지만, Adam처럼 방향마다 보폭을 바꾸는 알고리즘에서는 **같지 않다**. 그래서 weight decay를 gradient 계산에서 떼어 내(decoupling) 따로 적용한 것이 AdamW다. 8장의 실험([weight decay: Adam의 옵션과 AdamW는 다르다](#옵티마이저-식은-같고-이름과-기본값이-다르다))에서 같은 0.1인데도 두 경로가 최대 0.82 벌어진 것이 이 차이다.
-
-**L-BFGS: Liu & Nocedal (1989), *On the Limited Memory BFGS Method for Large Scale Optimization*** (*Mathematical Programming* 45, 503–528. 확인한 사본: 저자가 올린 기술 보고서판 [PDF](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited-memory.pdf))
-
-> "We study the numerical performance of a limited memory quasi-Newton method for large scale optimization, which we call the L-BFGS method." (Abstract)
-
-> "They are suitable for large scale problems because the amount of storage required by the algorithms (and thus the cost of the iteration) can be controlled by the user." (Section 1)
-
-변수가 아주 많은 문제를 위한 "기억을 줄인(limited memory)" 준뉴턴법을 L-BFGS라고 부르고, **저장량(따라서 한 걸음의 비용)을 사용자가 정할 수 있어서** 큰 문제에 맞는다는 뜻이다. 이 과제의 Newton은 2×2 Hessian을 직접 구해 `np.linalg.solve`로 풀었는데, 변수가 100만 개면 Hessian 칸이 10¹²개라 불가능하다. L-BFGS는 Hessian을 만들지 않고 최근 gradient 몇 쌍만 저장해 그 문제를 피한다. 같은 논문 1절은 이런 "limited memory" 방법이 Perry(1977)와 Shanno(1978)에서 시작되었다고 적었다. BFGS 자체의 원 논문(Broyden, Fletcher, Goldfarb, Shanno, 1970)은 구하지 못했다.
+| 단계 | 원 논문 | 발췌가 있는 곳 |
+|---|---|---|
+| Momentum | Sutskever 외 (2013) | [Momentum: 관성을 가진 공](#momentum-관성을-가진-공) |
+| Nesterov | Sutskever 외 (2013) | 위 [차이를 수식으로](#차이를-수식으로-직전-방법에서-무엇이-바뀌었나)의 "Momentum → Nesterov" |
+| AdaGrad | Duchi, Hazan, Singer (2011) | 위 [차이를 수식으로](#차이를-수식으로-직전-방법에서-무엇이-바뀌었나)의 "GD → AdaGrad" |
+| RMSProp | Tieleman & Hinton (2012) | [4) RMSProp](#4-rmsprop-root-mean-square-propagation) |
+| Adam | Kingma & Ba (2015) | [5) Adam](#5-adam-adaptive-moment-estimation-보너스) |
+| L-BFGS | Liu & Nocedal (1989) | [6) Newton Method](#6-newton-method-보너스) |
+| AdamW | Loshchilov & Hutter (2019) | 8장 [옵티마이저: 식은 같고, 이름과 기본값이 다르다](#옵티마이저-식은-같고-이름과-기본값이-다르다)의 "5) weight decay" (AdamW를 실험으로 설명하는 곳) |
 
 #### 실험: 같은 학습률에서 계보를 따라가 보기
 
@@ -2138,31 +2164,31 @@ SGD에서는 L2 정규화와 weight decay가 같은 것이지만, Adam처럼 방
 | 문제 | Hessian 고유값 | 조건수 | GD 한계 | GD 최적 | Momentum 한계 |
 |---|---|---|---|---|---|
 | $x^2 + 10y^2$ | 2, 20 | 10 | 0.1 | 0.0909 | 0.19 |
-| 선형 회귀 (x는 0~4) | 0.469, 11.80 | 25.1 | 0.170 | 0.163 | 0.322 |
+| 선형 회귀 (x는 0\~4) | 0.469, 11.80 | 25.1 | 0.170 | 0.163 | 0.322 |
 
 아래 결과와 해석 ②의 "x² + y²에서 lr > 1이면 발산"도 같은 식이다. x² + y²의 고유값은 2, 2이므로 한계는 2/2 = 1이다.
 
 #### 2) 실험: 학습률 탐색 (learning rate sweep)
 
-학습률을 로그 간격으로 40~50개 바꿔 가며, 각 알고리즘이 수렴할 때까지 몇 걸음이 걸리는지 쟀다. 세로 점선은 위 표의 이론값이다.
+학습률을 로그 간격으로 40\~50개 바꿔 가며, 각 알고리즘이 수렴할 때까지 몇 걸음이 걸리는지 쟀다. 세로 점선은 위 표의 이론값이다.
 
 ![학습률 탐색](outputs/optimizer_lr_sweep.png)
 
 | 문제 | 알고리즘 | 수렴한 학습률 범위 | 가장 빠른 학습률 (걸음 수) |
 |---|---|---|---|
-| $x^2 + 10y^2$ | Vanilla GD | 0.0015 ~ 0.084 | 0.084 (47걸음) |
-| | Momentum (β = 0.9) | 0.0002 ~ 0.158 | 넓은 범위에서 약 120~150걸음으로 비슷함 |
-| | Adam | 0.0054 ~ 3 (탐색 끝까지) | 0.56 (46걸음) |
-| 선형 회귀 | Vanilla GD | 0.0034 ~ 0.169 | 0.138 (43걸음) |
-| | SGD (미니배치 16) | 0.0034 ~ 0.169 | 0.138 (42걸음) |
-| | Momentum (β = 0.9) | 0.001 ~ 0.314 | 0.018 (30걸음) |
-| | Adam | 0.0028 ~ 3 (탐색 끝까지) | 0.31 (24걸음) |
+| $x^2 + 10y^2$ | Vanilla GD | 0.0015 \~ 0.084 | 0.084 (47걸음) |
+| | Momentum (β = 0.9) | 0.0002 \~ 0.158 | 넓은 범위에서 약 120\~150걸음으로 비슷함 |
+| | Adam | 0.0054 \~ 3 (탐색 끝까지) | 0.56 (46걸음) |
+| 선형 회귀 | Vanilla GD | 0.0034 \~ 0.169 | 0.138 (43걸음) |
+| | SGD (미니배치 16) | 0.0034 \~ 0.169 | 0.138 (42걸음) |
+| | Momentum (β = 0.9) | 0.001 \~ 0.314 | 0.018 (30걸음) |
+| | Adam | 0.0028 \~ 3 (탐색 끝까지) | 0.31 (24걸음) |
 
 (범위의 아래쪽 끝은 "최대 걸음 수 안에 도착하지 못한" 경계라서, 걸음을 더 주면 더 작은 학습률도 결국 수렴한다. 위쪽 끝은 발산 경계다.)
 
 - **GD의 실험 결과가 이론과 일치한다.** 발산 경계는 이론값(0.1, 0.170) 바로 아래에서 끝났다. 가장 빠른 학습률도 경계 근처, 즉 이론 최적값(0.091, 0.163) 근처였다. 선형 회귀에서 경계에 너무 가까운 0.169는 오히려 진동이 오래 남아 느려졌다(오른쪽 그래프의 위로 솟은 점).
 - **GD와 SGD는 곡선이 거의 같다.** 같은 학습률이면 걸음 수가 비슷하다. 차이는 한 걸음의 비용(데이터 200개와 16개)이다.
-- **Momentum은 학습률에 덜 민감하다.** 작은 학습률에서 GD보다 훨씬 빠르고, 넓은 범위에서 걸음 수가 비슷하다. 대신 가장 빠른 경우만 비교하면 x² + 10y²에서는 오히려 GD(47걸음)가 Momentum(120~150걸음)보다 약 3배 빨랐고, 선형 회귀에서는 Momentum(30걸음)이 GD(43걸음)보다 조금 빨랐다. β = 0.9는 조건수가 수백~수천인 실제 신경망을 기준으로 정한 값이라, 이렇게 쉬운 문제에서는 관성이 너무 커서 출렁임이 생긴다.
+- **Momentum은 학습률에 덜 민감하다.** 작은 학습률에서 GD보다 훨씬 빠르고, 넓은 범위에서 걸음 수가 비슷하다. 대신 가장 빠른 경우만 비교하면 x² + 10y²에서는 오히려 GD(47걸음)가 Momentum(120\~150걸음)보다 약 3배 빨랐고, 선형 회귀에서는 Momentum(30걸음)이 GD(43걸음)보다 조금 빨랐다. β = 0.9는 조건수가 수백\~수천인 실제 신경망을 기준으로 정한 값이라, 이렇게 쉬운 문제에서는 관성이 너무 커서 출렁임이 생긴다.
 - **Adam은 수렴 범위가 가장 넓다.** 탐색한 가장 큰 학습률(3)까지 발산하지 않아서, 수렴 범위가 수백 배에 걸친다. "학습률을 대충 정해도 일단 학습은 된다"는 점이 실무에서 Adam을 기본값으로 많이 쓰는 이유다.
 
 #### 3) 실무에서 학습률을 정하는 방법
@@ -2174,13 +2200,13 @@ SGD에서는 L2 정규화와 weight decay가 같은 것이지만, Adam처럼 방
 
 | 알고리즘 | 흔한 시작 학습률 | 다른 하이퍼파라미터 |
 |---|---|---|
-| SGD | 0.01 ~ 0.1 | 미니배치 32 ~ 256 |
-| SGD + Momentum | 0.01 ~ 0.1 | β = 0.9 |
+| SGD | 0.01 \~ 0.1 | 미니배치 32 \~ 256 |
+| SGD + Momentum | 0.01 \~ 0.1 | β = 0.9 |
 | Adam | 0.001 (1e-3), 또는 3e-4 | β₁ = 0.9, β₂ = 0.999, ε = 1e-8 |
 | Newton (소규모 문제) | 없음 | 필요하면 감쇠(damping) |
 
 > [!TIP]
-> **학습률보다 먼저 데이터를 정규화하자.** 위 선형 회귀에서 x(0~4)를 평균 0으로 옮기기만 해도 조건수가 25.1에서 1.38로, 표준화(평균 0, 표준편차 1)하면 1.0이 된다. 지형이 둥근 그릇이 되면 어떤 알고리즘이든 큰 학습률로 빨리 수렴한다. 입력 특성들의 크기와 위치가 제각각이면 손실 지형이 길쭉해지기 때문이다. 딥러닝에서 입력 정규화와 Batch Normalization을 쓰는 이유 중 하나다.
+> **학습률보다 먼저 데이터를 정규화하자.** 위 선형 회귀에서 x(0\~4)를 평균 0으로 옮기기만 해도 조건수가 25.1에서 1.38로, 표준화(평균 0, 표준편차 1)하면 1.0이 된다. 지형이 둥근 그릇이 되면 어떤 알고리즘이든 큰 학습률로 빨리 수렴한다. 입력 특성들의 크기와 위치가 제각각이면 손실 지형이 길쭉해지기 때문이다. 딥러닝에서 입력 정규화와 Batch Normalization을 쓰는 이유 중 하나다.
 
 #### 4) 어떤 상황에 어떤 알고리즘을 쓰나 (경험칙)
 
@@ -2337,7 +2363,7 @@ Lookahead는 안쪽 옵티마이저가 **흔들릴 때** 그 흔들림의 평균
 
 **⑤ (추가) GD vs SGD vs Momentum (+ Adam, Newton): 데이터가 있는 문제**
 
-x² + y² 같은 함수에는 "데이터"가 없어서 SGD를 비교할 수 없다. 그래서 **선형 회귀** y = 2x + 1 + 잡음(N = 200개, x는 0~4)을 만들고, 기울기 w와 절편 b를 MSE([수학 준비 10)](#10-손실-함수-mse부터))로 학습했다. x가 0을 중심으로 하지 않아서 w와 b가 서로 얽히고, 손실 지형은 비스듬한 **길쭉한 골짜기**가 된다. 시작점은 (w, b) = (0, 4), 300걸음이다. 정답(최소제곱 해)은 (1.9902, 1.0526)이다.
+x² + y² 같은 함수에는 "데이터"가 없어서 SGD를 비교할 수 없다. 그래서 **선형 회귀** y = 2x + 1 + 잡음(N = 200개, x는 0\~4)을 만들고, 기울기 w와 절편 b를 MSE([수학 준비 10)](#10-손실-함수-mse부터))로 학습했다. x가 0을 중심으로 하지 않아서 w와 b가 서로 얽히고, 손실 지형은 비스듬한 **길쭉한 골짜기**가 된다. 시작점은 (w, b) = (0, 4), 300걸음이다. 정답(최소제곱 해)은 (1.9902, 1.0526)이다.
 
 ![GD, SGD, Momentum 비교](outputs/optimizer_gd_sgd_momentum.png)
 
@@ -2380,11 +2406,11 @@ x² + y² 같은 함수에는 "데이터"가 없어서 SGD를 비교할 수 없�
 
 **⑦ (추가) 모든 경사하강법을 두 지형에서 비교하기**
 
-앞의 실험들은 방법을 3~4개씩 골라 비교했다(①~④는 x² + 10y², ⑥은 4가지 방법, [계보 실험](#실험-같은-학습률에서-계보를-따라가-보기)은 관성 계열과 적응적 계열을 각각 다른 지형에). 여기서는 **Vanilla GD, Momentum, Nesterov, AdaGrad, RMSProp, Adam, Newton 7가지를 x² + 10y²와 로젠브록 두 지형 모두에서** 돌렸다. 코드는 `src/optimizer.py`의 `experiment_all_optimizers`다. SGD는 데이터가 없는 함수라서 뺐다(⑤에서 비교).
+앞의 실험들은 방법을 3\~4개씩 골라 비교했다(①\~④는 x² + 10y², ⑥은 4가지 방법, [계보 실험](#실험-같은-학습률에서-계보를-따라가-보기)은 관성 계열과 적응적 계열을 각각 다른 지형에). 여기서는 **Vanilla GD, Momentum, Nesterov, AdaGrad, RMSProp, Adam, Newton 7가지를 x² + 10y²와 로젠브록 두 지형 모두에서** 돌렸다. 코드는 `src/optimizer.py`의 `experiment_all_optimizers`다. SGD는 데이터가 없는 함수라서 뺐다(⑤에서 비교).
 
-**공정하게 비교하는 방법**: 로젠브록은 시작점 근처가 매우 가팔라서, GD는 lr 0.002보다 크면 발산하고(lr 0.005에서 이미 nan) Adam은 lr 0.001 이하에서는 너무 느리다. 학습률을 하나로 맞추면 어떤 방법은 발산하고 어떤 방법은 멈춰서 비교가 안 된다. 그래서 **방법마다 학습률 13개(0.0001 ~ 1)를 모두 시험해, 가장 빨리 수렴한 학습률로** 비교했다. "각 방법이 최선을 다했을 때"의 비교다.
+**공정하게 비교하는 방법**: 로젠브록은 시작점 근처가 매우 가팔라서, GD는 lr 0.002보다 크면 발산하고(lr 0.005에서 이미 nan) Adam은 lr 0.001 이하에서는 너무 느리다. 학습률을 하나로 맞추면 어떤 방법은 발산하고 어떤 방법은 멈춰서 비교가 안 된다. 그래서 **방법마다 학습률 13개(0.0001 \~ 1)를 모두 시험해, 가장 빨리 수렴한 학습률로** 비교했다. "각 방법이 최선을 다했을 때"의 비교다.
 
-**수렴의 기준**: 최솟값 반경 1e-3 안에 **들어간 뒤 끝까지 머문** 첫 걸음이다. ①~⑥은 "처음 들어간 걸음"을 셌는데, 학습률이 크면 최솟값을 스쳐 지나갔다가 다시 멀어지는 경우가 있어서 여기서는 더 엄격한 기준을 썼다. 그래서 ⑥과 숫자가 다를 수 있다. 예를 들어 Adam은 로젠브록에서 lr 0.1로 1050걸음에 반경 안을 지나가지만, 그 뒤 계속 머물지는 못한다.
+**수렴의 기준**: 최솟값 반경 1e-3 안에 **들어간 뒤 끝까지 머문** 첫 걸음이다. ①\~⑥은 "처음 들어간 걸음"을 셌는데, 학습률이 크면 최솟값을 스쳐 지나갔다가 다시 멀어지는 경우가 있어서 여기서는 더 엄격한 기준을 썼다. 그래서 ⑥과 숫자가 다를 수 있다. 예를 들어 Adam은 로젠브록에서 lr 0.1로 1050걸음에 반경 안을 지나가지만, 그 뒤 계속 머물지는 못한다.
 
 ![모든 경사하강법 비교](outputs/optimizer_all_methods.png)
 
@@ -2406,12 +2432,12 @@ x² + y² 같은 함수에는 "데이터"가 없어서 SGD를 비교할 수 없�
 **해석**
 
 - **Newton이 압도적이다 (1걸음, 5걸음).** 지형의 휘어짐(Hessian)을 직접 계산해서 보폭을 정하기 때문이다. 하지만 변수가 n개면 n×n 행렬을 계산하고 풀어야 해서, 변수가 수백만 개인 딥러닝에서는 쓸 수 없다. 1차 방법들과는 체급이 다른 비교다.
-- **x² + 10y²처럼 단순한 2차 지형에서는, 학습률만 잘 고르면 Vanilla GD도 빠르다 (81걸음).** 최적 학습률에서는 GD와 Nesterov가 같고, Momentum과 Adam은 오히려 두 배쯤 느리다. Momentum과 Adam의 장점은 "최고 속도"가 아니라 **학습률을 대충 골라도 잘 된다**는 것이다. Momentum은 lr 0.002 ~ 0.1 넓은 범위에서 160~171걸음으로 거의 일정했다(9 / 13).
+- **x² + 10y²처럼 단순한 2차 지형에서는, 학습률만 잘 고르면 Vanilla GD도 빠르다 (81걸음).** 최적 학습률에서는 GD와 Nesterov가 같고, Momentum과 Adam은 오히려 두 배쯤 느리다. Momentum과 Adam의 장점은 "최고 속도"가 아니라 **학습률을 대충 골라도 잘 된다**는 것이다. Momentum은 lr 0.002 \~ 0.1 넓은 범위에서 160\~171걸음으로 거의 일정했다(9 / 13).
 - **로젠브록처럼 휘어진 좁은 골짜기에서는 관성이 결정적이다.** Momentum이 647걸음으로 1차 방법 중 가장 빨랐고, Vanilla GD(5387걸음)보다 8배 빨랐다. 골짜기 바닥이 아주 완만해서 기울기가 작은데, 관성이 속도를 쌓아 그 구간을 빠르게 지나가기 때문이다. GD는 13개 학습률 중 **딱 하나(0.002)** 에서만 수렴했다. 그보다 크면 발산하고, 작으면 10000걸음 안에 도착하지 못한다.
 - **Nesterov가 Momentum보다 느린 경우도 있다.** x² + 10y²에서는 Nesterov가 2배 빨랐지만, 로젠브록에서는 Momentum이 더 빨랐다(647 vs 1573). Nesterov는 출렁임을 줄이는 대신 그만큼 속도도 덜 쌓인다. 어느 쪽이 빠른지는 지형에 따라 다르다.
 - **RMSProp은 두 지형 모두 반경 1e-3 안에 머물지 못했다.** RMSProp은 기울기를 "최근 기울기 크기"로 나누므로, 바닥 근처에서도 한 걸음의 크기가 대략 학습률만큼으로 유지된다. 그래서 최솟값 주변을 학습률 크기의 진폭으로 계속 맴돈다. 실제로 x² + 10y²에서 최종 거리가 lr 0.002일 때 1.4e-3, lr 0.02일 때 1.4e-2, lr 0.2일 때 0.14로 **학습률에 정확히 비례**했다. 더 작은 학습률은 바닥까지 가는 데 걸음이 너무 많이 든다. 실무에서 학습률을 점점 줄이는 **학습률 스케줄**을 함께 쓰는 이유다.
 - **AdaGrad는 지형에 따라 극과 극이다.** x² + 10y²에서는 lr 1로 78걸음, 1차 방법 중 가장 빨랐다. 짧은 거리라 누적값이 덜 쌓였기 때문이다. 반면 로젠브록에서는 긴 골짜기를 지나는 동안 누적값이 계속 커져 실제 보폭이 0에 가까워졌고, 가장 나은 lr 1에서도 10000걸음 뒤 (0.9975, 0.9951), 최솟값에서 5.5e-3 떨어진 곳에서 거의 멈춰 있었다. [계보 실험](#실험-같은-학습률에서-계보를-따라가-보기)(lr 0.03)에서는 골짜기 중간에서 멈췄다. 정도는 다르지만 "AdaGrad는 오래 학습하면 멈춘다"는 같은 원인이다.
-- **학습률을 고르기 가장 쉬운 것은 Momentum, 그다음이 Adam이었다.** 수렴한 학습률 개수를 두 지형에서 합치면 Momentum 13개(9 + 4), Adam 12개(7 + 5), Nesterov 11개, GD 6개, AdaGrad 3개, RMSProp 0개다. Adam은 어느 지형에서도 가장 빠르지는 않지만, 적응적 학습률 계열 중 **두 지형 모두에서 수렴한 유일한 방법**이다. 특히 lr 0.01 ~ 1처럼 큰 학습률에서도 x² + 10y²를 안정적으로 풀었다. "처음 시도할 때 Adam"이라는 경험칙([어떤 상황에 어떤 알고리즘을 쓰나](#4-어떤-상황에-어떤-알고리즘을-쓰나-경험칙))은 이런 무난함에서 나온다.
+- **학습률을 고르기 가장 쉬운 것은 Momentum, 그다음이 Adam이었다.** 수렴한 학습률 개수를 두 지형에서 합치면 Momentum 13개(9 + 4), Adam 12개(7 + 5), Nesterov 11개, GD 6개, AdaGrad 3개, RMSProp 0개다. Adam은 어느 지형에서도 가장 빠르지는 않지만, 적응적 학습률 계열 중 **두 지형 모두에서 수렴한 유일한 방법**이다. 특히 lr 0.01 \~ 1처럼 큰 학습률에서도 x² + 10y²를 안정적으로 풀었다. "처음 시도할 때 Adam"이라는 경험칙([어떤 상황에 어떤 알고리즘을 쓰나](#4-어떤-상황에-어떤-알고리즘을-쓰나-경험칙))은 이런 무난함에서 나온다.
 
 **한계**: 학습률 후보가 0.05 다음이 0.1처럼 듬성듬성해서 진짜 최적 학습률은 그 사이에 있을 수 있다. 또 시작점 하나, 함수 두 개에서의 결과라서 모든 문제에 일반화할 수는 없다. 다른 하이퍼파라미터(β, Adam의 β₁·β₂)는 기본값으로 고정했다.
 
@@ -2699,7 +2725,11 @@ A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
 
 **왜 "거꾸로" 가나**: 손실 L은 신경망의 **맨 끝**에서 계산된다. 출력 쪽 가중치가 L에 주는 영향은 바로 구할 수 있고, 그 앞쪽 가중치의 영향은 "앞쪽 → 뒤쪽 → L"의 영향을 곱해서(연쇄 법칙) 구한다. 뒤쪽에서 이미 계산한 값을 앞쪽에서 **재사용**하므로 같은 계산을 반복하지 않는다. 회사에서 프로젝트가 실패했을 때, 최종 보고서를 만든 팀의 책임부터 따지고, 그 팀에 자료를 넘긴 팀의 책임은 "넘긴 자료가 보고서에 얼마나 반영됐나"를 곱해서 따지는 것과 같다.
 
-**원 논문**: 역전파를 널리 알린 Rumelhart, Hinton, Williams(1986, *Nature*)는 찾은 공개본이 글자를 읽을 수 없는 스캔본뿐이라 문장을 직접 인용하지 않았다. 대신 자동 미분 개관 논문(Baydin 외 2018)에서 역전파가 reverse mode 자동 미분의 한 경우이고 1970년대부터 여러 번 발견되었다는 문장을 확인해, 1장의 [기울기 계산 계보](#기울기-계산-계보-이-과제의-방법은-어디쯤인가)에 옮겼다.
+**이 방법은 어디서 왔나** (원 논문에서: Baydin 외 2018): 역전파를 널리 알린 Rumelhart, Hinton, Williams(1986, *Nature*)는 찾은 공개본이 글자를 읽을 수 없는 스캔본뿐이라 문장을 직접 인용하지 않았다. 대신 자동 미분 개관 논문(Baydin 외 2018, 서지는 1장 [기울기 계산 계보](#기울기-계산-계보-이-과제의-방법은-어디쯤인가))에서 역전파가 reverse mode 자동 미분의 한 경우이고 1970년대부터 여러 번 발견되었다는 문장을 확인했다.
+
+> "Prior to Werbos, the work by Linnainmaa (1970, 1976) is often cited as the first published description of the reverse mode. Speelpenning (1980) subsequently introduced reverse mode AD as we know it, in the sense that he gave the first implementation that was actually automatic" (Section 3.3, p. 14)
+
+reverse mode를 처음 글로 쓴 사람은 흔히 Linnainmaa(1970, 1976)로 꼽고, 사람이 공식을 쓰지 않아도 되는 첫 **자동** 구현은 Speelpenning(1980)이라는 뜻이다. 같은 절은 역전파가 기계학습 안에서 여러 번 다시 발견되다가 Rumelhart 외(1986)로 유명해졌다고 적었다. 원문을 인용하지 못한 Rumelhart 외(1986)의 위치를 이 문장으로 대신 확인했다.
 
 **이 과제에서 확인한 것**: 역전파로 구한 gradient와 중심차분으로 구한 gradient의 상대 오차는 **2.0e-11**이었다(결과와 해석 참고). 둘이 같은 것을 구한다는 확인이자, 역전파 코드가 맞다는 검증이다. 1장의 [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)에서 다룬 reverse mode 자동 미분이 바로 이 역전파다.
 
@@ -2830,7 +2860,7 @@ sigmoid의 기울기는 **최대 0.25**다(그림의 빨간 점선). 역전파�
 
 앞쪽 층의 가중치가 거의 고쳐지지 않아 깊은 신경망이 잘 학습되지 않았다. 1보다 작은 수를 계속 곱하면 0에 가까워지는 것(0.25 × 0.25 × … )과 같은 현상이다. 행렬에서는 이것을 고유값으로 설명한다(6장 [고유값](#고유값은-왜-구하나-어디에-쓰이나)).
 
-**해결: ReLU.** $\text{ReLU}(z) = \max(0, z)$ 는 음수면 0, 양수면 그대로 내보낸다. 양수 쪽 기울기가 **항상 1**이라 층을 많이 쌓아도 활성화 함수 때문에 기울기가 줄어드는 일은 없어진다. (역전파에서는 가중치 W도 층마다 곱해지므로, W가 너무 작거나 크면 여전히 소실이나 폭발이 생긴다. 가중치 초기화를 신중히 하는 이유다. 6장 고유값의 쓰임 참고.) 계산도 가장 간단해서 2010년대 이후 깊은 신경망의 은닉층에서 기본으로 쓰인다. (음수 쪽은 기울기가 0이라, 그쪽으로만 가는 뉴런은 학습이 멈추는 문제가 있다. 이를 보완한 Leaky ReLU, GELU 같은 변형도 있다.) tanh는 sigmoid를 −1~1로 늘린 모양으로, 기울기가 최대 1이라 sigmoid보다 낫지만 양 끝은 여전히 0이다.
+**해결: ReLU.** $\text{ReLU}(z) = \max(0, z)$ 는 음수면 0, 양수면 그대로 내보낸다. 양수 쪽 기울기가 **항상 1**이라 층을 많이 쌓아도 활성화 함수 때문에 기울기가 줄어드는 일은 없어진다. (역전파에서는 가중치 W도 층마다 곱해지므로, W가 너무 작거나 크면 여전히 소실이나 폭발이 생긴다. 가중치 초기화를 신중히 하는 이유다. 6장 고유값의 쓰임 참고.) 계산도 가장 간단해서 2010년대 이후 깊은 신경망의 은닉층에서 기본으로 쓰인다. (음수 쪽은 기울기가 0이라, 그쪽으로만 가는 뉴런은 학습이 멈추는 문제가 있다. 이를 보완한 Leaky ReLU, GELU 같은 변형도 있다.) tanh는 sigmoid를 −1\~1로 늘린 모양으로, 기울기가 최대 1이라 sigmoid보다 낫지만 양 끝은 여전히 0이다.
 
 **softmax는 어디에 들어가나: 출력층**
 
@@ -2839,7 +2869,7 @@ sigmoid의 기울기는 **최대 0.25**다(그림의 빨간 점선). 역전파�
 | 문제 | 출력층 함수 | 출력의 의미 | 짝이 되는 손실 (5장) |
 |---|---|---|---|
 | 회귀 (값 예측) | 그대로 (항등 함수) | 예측값 | MSE |
-| 이진 분류 (예/아니오) | **sigmoid** | "1일 확률" 하나 (0~1) | Binary Cross-Entropy |
+| 이진 분류 (예/아니오) | **sigmoid** | "1일 확률" 하나 (0\~1) | Binary Cross-Entropy |
 | 다중 분류 (K개 중 하나) | **softmax** | K개 클래스의 확률 (합 = 1) | Cross-Entropy |
 
 계단 함수가 "예/아니오"를 **딱 잘라** 냈다면, 출력층의 sigmoid와 softmax는 그 답을 **확률**로 부드럽게 내서 "얼마나 확신하는지"까지 알려 준다. 그래서 미분도 되고, 5장에서 보듯 확률 분포와 손실 함수(MLE)로 자연스럽게 이어진다.
@@ -2857,7 +2887,7 @@ sigmoid의 기울기는 **최대 0.25**다(그림의 빨간 점선). 역전파�
 | 함수 | 주로 쓰는 곳 | 해결한 것 | 남은 문제 |
 |---|---|---|---|
 | 계단 함수 | 1958년 퍼셉트론 | "예/아니오" 판단 | 기울기 0 → 경사하강법, 역전파 불가 |
-| sigmoid | 1980~2000년대 은닉층, 지금은 이진 분류 출력층 | 미분 가능 → 역전파로 은닉층 학습 | 기울기 최대 0.25 → 깊으면 기울기 소실 |
+| sigmoid | 1980\~2000년대 은닉층, 지금은 이진 분류 출력층 | 미분 가능 → 역전파로 은닉층 학습 | 기울기 최대 0.25 → 깊으면 기울기 소실 |
 | tanh | 은닉층 (RNN 등) | 기울기 최대 1, 출력 중심이 0 | 양 끝에서는 여전히 기울기 0 |
 | ReLU | 2010년대 이후 은닉층 기본 | 양수에서 기울기 1 → 깊은 신경망 학습 | 음수 쪽 기울기 0 (Leaky ReLU 등으로 보완) |
 | softmax | 다중 분류 출력층 | 점수를 합이 1인 확률로 | (출력층 전용) |
@@ -3179,9 +3209,9 @@ x = 1을 넣으면 p, x = 0을 넣으면 1 − p가 나온다. 두 경우를 하
 
 변수를 바꾸면(늘이거나 휘면) 넓이와 확률 밀도가 바뀐다. 그 바뀐 만큼을 보정하는 숫자가 **|det J|** 다.
 
-**1차원: 늘인 만큼 밀도가 낮아진다**: X가 0 ~ 1에서 고르게 나오는 값(밀도 1)이라 하자. Y = 2X로 바꾸면 Y는 0 ~ 2에 퍼진다.
+**1차원: 늘인 만큼 밀도가 낮아진다**: X가 0 \~ 1에서 고르게 나오는 값(밀도 1)이라 하자. Y = 2X로 바꾸면 Y는 0 \~ 2에 퍼진다.
 
-- "Y가 0 ~ 0.2"일 확률은 "X가 0 ~ 0.1"일 확률과 같은 0.1이다.
+- "Y가 0 \~ 0.2"일 확률은 "X가 0 \~ 0.1"일 확률과 같은 0.1이다.
 - 그런데 Y 쪽 구간 폭은 0.2라서, 밀도는 0.1 ÷ 0.2 = **0.5**다.
 - 전체 넓이(확률의 합)는 1 × 1 = 2 × 0.5 = 1로 그대로다. **2배로 늘였으니 밀도는 1/2로 낮아져야 한다.**
 
@@ -3261,6 +3291,12 @@ J = \begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{b
 
 우도를 가장 크게 만드는 p = 0.7, 즉 관측한 비율 7/10이 가장 그럴듯한 답이다. 이렇게 **우도를 최대로 만드는 파라미터를 고르는 것**이 아래의 **최대우도추정(MLE, Maximum Likelihood Estimation)** 이다. 노트북의 [동전 실험 그림](outputs/prob_bce_mle.png)이 이 우도를 p 전체에 대해 그린 것이다.
 
+**이 예는 어디서 왔나** (원 논문에서: Fisher 1922, *On the Mathematical Foundations of Theoretical Statistics*. 쪽 번호는 학술지 쪽. 전체 서지는 [손실 함수 계보](#손실-함수-계보-이-과제의-방법은-어디쯤인가))
+
+> "the likelihood of any value of p is proportional to pˣ(1 − p)ʸ, and is therefore a maximum when p = x/n" (p. 327. 추출본에서 식이 깨져 원래 모양으로 옮김)
+
+성공 x번, 실패 y번(합 n번)을 관측했을 때 우도는 pˣ(1 − p)ʸ에 비례하고, **p = x/n에서 가장 크다**는 뜻이다. 이 과제 결과 ⑤([결과와 해석](#결과와-해석-4))에서 동전 10번 중 앞면 7번일 때 BCE가 최소인 p가 0.70 = 7/10이었던 것이 정확히 이 결과다. 100년 전 논문의 예와 같은 문제를 코드로 다시 푼 셈이다.
+
 | | 확률 | 우도 |
 |---|---|---|
 | 고정된 것 | 파라미터 (동전의 p) | 데이터 (관측한 결과) |
@@ -3278,7 +3314,7 @@ J = \begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{b
 | 기호 | 읽는 법 | 뜻 |
 |---|---|---|
 | $\mathcal{L}(\theta)$ | 우도 엘 | 파라미터가 θ일 때의 우도 (손실 L과 구분하려고 필기체를 쓴다) |
-| $p(y \mid x)$ | 피 와이 바 엑스 | x가 **주어졌을 때** y가 나올 확률 (조건부 확률). 세로선 \| 은 "~일 때" |
+| $p(y \mid x)$ | 피 와이 바 엑스 | x가 **주어졌을 때** y가 나올 확률 (조건부 확률). 세로선 \| 은 "\~일 때" |
 | $p(y \mid x; \theta)$ | | 위와 같고, 세미콜론 뒤는 "파라미터가 θ인 모델에서" |
 | $\prod_{i=1}^{n}$ | 프로덕트 (파이) | **모두 곱하라**. 합 기호 Σ의 곱셈 버전. $`\prod_{i=1}^{3} a_i = a_1 \times a_2 \times a_3`$ |
 | $\arg\max_{\theta}$ | 아그맥스 | 뒤의 값을 **가장 크게 만드는 θ** (최댓값 자체가 아니라 그때의 θ). argmin은 가장 작게 만드는 θ |
@@ -3300,6 +3336,12 @@ J = \begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{b
 ```
 
 딥러닝은 "최대화"보다 "최소화"로 표현하므로, 음수를 붙인 **음의 로그우도(NLL)** 를 최소화한다. 이 NLL이 곧 손실 함수가 된다.
+
+**이 방법은 어디서 왔나** (원 논문에서: Fisher 1922, *On the Mathematical Foundations of Theoretical Statistics*. 쪽 번호는 학술지 쪽. 전체 서지는 [손실 함수 계보](#손실-함수-계보-이-과제의-방법은-어디쯤인가))
+
+> "The method of maximum likelihood consists simply in choosing that set of values for the parameters which makes this quantity a maximum" (p. 323)
+
+최대우도법은 "관측한 표본이 나올 확률"을 가장 크게 만드는 파라미터를 고르는 것**일 뿐**이라는 뜻이다. Fisher는 바로 뒤에서 이 확률 대신 로그(log f)의 합을 최대로 만들면 된다고 적었다. 이 문서에서 우도 대신 로그 우도를 쓰는 이유가 여기서 시작된다.
 
 ### MSE 최소화 = 정규분포 가정 하의 MLE
 
@@ -3387,6 +3429,14 @@ Softmax + Cross-Entropy의 gradient도 $`\partial L / \partial z_k = \hat{y}_k -
 
 </details>
 
+**엔트로피는 어디서 왔나** (원 논문에서: C. E. Shannon 1948)
+
+**C. E. Shannon, "A Mathematical Theory of Communication," *The Bell System Technical Journal* 27, 379–423, 623–656, 1948** (확인한 사본: [수정 재인쇄본 PDF](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). 쪽 번호는 재인쇄본 PDF 쪽)
+
+> "Quantities of the form H = −Σ pᵢ log pᵢ (the constant K merely amounts to a choice of a unit of measure) play a central role in information theory as measures of information, choice and uncertainty." (Section 6, p. 11. 추출본에서 식이 깨져 원래 모양으로 옮김)
+
+H = −Σ p log p 꼴의 값이 **정보, 선택, 불확실성의 크기**를 재는 핵심 양이라는 뜻이다. 이 과제 ⑥에서 p = [0.7, 0.2, 0.1]의 H(p)가 바로 이 식이고, Cross-Entropy는 이 식의 log pᵢ 자리에 모델의 log qᵢ를 넣은 것이다.
+
 ### 손실 함수 고르기: 어떤 상황에, 왜 이 함수를 쓰나
 
 위에서 MSE와 Cross-Entropy가 **어디서 왔는지**(MLE)를 봤다. 이 절은 실제로 문제를 풀 때 **무엇을 골라야 하고 왜 그런지**를 정리한다.
@@ -3409,7 +3459,7 @@ Softmax + Cross-Entropy의 gradient도 $`\partial L / \partial z_k = \hat{y}_k -
 | 회귀, 이상치가 많음 | 배달 시간, 거래 금액 | 그대로 | **MAE** | 라플라스 분포 | 중앙값 |
 | 회귀, 이상치가 조금 | 센서 값, 일반적인 회귀 | 그대로 | **Huber** | 가운데는 정규, 꼬리는 라플라스 | 평균과 중앙값 사이 |
 | 이진 분류 | 스팸 여부, 4장 XOR | sigmoid | **BCE** | 베르누이 분포 | 정답이 1일 확률 |
-| 다중 분류 (하나만 정답) | 손글씨 0~9, 고양이/개/새 | softmax | **Cross-Entropy** | 카테고리 분포 | 각 클래스의 확률 |
+| 다중 분류 (하나만 정답) | 손글씨 0\~9, 고양이/개/새 | softmax | **Cross-Entropy** | 카테고리 분포 | 각 클래스의 확률 |
 | 다중 라벨 (정답이 여러 개) | 사진 태그(바다, 사람, 노을) | 라벨마다 sigmoid | 라벨마다 **BCE** | 라벨마다 베르누이 | 라벨마다 확률 |
 
 세 가지 질문으로 고르면 된다.
@@ -3442,11 +3492,17 @@ Softmax + Cross-Entropy의 gradient도 $`\partial L / \partial z_k = \hat{y}_k -
 
 - **MSE**는 오차 10에 벌점 100을 준다. 그래서 모델은 그 한 점을 맞추려고 나머지를 희생한다. 기울기도 $2 \times \text{오차}$ 라서 큰 오차일수록 세게 당긴다.
 - **MAE**는 오차에 비례하는 벌점이라 이상치 하나에 끌려가지 않는다. 대신 기울기가 오차 크기와 상관없이 항상 ±1이라, 정답 근처에서도 같은 보폭으로 흔들리고 오차 0에서는 기울기가 정해지지 않는다.
-- **Huber**는 둘을 합쳤다. 오차가 δ(여기서는 1)보다 작으면 MSE처럼 매끄럽게, 크면 MAE처럼 직선으로 벌점을 준다. 기울기는 "오차를 −δ ~ δ로 잘라 붙인 값"이다.
+- **Huber**는 둘을 합쳤다. 오차가 δ(여기서는 1)보다 작으면 MSE처럼 매끄럽게, 크면 MAE처럼 직선으로 벌점을 준다. 기울기는 "오차를 −δ \~ δ로 잘라 붙인 값"이다.
 
 ![회귀 손실 비교](docs/figures/fig15_regression_losses.png)
 
 오른쪽 그림은 y = 2x + 1 근처의 데이터 40개에 이상치 4개를 섞고, 같은 경사하강법으로 직선을 학습한 결과다. **MSE로 학습한 직선은 기울기가 0.96으로 꺾였고, MAE(1.95)와 Huber(1.91)는 정답 2 근처를 지켰다.** 이상치 4개의 큰 오차가 제곱되면서 MSE 학습 전체를 끌어당긴 것이다.
+
+**이 생각은 어디서 왔나** (원 논문에서: Fisher 1922, *On the Mathematical Foundations of Theoretical Statistics*. 쪽 번호는 학술지 쪽. 전체 서지는 [손실 함수 계보](#손실-함수-계보-이-과제의-방법은-어디쯤인가))
+
+> "it would be more philosophical to accept these extreme values, not as gross errors, but as indications that the distribution of errors is not normal." (p. 322)
+
+극단적인 값이 섞여 있으면 그것을 틀린 측정으로 버리기보다 "**오차가 정규분포가 아니라는 신호**"로 받아들이는 편이 낫다는 뜻이다. 바로 이어서 Fisher는 (그가 다룬 피어슨 곡선 가운데) 평균이 가장 좋은 통계량이 되는 것은 정규분포뿐이라고 적었다. 위 [한눈에 보기 표](#한눈에-보기-상황별-손실-함수)에서 "이상치가 많으면 MSE(평균) 대신 MAE(중앙값)"라고 한 것과 같은 생각이고, 뒤의 Huber(1964)가 이 문제를 손실 함수로 다룬 것이다.
 
 #### 이유 3. 분류에서 MSE 대신 Cross-Entropy를 쓰는 이유
 
@@ -3502,6 +3558,47 @@ MSE의 기울기에는 sigmoid의 기울기 $\hat{y}(1 - \hat{y})$ 가 곱해진
 - **softmax를 두 번 적용하기**: 많은 라이브러리의 Cross-Entropy 함수는 내부에서 softmax를 계산한다. 출력층에 softmax를 또 넣으면 확률을 다시 확률로 바꾸는 셈이 된다. 라이브러리 문서에서 입력이 점수(logit)인지 확률인지 확인한다.
 - **log(0)**: 예측 확률이 정확히 0이면 −log(0) = 무한대가 된다. 실무에서는 확률을 아주 작은 값(예: 1e-12)과 1 − 1e-12 사이로 자르거나, 점수 z에서 바로 계산하는 안정한 공식을 쓴다.
 - **손실과 평가 지표를 헷갈리기**: 학습은 손실(BCE)로 하고, 보고는 사람이 이해하기 쉬운 지표(정확도, RMSE 등)로 한다. 정확도는 계단처럼 변해서 기울기가 거의 0이라 학습용 손실로는 쓸 수 없다. 4장의 계단 함수가 학습되지 않는 이유와 같다.
+
+### 손실 함수 계보: 이 과제의 방법은 어디쯤인가
+
+> **이 절에서 알 수 있는 것**: "데이터로 모델의 숫자(파라미터)를 정하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 확인한 "MSE = 정규분포 MLE", "Cross-Entropy = 베르누이/카테고리 MLE", "CE = H + KL"이 그 흐름의 어디에서 왔는지.
+
+**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 각 항목의 위키백과 참고문헌 목록으로 확인했다.
+
+| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
+|---|---|---|---|
+| 최대우도법, 동전 예 p = x/n | `src/probability.py` (`check_bce_mle`, `check_mse_mle`) | Fisher, *Phil. Trans. R. Soc. A* 222 (1922) | 확인 |
+| 엔트로피 H = −Σ p log p | `src/probability.py` (`entropy`, `cross_entropy_pq`) | Shannon, *Bell System Technical Journal* 27 (1948) | 확인 |
+| 최소제곱법 | (MSE의 출발점, 따로 구현 안 함) | Legendre (1805), Gauss (1809) | 못 함 |
+| logit (로지스틱 회귀의 출발점) | `src/backprop.py` (`sigmoid`) | Berkson, *JASA* 39 (1944) | 못 함 |
+| KL 발산 | `src/probability.py` (`kl_divergence`) | Kullback, Leibler, *Ann. Math. Statist.* 22(1), 79–86 (1951) | 못 함 |
+| 강건 추정 (Huber 손실) | (5장 표에서 설명만) | Huber, *Ann. Math. Statist.* 35(1), 73–101 (1964) | 못 함 |
+
+![손실 함수 계보](docs/figures/fig20_lineage_loss.png)
+
+*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. 빨간 굵은 테두리가 이 과제가 직접 확인한 것이다(④\~⑥은 아래 [결과와 해석](#결과와-해석-4)의 번호). 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받은 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
+
+**이 과제는 1922년의 생각을 2010년대의 손실 함수에 연결한다.** 회귀의 MSE는 1805년 최소제곱법에서, 분류의 Cross-Entropy는 1922년 최대우도법과 1948년 정보 이론에서 왔다. 이 과제의 ④\~⑥은 그 두 줄기가 "음의 로그 우도를 최소화한다"는 한 가지 생각으로 합쳐진다는 것을 숫자로 확인한 것이다.
+
+#### 1. 갈래마다 무엇이 바뀌었나
+
+1. **최소제곱법 (Legendre 1805, Gauss 1809)**: "오차 제곱의 합이 가장 작은 직선"을 고른다. Legendre는 계산 방법으로 내놓았고, Gauss는 이것을 **오차가 정규분포를 따른다**는 가정과 연결했다. 이 과제의 MSE가 이것이다.
+2. **최대우도법 (Fisher 1922)**: "이 데이터가 나올 확률(우도)이 가장 큰 파라미터"를 고른다. 오차 분포를 정규분포로 두면 최소제곱법과 같은 답이 나오고, 베르누이로 두면 Cross-Entropy가 나온다. 즉 MSE와 Cross-Entropy를 **한 원리로** 설명한다.
+3. **분류 손실 (Berkson 1944의 logit → 로지스틱 회귀 → softmax + CE)**: 확률을 직선 모델로 다루기 위해 logit(= sigmoid의 역함수)을 썼다. 이것을 최대우도로 학습한 것이 로지스틱 회귀이고, 출력이 여러 개면 softmax + Cross-Entropy다. 이 과제의 4장 sigmoid + BCE와 5장 softmax + CE가 여기다.
+4. **정보 이론 (Shannon 1948, Kullback·Leibler 1951)**: 엔트로피 H는 "평균적으로 얼마나 놀라운가", KL 발산은 "실제 분포 p를 모델 q로 착각할 때 생기는 추가 비용"이다. 이 과제 ⑥의 CE = H(p) + KL(p‖q)가 두 개념을 잇는다. H(p)는 모델과 상관없는 상수라서, CE를 줄이는 것은 KL을 줄이는 것, 즉 **모델 분포를 실제 분포에 가깝게 만드는 것**이다.
+5. **강건 추정 (Huber 1964)**: 정규분포 가정이 깨져 이상치가 섞이면 MSE는 이상치에 끌려간다. Huber는 가운데는 제곱, 바깥은 절댓값으로 벌점을 주는 손실을 제안했다. 5장 [이유 2](#이유-2-큰-오차에-얼마나-벌점을-주나)의 Huber 손실이다.
+
+#### 2. 원 논문 발췌가 있는 곳
+
+원문을 구한 두 문헌의 문장은 그 내용이 처음 나오는 자리에 두었다.
+
+**R. A. Fisher, "On the Mathematical Foundations of Theoretical Statistics," *Philosophical Transactions of the Royal Society of London, Series A* 222, 309–368, 1922** ([DOI](https://doi.org/10.1098/rsta.1922.0009). 확인한 사본: JSTOR 스캔본의 텍스트층. 쪽 번호는 학술지 쪽)
+
+- 최대우도법이 무엇인지: [최대우도추정(MLE)](#최대우도추정mle-데이터를-가장-잘-설명하는-모델-찾기)
+- 동전 예에서 p = x/n이 가장 그럴듯하다는 것: [우도(likelihood)란?](#우도likelihood란-확률과-무엇이-다른가)
+- 극단값은 "오차가 정규분포가 아니라는 신호"라는 것: [이유 2. 큰 오차에 얼마나 벌점을 주나](#이유-2-큰-오차에-얼마나-벌점을-주나)
+
+Shannon(1948)의 엔트로피 문장은 [Softmax: 점수를 확률로 바꾸기](#softmax-점수를-확률로-바꾸기)의 정보 이론 설명 바로 뒤에 있다. 이 계보가 이 과제의 어떤 가정 위에 서 있는지는 결과를 본 뒤 [손실 함수 계보로 다시 보기](#손실-함수-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)에서 정리한다.
 
 ### 과제에서 할 일 (`notebooks/probability_loss.ipynb`)
 
@@ -3562,58 +3659,9 @@ y = 2x + 1 + 잡음(σ = 0.5)으로 만든 데이터 50개에서 기울기 w를 
 
 **정리**: 회귀에서 MSE, 분류에서 Cross-Entropy를 쓰는 것은 관례가 아니라, 각각 "오차는 정규분포", "정답은 베르누이/카테고리 분포"라고 가정하고 **우도를 최대화한 결과**다.
 
-### 손실 함수 계보: 이 과제의 방법은 어디쯤인가
+### 손실 함수 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
 
-> **이 절에서 알 수 있는 것**: "데이터로 모델의 숫자(파라미터)를 정하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 확인한 "MSE = 정규분포 MLE", "Cross-Entropy = 베르누이/카테고리 MLE", "CE = H + KL"이 그 흐름의 어디에서 왔는지.
-
-**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 각 항목의 위키백과 참고문헌 목록으로 확인했다.
-
-| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
-|---|---|---|---|
-| 최대우도법, 동전 예 p = x/n | `src/probability.py` (`check_bce_mle`, `check_mse_mle`) | Fisher, *Phil. Trans. R. Soc. A* 222 (1922) | 확인 |
-| 엔트로피 H = −Σ p log p | `src/probability.py` (`entropy`, `cross_entropy_pq`) | Shannon, *Bell System Technical Journal* 27 (1948) | 확인 |
-| 최소제곱법 | (MSE의 출발점, 따로 구현 안 함) | Legendre (1805), Gauss (1809) | 못 함 |
-| logit (로지스틱 회귀의 출발점) | `src/backprop.py` (`sigmoid`) | Berkson, *JASA* 39 (1944) | 못 함 |
-| KL 발산 | `src/probability.py` (`kl_divergence`) | Kullback, Leibler, *Ann. Math. Statist.* 22(1), 79–86 (1951) | 못 함 |
-| 강건 추정 (Huber 손실) | (5장 표에서 설명만) | Huber, *Ann. Math. Statist.* 35(1), 73–101 (1964) | 못 함 |
-
-![손실 함수 계보](docs/figures/fig20_lineage_loss.png)
-
-*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. 빨간 굵은 테두리가 이 과제가 직접 확인한 것이다(④~⑥은 위 [결과와 해석](#결과와-해석-4)의 번호). 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받은 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
-
-**이 과제는 1922년의 생각을 2010년대의 손실 함수에 연결한다.** 회귀의 MSE는 1805년 최소제곱법에서, 분류의 Cross-Entropy는 1922년 최대우도법과 1948년 정보 이론에서 왔다. 이 과제의 ④~⑥은 그 두 줄기가 "음의 로그 우도를 최소화한다"는 한 가지 생각으로 합쳐진다는 것을 숫자로 확인한 것이다.
-
-#### 1. 갈래마다 무엇이 바뀌었나
-
-1. **최소제곱법 (Legendre 1805, Gauss 1809)**: "오차 제곱의 합이 가장 작은 직선"을 고른다. Legendre는 계산 방법으로 내놓았고, Gauss는 이것을 **오차가 정규분포를 따른다**는 가정과 연결했다. 이 과제의 MSE가 이것이다.
-2. **최대우도법 (Fisher 1922)**: "이 데이터가 나올 확률(우도)이 가장 큰 파라미터"를 고른다. 오차 분포를 정규분포로 두면 최소제곱법과 같은 답이 나오고, 베르누이로 두면 Cross-Entropy가 나온다. 즉 MSE와 Cross-Entropy를 **한 원리로** 설명한다.
-3. **분류 손실 (Berkson 1944의 logit → 로지스틱 회귀 → softmax + CE)**: 확률을 직선 모델로 다루기 위해 logit(= sigmoid의 역함수)을 썼다. 이것을 최대우도로 학습한 것이 로지스틱 회귀이고, 출력이 여러 개면 softmax + Cross-Entropy다. 이 과제의 4장 sigmoid + BCE와 5장 softmax + CE가 여기다.
-4. **정보 이론 (Shannon 1948, Kullback·Leibler 1951)**: 엔트로피 H는 "평균적으로 얼마나 놀라운가", KL 발산은 "실제 분포 p를 모델 q로 착각할 때 생기는 추가 비용"이다. 이 과제 ⑥의 CE = H(p) + KL(p‖q)가 두 개념을 잇는다. H(p)는 모델과 상관없는 상수라서, CE를 줄이는 것은 KL을 줄이는 것, 즉 **모델 분포를 실제 분포에 가깝게 만드는 것**이다.
-5. **강건 추정 (Huber 1964)**: 정규분포 가정이 깨져 이상치가 섞이면 MSE는 이상치에 끌려간다. Huber는 가운데는 제곱, 바깥은 절댓값으로 벌점을 주는 손실을 제안했다. 5장 [이유 2](#이유-2-큰-오차에-얼마나-벌점을-주나)의 Huber 손실이다.
-
-#### 2. 원문에서 확인한 핵심 문장
-
-**R. A. Fisher, "On the Mathematical Foundations of Theoretical Statistics," *Philosophical Transactions of the Royal Society of London, Series A* 222, 309–368, 1922** ([DOI](https://doi.org/10.1098/rsta.1922.0009). 확인한 사본: JSTOR 스캔본의 텍스트층. 쪽 번호는 학술지 쪽)
-
-> "The method of maximum likelihood consists simply in choosing that set of values for the parameters which makes this quantity a maximum" (p. 323)
-
-최대우도법은 "관측한 표본이 나올 확률"을 가장 크게 만드는 파라미터를 고르는 것**일 뿐**이라는 뜻이다. Fisher는 바로 뒤에서 이 확률 대신 로그(log f)의 합을 최대로 만들면 된다고 적었다. 이 문서에서 우도 대신 로그 우도를 쓰는 이유가 여기서 시작된다.
-
-> "the likelihood of any value of p is proportional to pˣ(1 − p)ʸ, and is therefore a maximum when p = x/n" (p. 327. 추출본에서 식이 깨져 원래 모양으로 옮김)
-
-성공 x번, 실패 y번(합 n번)을 관측했을 때 우도는 pˣ(1 − p)ʸ에 비례하고, **p = x/n에서 가장 크다**는 뜻이다. 이 과제 ⑤에서 동전 10번 중 앞면 7번일 때 BCE가 최소인 p가 0.70 = 7/10이었던 것이 정확히 이 결과다. 100년 전 논문의 예와 같은 문제를 코드로 다시 푼 셈이다.
-
-> "it would be more philosophical to accept these extreme values, not as gross errors, but as indications that the distribution of errors is not normal." (p. 322)
-
-극단적인 값이 섞여 있으면 그것을 틀린 측정으로 버리기보다 "**오차가 정규분포가 아니라는 신호**"로 받아들이는 편이 낫다는 뜻이다. 바로 이어서 Fisher는 (그가 다룬 피어슨 곡선 가운데) 평균이 가장 좋은 통계량이 되는 것은 정규분포뿐이라고 적었다. 5장 표에서 "이상치가 많으면 MSE(평균) 대신 MAE(중앙값)"라고 한 것과 같은 생각이고, 뒤의 Huber(1964)가 이 문제를 손실 함수로 다룬 것이다.
-
-**C. E. Shannon, "A Mathematical Theory of Communication," *The Bell System Technical Journal* 27, 379–423, 623–656, 1948** (확인한 사본: [수정 재인쇄본 PDF](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). 쪽 번호는 재인쇄본 PDF 쪽)
-
-> "Quantities of the form H = −Σ pᵢ log pᵢ (the constant K merely amounts to a choice of a unit of measure) play a central role in information theory as measures of information, choice and uncertainty." (Section 6, p. 11. 추출본에서 식이 깨져 원래 모양으로 옮김)
-
-H = −Σ p log p 꼴의 값이 **정보, 선택, 불확실성의 크기**를 재는 핵심 양이라는 뜻이다. 이 과제 ⑥에서 p = [0.7, 0.2, 0.1]의 H(p)가 바로 이 식이고, Cross-Entropy는 이 식의 log pᵢ 자리에 모델의 log qᵢ를 넣은 것이다.
-
-#### 3. 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
+위 [손실 함수 계보](#손실-함수-계보-이-과제의-방법은-어디쯤인가)의 방법들이 어떤 가정 위에 서 있고, 그 가정이 깨지면 무엇을 쓰는지 이 과제의 숫자로 정리한다.
 
 | 이 과제의 가정 | 숫자 (출처) | 가정이 깨지면 쓰는 방법 |
 |---|---|---|
@@ -3621,7 +3669,7 @@ H = −Σ p log p 꼴의 값이 **정보, 선택, 불확실성의 크기**를 �
 | 분류 정답은 베르누이/카테고리 | BCE 최소 p = 우도 최대 p = 0.70 (⑤) | 클래스 비율이 크게 치우치면 가중 CE, 정답이 여러 개면 라벨마다 BCE (5장 표) |
 | 데이터가 충분히 많다 | 동전 10번이라는 작은 표본에서도 p = 0.70을 그대로 믿음 (⑤) | 표본이 적으면 사전 분포를 더하는 MAP 추정(정규화)이나 베이즈 추정 |
 
-**정직한 한계**: 최대우도는 "가정한 분포가 맞다"는 전제 위에서만 좋은 답을 준다. Fisher 자신도 위 인용처럼 분포가 정규가 아니면 평균이 쓸모없을 수 있다고 적었다. 그리고 동전 10번 중 7번이 앞면이라고 "이 동전은 70% 확률로 앞면"이라고 단정하는 것은 표본이 작을 때 위험하다. Fisher도 같은 쪽(p. 327)에서 우도가 조금 낮은 다른 p 값도 "있을 법하지 않다고 볼 수는 없다"고 적었다. 딥러닝에서 weight decay 같은 정규화를 손실에 더하는 것이 이 "과하게 믿는" 문제를 줄이려는 것이다.
+**정직한 한계**: 최대우도는 "가정한 분포가 맞다"는 전제 위에서만 좋은 답을 준다. Fisher 자신도 [이유 2](#이유-2-큰-오차에-얼마나-벌점을-주나)에 옮긴 인용처럼 분포가 정규가 아니면 평균이 쓸모없을 수 있다고 적었다. 그리고 동전 10번 중 7번이 앞면이라고 "이 동전은 70% 확률로 앞면"이라고 단정하는 것은 표본이 작을 때 위험하다. Fisher도 같은 쪽(p. 327)에서 우도가 조금 낮은 다른 p 값도 "있을 법하지 않다고 볼 수는 없다"고 적었다. 딥러닝에서 weight decay 같은 정규화를 손실에 더하는 것이 이 "과하게 믿는" 문제를 줄이려는 것이다.
 
 ---
 
@@ -3707,6 +3755,12 @@ P = \begin{bmatrix} 0.9 & 0.5 \\ 0.1 & 0.5 \end{bmatrix}, \qquad
 
 **구글의 PageRank**가 같은 원리다. 사람이 웹페이지의 링크를 무작위로 계속 따라다닌다고 할 때, 오랫동안 머무는 비율이 높은 페이지일수록 중요한 페이지로 본다. 이 비율이 "링크 행렬"의 고유값 1에 해당하는 고유벡터이고, 구글은 초기에 이것을 **Power Iteration**(아래)으로 계산했다.
 
+**이 쓰임은 어디서 왔나** (원 논문에서: Brin & Page 1998. 전체 서지는 [고유값·SVD 계산 계보](#고유값svd-계산-계보-이-과제의-방법은-어디쯤인가))
+
+> "PageRank or PR (A) can be calculated using a simple iterative algorithm, and corresponds to the principal eigenvector of the normalized link matrix of the web." (Section 2.1.1)
+
+PageRank는 **단순한 반복 계산**으로 구할 수 있고, 그 값은 웹 링크 행렬의 **주 고유벡터**(가장 큰 고유값의 고유벡터)라는 뜻이다. 이 과제의 `power_iteration`이 구하는 것이 바로 주 고유벡터다. 같은 단락은 2,600만 쪽의 PageRank를 중간 크기 워크스테이션에서 몇 시간 만에 계산할 수 있다고 적었다. 2×2 행렬을 21번 곱한 이 과제의 계산을, 웹 페이지 수만큼 큰 행렬에서 한 것이다.
+
 #### 쓰임 2: 데이터의 가장 중요한 방향 찾기 (PCA, 차원 축소)
 
 사람 200명의 키와 몸무게를 점으로 찍으면(위 그림 오른쪽), 점들이 비스듬한 한 방향으로 길쭉하게 퍼져 있다. 키가 크면 몸무게도 대체로 크기 때문이다.
@@ -3752,7 +3806,7 @@ P = \begin{bmatrix} 0.9 & 0.5 \\ 0.1 & 0.5 \end{bmatrix}, \qquad
 2. $\mathbf{w} = A \mathbf{v}_k$ 를 계산한다.
 3. 길이가 무한히 커지거나 작아지지 않도록 정규화한다: $\mathbf{v}_{k+1} = \mathbf{w} / \lVert \mathbf{w} \rVert$
 4. 고유값을 추정한다: $`\lambda \approx \mathbf{v}_{k+1}^{\top} A \, \mathbf{v}_{k+1}`$ (레일리 몫, Rayleigh quotient)
-5. 벡터의 변화량 ‖v_new − v‖가 허용 오차(예: 1e-6)보다 작아질 때까지 2~4를 반복한다(고유값이 아니라 벡터로 정한 이유는 아래 결과와 해석 참고).
+5. 벡터의 변화량 ‖v_new − v‖가 허용 오차(예: 1e-6)보다 작아질 때까지 2\~4를 반복한다(고유값이 아니라 벡터로 정한 이유는 아래 결과와 해석 참고).
 
 4번이 성립하는 이유: $\mathbf{v}$ 가 고유벡터이고 길이가 1이면 $\mathbf{v}^{\top} A \mathbf{v} = \mathbf{v}^{\top} (\lambda \mathbf{v}) = \lambda \lVert \mathbf{v} \rVert^2 = \lambda$ 이기 때문이다.
 
@@ -3830,6 +3884,47 @@ m×n 행렬의 rank는 최대 $\min(m, n)$ 이다. 따라서 특이값도 최대
 
 </details>
 
+### 고유값·SVD 계산 계보: 이 과제의 방법은 어디쯤인가
+
+> **이 절에서 알 수 있는 것**: "행렬의 고유값과 특이값을 컴퓨터로 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제의 Power Iteration과 SVD 압축이 그 흐름의 어디에 있는지. 그리고 `np.linalg`가 실제로 쓰는 방법이 Power Iteration과 무엇이 다른지.
+
+**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 각 항목의 위키백과 참고문헌 목록으로 확인했다.
+
+| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
+|---|---|---|---|
+| Power Iteration | `src/linear_algebra.py` (`power_iteration`) | von Mises, Pollaczek-Geiringer, *ZAMM* 9, 152–164 (1929) | 못 함 |
+| PageRank (Power Iteration의 대표 쓰임) | (설명만, [쓰임 1](#쓰임-1-장기적으로-어떤-상태에-도착하나-날씨-예측-구글-검색-순위)) | Brin, Page, *Computer Networks and ISDN Systems* 30 (1998) | 확인 |
+| 최적 저랭크 근사 (Eckart–Young 정리) | `src/linear_algebra.py` (`svd_compress`) | Eckart, Young, *Psychometrika* 1 (1936) | 못 함 |
+| Lanczos 방법 | (구현 안 함, `scipy.sparse.linalg.eigsh`) | Lanczos, *J. Res. Natl. Bur. Stand.* 45(4), 255–282 (1950) | 못 함 (PDF가 너무 커서 받지 못함) |
+| QR 알고리즘 (`np.linalg.eig`, `eigh`의 바탕) | (구현 안 함, 8장 비교) | Francis, *The Computer Journal* 4 (1961–62); Kublanovskaya (1961) | 못 함 |
+| SVD 계산법 (`np.linalg.svd`의 바탕) | `svd_compress`가 부르는 `np.linalg.svd` | Golub, Kahan, *SIAM J. Numer. Anal. B* 2 (1965); Golub, Reinsch (1970) | 못 함 |
+| 무작위 SVD | (구현 안 함, 8장 `torch.svd_lowrank`) | Halko, Martinsson, Tropp, *SIAM Review* 53 (2011) | 확인 (8장에 인용) |
+
+![고유값·SVD 계산 계보](docs/figures/fig21_lineage_eigen.png)
+
+*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받은 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
+
+**이 과제는 1929년의 방법을 쓰고, 결과 확인은 1960년대 방법으로 한다.** `power_iteration`은 계보의 맨 앞(1929)에 있는 가장 단순한 반복법이다. 반면 답을 맞춰 본 `np.linalg.eig`·`eigh`는 1960년대 QR 알고리즘을 다듬은 LAPACK을 부르고, `svd_compress` 안의 `np.linalg.svd`도 1960\~70년대 Golub 계열 SVD 계산법을 다듬은 LAPACK이다. 이 과제에서 직접 만든 부분은 "곱하고 정규화하기"(Power Iteration)와 "큰 특이값 k개만 남기기"(Eckart–Young 정리가 그것이 가장 좋다고 보장하는 부분)다.
+
+#### 1. 갈래마다 무엇이 바뀌었나
+
+1. **반복법: Power Iteration (1929) → Lanczos (1950)**: 행렬을 벡터에 계속 곱한다. "행렬 × 벡터"만 있으면 되므로 행렬이 아무리 커도 쓸 수 있지만, 가장 큰 고유값 **하나**만 나오고, 두 고유값이 비슷하면 느리다. Lanczos는 곱한 벡터들을 버리지 않고 모아 두었다가 한꺼번에 써서, 같은 곱셈 횟수로 고유값 **여러 개**를 훨씬 빨리 얻는다. 지금 `scipy.sparse.linalg.eigsh`가 이 계열이다.
+2. **쓰임: PageRank (1998)**: 웹 전체의 링크 행렬은 너무 커서 통째로 분해할 수 없다. 그래서 "행렬 × 벡터"만 반복하는 Power Iteration 계열이 딱 맞는다.
+3. **전체 분해: QR 알고리즘 (1961)**: 행렬을 Q × R로 쪼갰다가 R × Q로 다시 곱하기를 반복하면, 행렬이 점점 대각선만 남는 모양이 되고 그 대각선이 **모든** 고유값이다. 밀집 행렬의 고유값을 한꺼번에 구하는 표준이 되었고, LAPACK의 고유값 함수가 이것을 다듬은 것이다.
+4. **SVD: 발견 (1873–74) → 최적성 (1936) → 계산법 (1965–70)**: SVD는 19세기에 수학적으로 발견되었고, Eckart와 Young은 "큰 특이값 k개만 남긴 것이 가장 좋은 rank-k 근사"임을 보였다. 컴퓨터로 안정되게 계산하는 방법은 Golub·Kahan(1965), Golub·Reinsch(1970)가 만들었다.
+5. **무작위 근사 (2011)**: 앞쪽 k개만 필요하면, 무작위 벡터로 "중요한 방향이 대략 어디쯤인지" 먼저 찾고 좁은 공간에서만 정확히 분해한다. 8장의 `torch.svd_lowrank`다.
+
+#### 2. 원 논문 발췌가 있는 곳
+
+원문을 구한 두 문헌의 문장은 그 내용이 처음 나오는 자리에 두었다.
+
+**Sergey Brin, Lawrence Page, "The Anatomy of a Large-Scale Hypertextual Web Search Engine," *Computer Networks and ISDN Systems* 30, 107–117, 1998** (확인한 사본: *Computer Networks* 56, 3825–3833 (2012)에 다시 실린 재수록본)
+
+- PageRank가 "단순한 반복 계산"으로 구하는 주 고유벡터라는 문장: 위 [쓰임 1](#쓰임-1-장기적으로-어떤-상태에-도착하나-날씨-예측-구글-검색-순위)
+- Halko, Martinsson, Tropp(2011)의 원문 인용은 실제로 무작위 SVD(`torch.svd_lowrank`)를 돌려 본 8장 [고유값과 SVD: Power Iteration vs LAPACK](#고유값과-svd-power-iteration-vs-lapack)에 있다.
+
+이 과제의 숫자로 본 한계는 결과를 본 뒤 [고유값·SVD 계산 계보로 다시 보기](#고유값svd-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)에서 정리한다.
+
 ### 과제에서 할 일 (`src/linear_algebra.py`, 고유값과 SVD)
 
 - [x] Power Iteration으로 최대 고유값과 고유벡터를 계산하고, `np.linalg.eig` 결과와 오차가 **5% 이내**인지 확인한다. (`np.linalg.eig`는 검증용으로만 사용)
@@ -3873,47 +3968,9 @@ Matplotlib에 들어 있는 공개 샘플 사진(`grace_hopper.jpg`)을 가운�
 - **k = 10**: 저장량은 원본의 31.5%인데 얼굴과 모자 윤곽을 알아볼 수 있다. 특이값 그래프에서 앞쪽 몇 개가 압도적으로 커서, 10개만으로 에너지의 96.6%가 남기 때문이다.
 - **압축이 되는 범위**: 조각 하나에 u(64개) + v(64개) + σ(1개) = 129개의 숫자가 필요하다. 그래서 k × 129 < 4096, 즉 **k ≤ 31**일 때만 원본보다 작아진다. k = 50은 거의 완벽하게 복원되지만 저장량은 오히려 원본의 1.6배다. 이미지가 작을수록 SVD 압축의 이득이 작다.
 
-### 고유값·SVD 계산 계보: 이 과제의 방법은 어디쯤인가
+### 고유값·SVD 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
 
-> **이 절에서 알 수 있는 것**: "행렬의 고유값과 특이값을 컴퓨터로 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제의 Power Iteration과 SVD 압축이 그 흐름의 어디에 있는지. 그리고 `np.linalg`가 실제로 쓰는 방법이 Power Iteration과 무엇이 다른지.
-
-**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 각 항목의 위키백과 참고문헌 목록으로 확인했다.
-
-| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
-|---|---|---|---|
-| Power Iteration | `src/linear_algebra.py` (`power_iteration`) | von Mises, Pollaczek-Geiringer, *ZAMM* 9, 152–164 (1929) | 못 함 |
-| PageRank (Power Iteration의 대표 쓰임) | (설명만, [쓰임 1](#쓰임-1-장기적으로-어떤-상태에-도착하나-날씨-예측-구글-검색-순위)) | Brin, Page, *Computer Networks and ISDN Systems* 30 (1998) | 확인 |
-| 최적 저랭크 근사 (Eckart–Young 정리) | `src/linear_algebra.py` (`svd_compress`) | Eckart, Young, *Psychometrika* 1 (1936) | 못 함 |
-| Lanczos 방법 | (구현 안 함, `scipy.sparse.linalg.eigsh`) | Lanczos, *J. Res. Natl. Bur. Stand.* 45(4), 255–282 (1950) | 못 함 (PDF가 너무 커서 받지 못함) |
-| QR 알고리즘 (`np.linalg.eig`, `eigh`의 바탕) | (구현 안 함, 8장 비교) | Francis, *The Computer Journal* 4 (1961–62); Kublanovskaya (1961) | 못 함 |
-| SVD 계산법 (`np.linalg.svd`의 바탕) | `svd_compress`가 부르는 `np.linalg.svd` | Golub, Kahan, *SIAM J. Numer. Anal. B* 2 (1965); Golub, Reinsch (1970) | 못 함 |
-| 무작위 SVD | (구현 안 함, 8장 `torch.svd_lowrank`) | Halko, Martinsson, Tropp, *SIAM Review* 53 (2011) | 확인 (8장에 인용) |
-
-![고유값·SVD 계산 계보](docs/figures/fig21_lineage_eigen.png)
-
-*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받은 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
-
-**이 과제는 1929년의 방법을 쓰고, 결과 확인은 1960년대 방법으로 한다.** `power_iteration`은 계보의 맨 앞(1929)에 있는 가장 단순한 반복법이다. 반면 답을 맞춰 본 `np.linalg.eig`·`eigh`는 1960년대 QR 알고리즘을 다듬은 LAPACK을 부르고, `svd_compress` 안의 `np.linalg.svd`도 1960~70년대 Golub 계열 SVD 계산법을 다듬은 LAPACK이다. 이 과제에서 직접 만든 부분은 "곱하고 정규화하기"(Power Iteration)와 "큰 특이값 k개만 남기기"(Eckart–Young 정리가 그것이 가장 좋다고 보장하는 부분)다.
-
-#### 1. 갈래마다 무엇이 바뀌었나
-
-1. **반복법: Power Iteration (1929) → Lanczos (1950)**: 행렬을 벡터에 계속 곱한다. "행렬 × 벡터"만 있으면 되므로 행렬이 아무리 커도 쓸 수 있지만, 가장 큰 고유값 **하나**만 나오고, 두 고유값이 비슷하면 느리다. Lanczos는 곱한 벡터들을 버리지 않고 모아 두었다가 한꺼번에 써서, 같은 곱셈 횟수로 고유값 **여러 개**를 훨씬 빨리 얻는다. 지금 `scipy.sparse.linalg.eigsh`가 이 계열이다.
-2. **쓰임: PageRank (1998)**: 웹 전체의 링크 행렬은 너무 커서 통째로 분해할 수 없다. 그래서 "행렬 × 벡터"만 반복하는 Power Iteration 계열이 딱 맞는다.
-3. **전체 분해: QR 알고리즘 (1961)**: 행렬을 Q × R로 쪼갰다가 R × Q로 다시 곱하기를 반복하면, 행렬이 점점 대각선만 남는 모양이 되고 그 대각선이 **모든** 고유값이다. 밀집 행렬의 고유값을 한꺼번에 구하는 표준이 되었고, LAPACK의 고유값 함수가 이것을 다듬은 것이다.
-4. **SVD: 발견 (1873–74) → 최적성 (1936) → 계산법 (1965–70)**: SVD는 19세기에 수학적으로 발견되었고, Eckart와 Young은 "큰 특이값 k개만 남긴 것이 가장 좋은 rank-k 근사"임을 보였다. 컴퓨터로 안정되게 계산하는 방법은 Golub·Kahan(1965), Golub·Reinsch(1970)가 만들었다.
-5. **무작위 근사 (2011)**: 앞쪽 k개만 필요하면, 무작위 벡터로 "중요한 방향이 대략 어디쯤인지" 먼저 찾고 좁은 공간에서만 정확히 분해한다. 8장의 `torch.svd_lowrank`다.
-
-#### 2. 원문에서 확인한 핵심 문장
-
-**Sergey Brin, Lawrence Page, "The Anatomy of a Large-Scale Hypertextual Web Search Engine," *Computer Networks and ISDN Systems* 30, 107–117, 1998** (확인한 사본: *Computer Networks* 56, 3825–3833 (2012)에 다시 실린 재수록본)
-
-> "PageRank or PR (A) can be calculated using a simple iterative algorithm, and corresponds to the principal eigenvector of the normalized link matrix of the web." (Section 2.1.1)
-
-PageRank는 **단순한 반복 계산**으로 구할 수 있고, 그 값은 웹 링크 행렬의 **주 고유벡터**(가장 큰 고유값의 고유벡터)라는 뜻이다. 이 과제의 `power_iteration`이 구하는 것이 바로 주 고유벡터다. 같은 단락은 2,600만 쪽의 PageRank를 중간 크기 워크스테이션에서 몇 시간 만에 계산할 수 있다고 적었다. 2×2 행렬을 21번 곱한 이 과제의 계산을, 웹 페이지 수만큼 큰 행렬에서 한 것이다.
-
-Halko, Martinsson, Tropp(2011)의 원문 인용은 8장 [고유값과 SVD: Power Iteration vs LAPACK](#고유값과-svd-power-iteration-vs-lapack)에 있으므로 여기서는 반복하지 않는다.
-
-#### 3. 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
+위 [고유값·SVD 계산 계보](#고유값svd-계산-계보-이-과제의-방법은-어디쯤인가)의 뒤 방법들이 이 과제의 어떤 한계를 풀었는지 숫자로 확인한다.
 
 | 이 과제의 한계 | 숫자 (출처) | 이 한계를 푼 방법 |
 |---|---|---|
@@ -4008,7 +4065,7 @@ Halko, Martinsson, Tropp(2011)의 원문 인용은 8장 [고유값과 SVD: Power
 
 **① 칸 수가 폭발한다 (왼쪽)**: 각 축을 10칸으로 나누면 1차원은 10칸, 2차원은 100칸, 10차원은 **100억 칸**이다. 칸마다 데이터가 하나씩만 있어도 100억 개가 필요하다. 28 × 28 사진(784차원)이면 10⁷⁸⁴칸으로, 우주의 원자 수(약 10⁸⁰)보다 비교할 수 없이 많다. "칸마다 답을 외우기"는 차원이 조금만 커져도 불가능하다.
 
-**② 거리가 의미를 잃는다 (가운데)**: 0 ~ 1 정육면체에 점 2,000개를 뿌리고, 한 점에서 가장 먼 점과 가장 가까운 점까지의 거리 비율을 쟀다.
+**② 거리가 의미를 잃는다 (가운데)**: 0 \~ 1 정육면체에 점 2,000개를 뿌리고, 한 점에서 가장 먼 점과 가장 가까운 점까지의 거리 비율을 쟀다.
 
 | 차원 | 가장 먼 거리 ÷ 가장 가까운 거리 |
 |---|---|
@@ -4097,7 +4154,7 @@ Halko, Martinsson, Tropp(2011)의 원문 인용은 8장 [고유값과 SVD: Power
 | 적분 (`np.trapezoid`, 사다리꼴 합) | `src/probability.py` | `scipy.integrate.quad` | 칸을 똑같이 나누지 않고, 곡선이 많이 휘는 곳만 더 잘게 나눈다 |
 | GD, SGD, Momentum, Nesterov, AdaGrad, RMSProp, Adam | `src/optimizer.py` | `torch.optim.SGD`, `Adagrad`, `RMSprop`, `Adam`, `AdamW` | 식은 같다(아래 실험). 기본값과 옵션이 다르다 |
 | Newton, Levenberg–Marquardt 방식 | `src/optimizer.py` | `torch.optim.LBFGS`, `scipy.optimize.minimize` | Hessian을 직접 구하지 않고, 지나온 gradient 몇 개로 휜 정도를 짐작한다 (준-Newton) |
-| 손으로 유도한 역전파 ①~⑥ | `src/backprop.py` | `loss.backward()` (autograd) | 같은 연쇄 법칙이다. 사람이 단계마다 식을 쓰는 대신 프로그램이 계산 그래프를 따라 자동으로 거꾸로 곱한다 |
+| 손으로 유도한 역전파 ①\~⑥ | `src/backprop.py` | `loss.backward()` (autograd) | 같은 연쇄 법칙이다. 사람이 단계마다 식을 쓰는 대신 프로그램이 계산 그래프를 따라 자동으로 거꾸로 곱한다 |
 | sigmoid, BCE, softmax, Cross-Entropy | `src/backprop.py`, `src/probability.py` | `BCEWithLogitsLoss`, `CrossEntropyLoss` | 라이브러리는 확률로 바꾸기 전 점수(logit)를 받아, 큰 수에서도 넘치지 않는 순서로 계산한다 |
 | 정규분포, 베르누이 분포 | `src/probability.py` | `torch.distributions`, `scipy.stats` | 확률 대신 log 확률(`log_prob`)을 바로 돌려줘서 아주 작은 확률도 0이 되지 않는다 |
 
@@ -4187,6 +4244,12 @@ weight decay는 "파라미터가 너무 커지지 않게 매 걸음 0 쪽으로 
 
 같은 0.1인데도 두 경로의 최대 차이는 0.82였다. 또 `AdamW`를 숫자 없이 부르면 weight_decay = 0.01이 켜져 있어서, 직접 만든 Adam과 경로가 0.099까지 벌어졌다. 지금 큰 모델 학습에서는 대부분 AdamW를 쓴다.
 
+**이 방법은 어디서 왔나** (원 논문에서: Loshchilov & Hutter 2019, *Decoupled Weight Decay Regularization*. 2장 [연표](#연표)의 AdamW)
+
+> "L2 regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is not the case for adaptive gradient algorithms, such as Adam." (Abstract)
+
+SGD에서는 L2 정규화와 weight decay가 같은 것이지만, Adam처럼 방향마다 보폭을 바꾸는 알고리즘에서는 **같지 않다**. 그래서 weight decay를 gradient 계산에서 떼어 내(decoupling) 따로 적용한 것이 AdamW다. 위 실험에서 같은 0.1인데도 두 경로가 최대 0.82 벌어진 것이 이 차이다.
+
 **6) 그 밖에 라이브러리에만 있는 것**
 
 | 기능 | 뜻 | 직접 만든 코드 |
@@ -4211,12 +4274,12 @@ weight decay는 "파라미터가 너무 커지지 않게 매 걸음 0 쪽으로 
 | 손으로 유도한 역전파 vs PyTorch `loss.backward()` | 0 |
 | 손으로 유도한 역전파 vs `jax.grad` | 5.6e-17 |
 
-손으로 유도한 ①~⑥과 autograd가 하는 일은 **같은 연쇄 법칙**이라서 끝자리까지 같다. 중심차분만 0.00000000001 정도 다른데, 이것은 차분이 근사값이라서 생기는 오차다([1장의 "h는 작을수록 좋을까?"](#h는-작을수록-좋을까)).
+손으로 유도한 ①\~⑥과 autograd가 하는 일은 **같은 연쇄 법칙**이라서 끝자리까지 같다. 중심차분만 0.00000000001 정도 다른데, 이것은 차분이 근사값이라서 생기는 오차다([1장의 "h는 작을수록 좋을까?"](#h는-작을수록-좋을까)).
 
 autograd가 하는 일을 이 과제의 말로 바꾸면 이렇다.
 
 1. **순전파 때 기록한다.** `W1 @ x + b1`, `sigmoid`, `log`를 계산할 때마다, 무엇과 무엇으로 무엇을 만들었는지(계산 그래프)와 그 단계의 기울기 규칙을 적어 둔다.
-2. **`backward()`가 거꾸로 곱한다.** 손실에서 출발해 기록을 뒤에서부터 따라가며 기울기를 곱하고, 한 변수가 여러 곳에 쓰였으면 더한다. [4장 "역전파 유도: 단계별로"](#역전파-유도-단계별로)의 ①~⑥을 프로그램이 대신 쓰는 것이다.
+2. **`backward()`가 거꾸로 곱한다.** 손실에서 출발해 기록을 뒤에서부터 따라가며 기울기를 곱하고, 한 변수가 여러 곳에 쓰였으면 더한다. [4장 "역전파 유도: 단계별로"](#역전파-유도-단계별로)의 ①\~⑥을 프로그램이 대신 쓰는 것이다.
 3. JAX의 `jax.grad(f)`는 기록 대신 **함수 f를 받아 "기울기를 돌려주는 새 함수"를 만든다.** `jax.jit`을 붙이면 그 함수를 미리 컴파일해 더 빨라진다.
 
 **2) 속도: 파라미터가 많아지면 차이가 폭발한다**
@@ -4305,7 +4368,7 @@ z = 40이면 σ(40) = 0.99999999999999999...인데, float64는 이것을 1.0으�
 |---|---|---|
 | 목적 | 식이 어떻게 움직이는지 보고 이해하기 | 큰 모델을 빠르고 안전하게 학습하기 |
 | 기울기 | 중심차분 또는 손으로 유도 | 자동 미분 (autograd, `jax.grad`) |
-| 정확도 | 식이 같으면 같다 (차이 0 ~ 1e-15) | 같음 |
+| 정확도 | 식이 같으면 같다 (차이 0 \~ 1e-15) | 같음 |
 | 속도 | 파이썬 반복문, CPU | 컴파일된 코드(C++, Fortran), GPU, 병렬 계산 |
 | 수치 안정성 | softmax만 직접 처리 | logit을 바로 받는 손실, log 확률, 섞어 쓰는 자료형 등 |
 | 기능 범위 | 2차원 지형, 파라미터 9개 | 파라미터 수십억 개, 스케줄러, 저장·불러오기, 분산 학습 |
@@ -4331,7 +4394,7 @@ z = 40이면 σ(40) = 0.99999999999999999...인데, float64는 이것을 1.0으�
 | Momentum vs Vanilla GD (x² + 10y²) | 이점 확인 | lr = 0.01에서 422회 → 153회 (2.8배 빠름), lr = 0.05·0.09에서는 Vanilla가 빠름 | ✅ |
 | (추가) GD vs SGD vs Momentum vs Adam vs Newton (선형 회귀) | 비교 | 초과 손실 0.01까지 GD 23,800개, SGD(배치 16) 1,984개 데이터 사용, 걸음 수는 Newton 1, Momentum 52, Adam 63, GD 119 | ✅ |
 | (보너스) Adam, Newton | 수렴 속도 비교 | 로젠브록: GD 도달 못 함, Momentum 3458회, Adam 1050회, Newton 5회 | ✅ |
-| (추가) 학습률 탐색 | 이론과 비교 | GD 발산 경계가 이론값 2/λmax(0.1, 0.170)와 일치, Adam은 약 0.003 ~ 0.005부터 탐색 끝(3)까지 수렴(탐색 범위 안에서는 발산하지 않음) | ✅ |
+| (추가) 학습률 탐색 | 이론과 비교 | GD 발산 경계가 이론값 2/λmax(0.1, 0.170)와 일치, Adam은 약 0.003 \~ 0.005부터 탐색 끝(3)까지 수렴(탐색 범위 안에서는 발산하지 않음) | ✅ |
 | (추가) 옵티마이저 계보 | 직전 방법과 비교 | x²+10y²: GD 209 → Momentum 150 → Nesterov 73걸음 / 로젠브록: AdaGrad·RMSProp 도달 못 함, Adam 1938걸음 | ✅ |
 | (추가) 모든 경사하강법, 두 지형 | 각자 최적 lr로 비교 | x²+10y²: Newton 1, AdaGrad 78, GD·Nesterov 81, Momentum 160, Adam 162, RMSProp 수렴 못 함 / 로젠브록: Newton 5, Momentum 647, Nesterov 1573, Adam 5003, GD 5387, AdaGrad·RMSProp 수렴 못 함 | ✅ |
 | (추가) 옵티마이저 조합 | 단독과 비교 | 안장점 함수: 순수 Newton은 안장점에 멈춤, Levenberg–Marquardt 5걸음, Adam→Newton 22걸음 / Lookahead: Momentum 141→80, Adam 82→103 | ✅ |
@@ -4341,7 +4404,7 @@ z = 40이면 σ(40) = 0.99999999999999999...인데, float64는 이것을 1.0으�
 | MSE = 정규분포 MLE | 수식 유도 | 유도 + 수치 확인 (두 최솟값 모두 w = 2.055) | ✅ |
 | CE = 베르누이/카테고리 MLE | 수식 유도 | 유도 + 수치 확인 (두 최적값 모두 p = 0.70) | ✅ |
 | (보너스) 엔트로피, KL, Cross-Entropy | 직접 구현 | 3가지 q에서 모두 CE = H + KL 성립 | ✅ |
-| (추가) 실제 프레임워크와 비교 | 같은 입력으로 비교 | 옵티마이저 6종 vs `torch.optim` 경로 차이 0 ~ 8.9e-16, 역전파 vs autograd 차이 0, 파라미터 1만 개 기울기 중심차분 3.48 s vs autograd 221 µs | ✅ |
+| (추가) 실제 프레임워크와 비교 | 같은 입력으로 비교 | 옵티마이저 6종 vs `torch.optim` 경로 차이 0 \~ 8.9e-16, 역전파 vs autograd 차이 0, 파라미터 1만 개 기울기 중심차분 3.48 s vs autograd 221 µs | ✅ |
 
 **과제 명세와 실제 결과가 다른 점** (각 장에서 근거를 설명했다)
 
@@ -4485,7 +4548,7 @@ z = 40이면 σ(40) = 0.99999999999999999...인데, float64는 이것을 1.0으�
 
 | 용어 | 쉬운 설명 |
 |---|---|
-| 다변수 문제 | 입력이 여러 개(수십 ~ 수백만 개)인 문제. 데이터 하나가 고차원 공간의 점이다 |
+| 다변수 문제 | 입력이 여러 개(수십 \~ 수백만 개)인 문제. 데이터 하나가 고차원 공간의 점이다 |
 | 결정 경계 | 분류 모델이 공간을 나누는 경계. 선형 모델에서는 w · x + b = 0인 초평면 |
 | 초평면 | d차원 공간을 둘로 나누는 (d − 1)차원 평면. 2차원에서는 직선, 3차원에서는 평면 |
 | 차원의 저주 | 차원이 커지면 공간이 기하급수적으로 넓어져 데이터가 텅 비고, 거리가 의미를 잃는 현상 (Bellman, 1957) |
