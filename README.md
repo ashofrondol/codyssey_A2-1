@@ -304,7 +304,6 @@ codyssey_A2-1/
 │   └── probability_loss.ipynb     # 분포, softmax, MLE 유도 (계산 코드는 src/probability.py)
 ├── outputs/                     # 과제 실험 결과 그래프 (PNG)와 수렴 애니메이션 (GIF), 프레임워크 비교 출력 (TXT)
 ├── docs/
-│   ├── A2-1.pdf                 # 과제 명세
 │   └── figures/                 # README 개념 설명용 그림과 생성 스크립트 (계보 그림은 make_lineage.py)
 ├── pyproject.toml               # uv 프로젝트 설정
 ├── uv.lock
