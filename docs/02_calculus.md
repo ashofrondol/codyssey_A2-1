@@ -21,11 +21,11 @@
   - [gradient를 세 관점으로 보기](#gradient를-세-관점으로-보기)
   - [변수가 100만 개여도 뜻은 같다](#변수가-100만-개여도-뜻은-같다)
 - [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)
+- [과제에서 할 일 (`src/calculus.py`)](#과제에서-할-일-srccalculuspy)
+- [결과와 해석](#결과와-해석)
 - [기울기 계산 계보: 이 과제의 방법은 어디쯤인가](#기울기-계산-계보-이-과제의-방법은-어디쯤인가)
   - [1. 갈래마다 무엇이 바뀌었나](#1-갈래마다-무엇이-바뀌었나)
   - [2. 네 갈래라는 분류는 어디서 왔나](#2-네-갈래라는-분류는-어디서-왔나)
-- [과제에서 할 일 (`src/calculus.py`)](#과제에서-할-일-srccalculuspy)
-- [결과와 해석](#결과와-해석)
 - [기울기 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것](#기울기-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)
 - [공식 정리와 손 계산](#공식-정리와-손-계산)
 
@@ -415,6 +415,8 @@ gradient는 점마다 하나씩 있다. 모든 지점에 화살표를 그리면 
 
 ## 기울기를 구하는 다른 방법들
 
+처음 읽을 때는 건너뛰어도 된다. 연쇄 법칙은 4장에서 배운다.
+
 이 장에서는 **차분(수치 미분)** 으로 기울기를 구했다. 하지만 기울기를 구하는 방법은 이것만이 아니고, 실제 딥러닝은 **다른 방법을 주로 쓴다.** 크게 세 가지가 있다.
 
 | 방법 | 어떻게 하나 | 정확도 | 속도 | 주로 쓰는 곳 |
@@ -501,49 +503,6 @@ flowchart LR
 
 </details>
 
-## 기울기 계산 계보: 이 과제의 방법은 어디쯤인가
-
-> **이 절에서 알 수 있는 것**: "컴퓨터로 기울기를 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 쓰는 중심차분(1장)과 손으로 유도한 역전파(4장)가 그 흐름에서 어디에 있는지. 그리고 그 뒤에 나온 자동 미분이 이 과제의 어떤 한계를 풀었는지.
-
-**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 아래 Baydin 외(2018)의 3.3절에서 확인했다.
-
-| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
-|---|---|---|---|
-| 기울기 계산법의 네 갈래 분류, 수치 미분의 두 오차 | `src/calculus.py` (`numerical_derivative`, `numerical_gradient`) | Baydin 외, *JMLR* 18 (2018) | 확인 |
-| 손으로 유도한 역전파 | `src/backprop.py` (`backward`) | Rumelhart, Hinton, Williams, *Nature* 323 (1986) | 못 함 (공개본이 글자를 읽을 수 없는 스캔본) |
-| forward mode 자동 미분 | (구현 안 함) | Wengert, *Communications of the ACM* (1964) | 못 함 |
-| reverse mode 자동 미분 | (구현 안 함, 8장에서 PyTorch·JAX로 비교) | Linnainmaa (1970, 1976), Speelpenning (1980) | 못 함 |
-
-![기울기 계산 계보](figures/fig19_lineage_gradient.png)
-
-*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. "고전 수치해석" 칸의 두 상자는 특정 논문 하나에서 시작된 방법이 아니라서 연도를 적지 않았다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받았거나 검산에 쓰는 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
-
-**이 과제는 "자동 미분 이전"에 서 있다.** 이 과제가 쓰는 두 방법, 중심차분과 손으로 유도한 역전파는 둘 다 자동 미분이 퍼지기 전의 방식이다. 중심차분은 값 차이로 근사하고, 역전파는 사람이 연쇄 법칙으로 공식(4장의 ①\~⑥)을 직접 써서 코드로 옮긴다. 8장에서 비교한 PyTorch·JAX는 같은 연쇄 법칙을 **프로그램이 대신 써 주는** 쪽, 즉 계보의 맨 끝이다.
-
-### 1. 갈래마다 무엇이 바뀌었나
-
-1. **수치 미분 (유한 차분)**: 함수 값을 두 번 계산해 차이를 h로 나눈다. 원리는 가장 단순하지만 값이 근사이고, 변수가 n개면 함수를 2n번 계산해야 한다. 이 과제의 `numerical_derivative`, `numerical_gradient`가 여기다.
-2. **손·기호 미분**: 사람이 공식을 구하면(해석적 미분) 오차 없이 빠르다. 이 일을 컴퓨터 대수 시스템에 맡긴 것이 기호 미분인데, 식이 커지면 결과 공식이 지나치게 길어진다. 이 과제의 역전파 ①\~⑥은 사람이 손으로 구한 공식이다.
-3. **자동 미분 forward mode (Wengert 1964)**: 공식을 통째로 구하지 않고, 계산을 한 단계씩 하면서 **그 단계의 기울기를 같이 들고 간다.** 입력 하나에 대한 기울기를 한 번에 얻으므로, 입력이 많으면 그만큼 반복해야 한다.
-4. **자동 미분 reverse mode (Linnainmaa 1970 → Speelpenning 1980)**: 계산을 기록해 두었다가 **출력 쪽부터 거꾸로** 기울기를 곱한다. 출력(손실)이 하나면 한 번 거꾸로 훑어서 모든 입력의 기울기가 나온다. 신경망에서 같은 생각을 쓴 것이 역전파이고, Rumelhart 외(1986)가 널리 알렸다.
-5. **자동 미분 프레임워크 (2010년대 후반 PyTorch, JAX)**: reverse mode를 일반 프로그램 전체에 적용한다. 사람은 순전파만 쓰고, 기울기 공식은 프로그램이 만든다.
-
-### 2. 네 갈래라는 분류는 어디서 왔나
-
-**Atılım Güneş Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind, "Automatic Differentiation in Machine Learning: a Survey," *Journal of Machine Learning Research* 18(153), 1–43, 2018** ([arXiv:1502.05767](https://arxiv.org/abs/1502.05767). 쪽 번호는 학술지 판 PDF에 인쇄된 쪽)
-
-> "Methods for the computation of derivatives in computer programs can be classified into four categories: (1) manually working out derivatives and coding them; (2) numerical differentiation using finite difference approximations; (3) symbolic differentiation using expression manipulation in computer algebra systems such as Mathematica, Maxima, and Maple; and (4) automatic differentiation" (Section 1, p. 2)
-
-기울기를 구하는 방법은 ① 손으로 구해 코딩하기, ② 유한 차분(수치 미분), ③ 기호 미분, ④ 자동 미분의 네 갈래라는 뜻이다. 위 그림의 네 갈래가 이 분류다. 이 과제는 ②(1장)와 ①(4장)을 직접 했다.
-
-같은 논문의 다른 문장은 그 내용이 처음 나오는 자리에 두었다.
-
-- 절단 오차와 반올림 오차가 V자를 만든다는 문장: 위 [h는 작을수록 좋을까?](#h는-작을수록-좋을까)
-- "reverse mode 자동 미분 = 역전파의 일반화"라는 문장: 위 [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)의 2)
-- reverse mode를 누가 먼저 글로 썼고 누가 처음 자동으로 구현했는지: 4장 [역전파는 무엇이고, 왜 해야 하나](06_backprop.md#역전파는-무엇이고-왜-해야-하나)
-
-이 계보가 이 과제의 어떤 한계를 풀었는지는 숫자가 필요해서, 결과를 본 뒤 [기울기 계산 계보로 다시 보기](#기울기-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)에서 정리한다.
-
 ## 과제에서 할 일 (`src/calculus.py`)
 
 - [x] 중심차분 수치 미분 함수를 구현한다.
@@ -587,6 +546,49 @@ flowchart LR
 - 손으로 구한 gradient는 $\nabla f = (2x, 2y)$ 로, 위치 벡터 (x, y)의 2배다. 따라서 화살표는 **원점에서 바깥쪽**(오르막)을 향한다. 수치 gradient도 예를 들어 (1, 2)에서 (2.0, 4.0)으로 같았다.
 - 각 점에서 gradient와 등고선 접선 방향 (−y, x)의 내적으로 cos 값을 구했더니 최대 |cos| = **7.1e-12**로 사실상 0이다. 즉 gradient는 등고선과 **수직**이다.
 - `ax.set_aspect('equal')`로 x, y 눈금 비율을 같게 해야 그림에서도 수직으로 보인다.
+
+## 기울기 계산 계보: 이 과제의 방법은 어디쯤인가
+
+> **이 절에서 알 수 있는 것**: "컴퓨터로 기울기를 구하는 문제"를 예전에는 어떻게 풀었고, 이 과제가 쓰는 중심차분(1장)과 손으로 유도한 역전파(4장)가 그 흐름에서 어디에 있는지. 그리고 그 뒤에 나온 자동 미분이 이 과제의 어떤 한계를 풀었는지.
+
+**관련 문헌**: 원문을 구한 것은 텍스트를 뽑아 아래 인용문이 그대로 있는지 확인했다. 구하지 못한 것은 인용 없이 서지 정보만 적었고, 연도와 이름은 아래 Baydin 외(2018)의 3.3절에서 확인했다.
+
+| 방법 | 이 과제의 코드 | 원전 | 원문 확인 |
+|---|---|---|---|
+| 기울기 계산법의 네 갈래 분류, 수치 미분의 두 오차 | `src/calculus.py` (`numerical_derivative`, `numerical_gradient`) | Baydin 외, *JMLR* 18 (2018) | 확인 |
+| 손으로 유도한 역전파 | `src/backprop.py` (`backward`) | Rumelhart, Hinton, Williams, *Nature* 323 (1986) | 못 함 (공개본이 글자를 읽을 수 없는 스캔본) |
+| forward mode 자동 미분 | (구현 안 함) | Wengert, *Communications of the ACM* (1964) | 못 함 |
+| reverse mode 자동 미분 | (구현 안 함, 8장에서 PyTorch·JAX로 비교) | Linnainmaa (1970, 1976), Speelpenning (1980) | 못 함 |
+
+![기울기 계산 계보](figures/fig19_lineage_gradient.png)
+
+*그림: 가로 위치는 시간 순서만 나타내고, 간격은 실제 연도 비율이 아니다. "고전 수치해석" 칸의 두 상자는 특정 논문 하나에서 시작된 방법이 아니라서 연도를 적지 않았다. 빨간 굵은 테두리가 이 과제가 직접 구현한 것, 주황 점선이 8장에서 비교한 라이브러리다. 실선 화살표는 앞 방법을 직접 고치거나 넓힌 관계, 점선은 아이디어를 물려받았거나 검산에 쓰는 관계다. 그림은 `uv run python docs/figures/make_lineage.py`로 다시 만든다.*
+
+**이 과제는 "자동 미분 이전"에 서 있다.** 이 과제가 쓰는 두 방법, 중심차분과 손으로 유도한 역전파는 둘 다 자동 미분이 퍼지기 전의 방식이다. 중심차분은 값 차이로 근사하고, 역전파는 사람이 연쇄 법칙으로 공식(4장의 ①\~⑥)을 직접 써서 코드로 옮긴다. 8장에서 비교한 PyTorch·JAX는 같은 연쇄 법칙을 **프로그램이 대신 써 주는** 쪽, 즉 계보의 맨 끝이다.
+
+### 1. 갈래마다 무엇이 바뀌었나
+
+1. **수치 미분 (유한 차분)**: 함수 값을 두 번 계산해 차이를 h로 나눈다. 원리는 가장 단순하지만 값이 근사이고, 변수가 n개면 함수를 2n번 계산해야 한다. 이 과제의 `numerical_derivative`, `numerical_gradient`가 여기다.
+2. **손·기호 미분**: 사람이 공식을 구하면(해석적 미분) 오차 없이 빠르다. 이 일을 컴퓨터 대수 시스템에 맡긴 것이 기호 미분인데, 식이 커지면 결과 공식이 지나치게 길어진다. 이 과제의 역전파 ①\~⑥은 사람이 손으로 구한 공식이다.
+3. **자동 미분 forward mode (Wengert 1964)**: 공식을 통째로 구하지 않고, 계산을 한 단계씩 하면서 **그 단계의 기울기를 같이 들고 간다.** 입력 하나에 대한 기울기를 한 번에 얻으므로, 입력이 많으면 그만큼 반복해야 한다.
+4. **자동 미분 reverse mode (Linnainmaa 1970 → Speelpenning 1980)**: 계산을 기록해 두었다가 **출력 쪽부터 거꾸로** 기울기를 곱한다. 출력(손실)이 하나면 한 번 거꾸로 훑어서 모든 입력의 기울기가 나온다. 신경망에서 같은 생각을 쓴 것이 역전파이고, Rumelhart 외(1986)가 널리 알렸다.
+5. **자동 미분 프레임워크 (2010년대 후반 PyTorch, JAX)**: reverse mode를 일반 프로그램 전체에 적용한다. 사람은 순전파만 쓰고, 기울기 공식은 프로그램이 만든다.
+
+### 2. 네 갈래라는 분류는 어디서 왔나
+
+**Atılım Güneş Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind, "Automatic Differentiation in Machine Learning: a Survey," *Journal of Machine Learning Research* 18(153), 1–43, 2018** ([arXiv:1502.05767](https://arxiv.org/abs/1502.05767). 쪽 번호는 학술지 판 PDF에 인쇄된 쪽)
+
+> "Methods for the computation of derivatives in computer programs can be classified into four categories: (1) manually working out derivatives and coding them; (2) numerical differentiation using finite difference approximations; (3) symbolic differentiation using expression manipulation in computer algebra systems such as Mathematica, Maxima, and Maple; and (4) automatic differentiation" (Section 1, p. 2)
+
+기울기를 구하는 방법은 ① 손으로 구해 코딩하기, ② 유한 차분(수치 미분), ③ 기호 미분, ④ 자동 미분의 네 갈래라는 뜻이다. 위 그림의 네 갈래가 이 분류다. 이 과제는 ②(1장)와 ①(4장)을 직접 했다.
+
+같은 논문의 다른 문장은 그 내용이 처음 나오는 자리에 두었다.
+
+- 절단 오차와 반올림 오차가 V자를 만든다는 문장: 위 [h는 작을수록 좋을까?](#h는-작을수록-좋을까)
+- "reverse mode 자동 미분 = 역전파의 일반화"라는 문장: 위 [기울기를 구하는 다른 방법들](#기울기를-구하는-다른-방법들)의 2)
+- reverse mode를 누가 먼저 글로 썼고 누가 처음 자동으로 구현했는지: 4장 [역전파는 무엇이고, 왜 해야 하나](06_backprop.md#역전파는-무엇이고-왜-해야-하나)
+
+이 계보가 이 과제의 어떤 한계를 풀었는지는 바로 다음 [기울기 계산 계보로 다시 보기](#기울기-계산-계보로-다시-보기-이-과제의-숫자로-본-한계와-뒤-방법이-푼-것)에서 정리한다.
 
 ## 기울기 계산 계보로 다시 보기: 이 과제의 숫자로 본 한계와, 뒤 방법이 푼 것
 

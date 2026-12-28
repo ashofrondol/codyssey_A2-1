@@ -91,7 +91,7 @@ flowchart LR
 
 - x² + y²에서는 매 걸음 좌표에 (1 − 2·lr)이 곱해진다. 그 크기가 1보다 작은 0 < lr < 1에서 수렴하고, lr = 1.05에서는 원점을 넘나들며 멀어진다. 명세의 "lr 0.5 이상에서 발산"과 달리 lr = 0.5는 한 걸음 만에 도착하는 가장 빠른 학습률이다.
 - x² + 10y²에서는 가파른 y 방향 때문에 학습률을 크게 올릴 수 없다. lr = 0.01에서 Vanilla GD는 완만한 x 방향으로 기어가 **422회**, Momentum은 같은 방향의 gradient를 쌓아 가속해 **153회** 만에 도착했다.
-- Momentum이 항상 빠른 것은 아니다. 둥근 x² + y²나 학습률이 이미 큰 경우에는 관성이 만드는 출렁임 때문에 Vanilla GD가 더 빨랐다. 자세히: [2장](docs/04_optimizers.md#결과와-해석)
+- Momentum이 항상 빠른 것은 아니다. β = 0.9일 때 둥근 x² + y²나 학습률이 이미 큰 경우에는 관성이 만드는 출렁임 때문에 Vanilla GD가 더 빨랐다. 자세히: [2장](docs/04_optimizers.md#결과와-해석)
 
 ### 선형대수: det은 넓이 배율, 고유벡터는 방향이 안 바뀌는 화살표
 
@@ -131,12 +131,12 @@ flowchart LR
 | [수학 준비](docs/01_math_basics.md) | 함수, 기울기, 벡터, 삼각함수, 내적, 행렬, e와 로그, 손실 함수, 기호 읽는 법 | 수식이 낯설 때 |
 | [1장. 미분](docs/02_calculus.md) | 수치 미분, 중심차분이 정확한 이유, gradient가 가장 가파른 방향인 이유 | 수학 준비 다음 |
 | [2장. 경사하강법](docs/03_gradient_descent.md) | 학습률, 미니배치, Momentum, 안장점, Hessian | 1장 다음 |
-| [2장(이어서). 옵티마이저](docs/04_optimizers.md) | GD \~ Adam·Newton의 수식과 역사, 학습률 고르는 법, 실험 결과 | 알고리즘을 비교할 때 |
+| [2장(이어서). 옵티마이저](docs/04_optimizers.md) | GD \~ Adam·Newton의 수식, 실험 결과, 학습률 고르는 법, 역사 | 알고리즘을 비교할 때 |
 | [3장. 선형대수 기초](docs/05_linear_algebra.md) | 행렬 = 공간의 변형, 행렬식, 행렬 곱, 랭크, 역행렬 | 4장을 읽기 전 |
 | [4장. 역전파](docs/06_backprop.md) | 퍼셉트론, 활성화 함수, 연쇄 법칙, 야코비안, 단계별 유도 | 1 \~ 3장 다음 |
 | [5장. 확률과 손실 함수](docs/07_probability_loss.md) | 적분, 우도와 MLE, MSE·Cross-Entropy의 유도, 손실 함수 고르는 법 | 4장 다음 |
-| [6장. 고유값과 SVD](docs/08_eigen_svd.md) | 고유값의 뜻과 쓰임, Power Iteration, SVD | 처음에는 건너뛰어도 된다 |
-| [7장. 차원의 저주와 딥러닝](docs/09_high_dimensions.md) | 차원이 커지면 생기는 문제와 딥러닝의 핵심 직관 | 5장 다음 |
+| [6장. 고유값과 SVD](docs/08_eigen_svd.md) | 고유값의 뜻과 쓰임, Power Iteration, SVD | 3장 다음(과제 필수) |
+| [7장. 차원의 저주와 딥러닝](docs/09_high_dimensions.md) | 차원이 커지면 생기는 문제와 딥러닝의 핵심 직관 | 과제를 마친 뒤 |
 | [8장. 프레임워크 비교](docs/10_frameworks.md) | 직접 만든 코드와 PyTorch·JAX·LAPACK의 차이 | 실제 라이브러리가 궁금할 때 |
 | [용어 사전](docs/11_glossary.md) | 주제별 용어 설명 | 모르는 말이 나올 때 |
 | [참고 자료](docs/12_references.md) | 책, 논문, 영상 | 더 찾아볼 때 |
@@ -182,11 +182,14 @@ codyssey_A2-1/
 ├── docs/
 │   ├── 00_overview.md ~ 12_references.md  # 공부용 문서 13개 (위의 "공부용 문서" 표)
 │   └── figures/                 # 공부용 문서의 개념 그림과 생성 스크립트 (계보 그림은 make_lineage.py)
+├── setup.sh                     # 준비 스크립트 (source ./setup.sh)
 ├── pyproject.toml               # uv 프로젝트 설정
 ├── uv.lock
 ├── requirements.txt             # pip 사용자용 의존성 목록
 └── README.md
 ```
+
+**나눈 기준**: 수학 주제 하나에 파일 하나를 뒀다. `linear_algebra.py`는 행렬(변환, 고유값, SVD), `calculus.py`는 수치 미분, `optimizer.py`는 기울기로 파라미터를 옮기는 규칙과 그 비교 실험을 맡는다. 중심차분은 `calculus.py`에만 두고 `backprop.py`와 `probability.py`가 불러 써서, 유도한 기울기를 다른 방법으로 검산한다. 계산은 `src/`에, 유도와 해석은 노트북에 있다. 공식은 docstring에 적었다. 예: `power_iteration`의 1\~5단계 식, `backprop.py` 첫머리의 손계산과 shape.
 
 > [!NOTE]
 > 실제 구조는 `tree -I '.venv|__pycache__|.git|.ipynb_checkpoints' --dirsfirst`로 확인할 수 있다 (macOS: `sudo port install tree`).
@@ -195,14 +198,26 @@ codyssey_A2-1/
 
 **1. 환경 준비** (Python 3.12, [uv](https://docs.astral.sh/uv/) 사용)
 
+**한 번에 준비하기 (Mac의 zsh·bash)**: 저장소 맨 위 폴더에서 실행한다.
+
+```bash
+source ./setup.sh
+```
+
+[setup.sh](setup.sh)는 [CabinMacSetupFile](https://github.com/Rara-rookie/CabinMacSetupFile)을 `~/.cache/codyssey`에 클론하고, 그 안의 `uv.sh`로 [uv](https://docs.astral.sh/uv/)를 활성화한 뒤 `uv sync --locked`로 라이브러리를 설치한다. uv가 없으면 관리자 권한 없이 `~/.local/bin`에 설치한다. Python은 `.python-version`에 적힌 버전을 uv가 받는다. 터미널 설정을 바꾸므로 `bash`가 아니라 `source`로 실행한다. 준비가 끝나면 이 문서의 `uv run ...` 명령을 그대로 쓴다. 새 터미널을 열어 `uv`를 찾지 못하면 같은 명령을 다시 실행한다.
+
+`uv.sh`는 Python 3.12와 그 pip도 준비하고, 현재 터미널에 바탕 화면으로 가는 별칭 `d`를 만든다. 잠시 꺼 둔 `python`·`pip` 별칭은 `source ./setup.sh off`로 되돌린다.
+
+uv가 이미 있으면 아래 명령만 실행해도 된다.
+
 ```bash
 uv sync
 ```
 
-**Ubuntu 24.04 LTS (OrbStack 등 리눅스)**: 시스템 패키지와 uv를 먼저 설치하고 `uv sync --locked`를 쓴다. `fonts-nanum`은 그림의 한글(NanumGothic), `libgl1`·`libglib2.0-0t64`는 OpenCV, `libgomp1`은 병렬 계산용이다. Jupyter는 `uv run jupyter lab --no-browser --ip 0.0.0.0`로 띄운다. 선택 비교에서 PyTorch를 받을 때는 `--index https://download.pytorch.org/whl/cpu`를 붙여야 GPU용 패키지를 받지 않는다.
+**Ubuntu 24.04 LTS (OrbStack 등 리눅스)**: 시스템 패키지와 uv를 먼저 설치하고 `uv sync --locked`를 쓴다. `fonts-nanum`은 그림의 한글(NanumGothic), `libgomp1`은 병렬 계산용이다. Jupyter는 `uv run jupyter lab --no-browser --ip 0.0.0.0`로 띄운다. 선택 비교에서 PyTorch를 받을 때는 `--index https://download.pytorch.org/whl/cpu`를 붙여야 GPU용 패키지를 받지 않는다.
 
 ```bash
-sudo apt-get update && sudo apt-get install -y git curl ca-certificates fontconfig fonts-nanum libgl1 libglib2.0-0t64 libgomp1
+sudo apt-get update && sudo apt-get install -y git curl ca-certificates fontconfig fonts-nanum libgomp1
 ```
 
 ```bash
