@@ -77,7 +77,7 @@ def plain_log_ticks(ax, axis="both"):
 def save_animation(anim, name, fps=15):
     """Matplotlib 애니메이션을 outputs/<name>.gif 로 저장한다 (Pillow 사용).
 
-    GitHub README에서 GIF는 별도 설정 없이 바로 재생된다.
+    GitHub의 md 문서에서 GIF는 별도 설정 없이 바로 재생된다.
 
     Args:
         anim: matplotlib.animation.FuncAnimation 객체.

@@ -1,4 +1,4 @@
-"""README 개념 설명용 그림을 생성하는 스크립트.
+"""docs/ 공부용 문서의 개념 설명용 그림을 생성하는 스크립트.
 
 과제 결과물(outputs/)과는 별개다. 개념을 보여 주기 위해
 과제에서 요구하는 실험과는 **다른 함수/값**을 일부러 사용한다.
@@ -1368,7 +1368,7 @@ def fig_deep_features():
     X = np.c_[rad * np.cos(ang), rad * np.sin(ang)]
     y = np.r_[np.zeros(n), np.ones(n)]
 
-    # 작은 신경망 2 → 8(tanh) → 1(sigmoid), 경사하강법 (이 문서 3장, 4장의 계산 그대로)
+    # 작은 신경망 2 → 8(tanh) → 1(sigmoid), 경사하강법 (3장, 4장의 계산 그대로)
     W1 = r.normal(0, 1, (8, 2)); b1 = np.zeros(8)
     W2 = r.normal(0, 1, 8); b2 = 0.0
     lr = 0.5
