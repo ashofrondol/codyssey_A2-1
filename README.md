@@ -189,7 +189,6 @@ codyssey_A2-1/
 ```
 
 > [!NOTE]
-> `src/`, `notebooks/`, `outputs/`의 파일은 과제를 진행하면서 채워 나간다. 제출 전에 이 구조와 실제 파일이 일치하는지 확인한다.
 > 실제 구조는 `tree -I '.venv|__pycache__|.git|.ipynb_checkpoints' --dirsfirst`로 확인할 수 있다 (macOS: `sudo port install tree`).
 
 ## 실행 방법
